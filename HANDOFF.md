@@ -104,3 +104,5 @@
 - **커밋 안 한 변경(중간 산출물, 일부러 둠)**: `data/review/dialogues/prompts/*.md` 55·`list.tsv`(gemini_prompts.py 가 다시 만든 검수 프롬프트), `data/grok/brief/*.json` 15(초안 재작성 브리프), `.wrangler/`·`app/.wrangler/`(캐시 — 지울 후보). 필요 없으면 `git checkout -- data/review/dialogues` 로 되돌려도 됨.
 - **사용자에게 물을 것**: 남은 초안 90편(R1 60·R2 19·R3 11 쪽, `data/drafts`)을 Grok 으로 다시 쓸지 — Grok 중지가 풀린 뒤에만 가능. 원어민 확인 목록(`docs/DIALOGUE.md`).
 - 마지막 빌드: Zealot 9(https://apps.talkverse.uk/ABjlY/655)·TestFlight 2611230337 — 11-23 오후 수정(이용권·로그인·복원)은 단독 빌드엔 아직 없음(통합 앱 1.0.0+15 에 묶임).
+- **11-29 임시 파일 정리**(uk 「언어세션들에 임시파일 삭제 요청」): app/android/.gradle·app/ios/Pods·.wrangler 2·__pycache__·옛 로그 5(Grok·Gemini·TTS 실행 기록)·scratchpad 지움 → 약 15MB(build/·.dart_tool 은 11-23 에 이미 지움). 남김: 커밋 안 한 검수 프롬프트·브리프, 초안, 서명 키.
+- **다시 열면 할 일(11-29 공지)**: `~/talkverse/VI_STANDARD.md` 항목(L 표기·언어감각 S1~S10·열람 기록·결제 문구) 확인, 단계 이름 R→L 화면 글자, 언어감각 무료 S5(freeSenseLevels 기본값·잠금). 카자흐어 출시 예정 2027 가을(미얀마어 다음).
