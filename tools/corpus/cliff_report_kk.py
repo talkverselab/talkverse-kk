@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """카자흐어 절벽구간 분석 페이지(2026-12-01, ~/talkverse/NOTICES.md 「절벽구간 분석 아티팩트」 — 분석만, 앱 구간은 바꾸지 않는다).
 
-  ~/.venvs/kk-corpus/bin/python tools/corpus/cliff_report_kk.py <lang_kk_full.csv> <출력 폴더> <분석기 모델 폴더>
+  ~/.venvs/kk-corpus/bin/python tools/corpus/cliff_report_kk.py <lang_kk_full.csv> <출력 폴더> <분석기 모델 폴더> [모집단 낱말 수 — 지금 판은 3048]
 
 - 끊는 법은 베트남어 세션의 cliff_levels.py 와 같다: ① 전체 55·60% 직전 = L0A·L0B ② L0 뺀 나머지의 55% 직전 = L1
   ③ L0·L1 뺀 나머지의 60·70·80% 직전 = L2·L3·L4.
@@ -19,6 +19,11 @@ from cliff_levels import levels
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src, out, model = sys.argv[1], sys.argv[2], sys.argv[3]
 rows = list(csv.DictReader(open(src, encoding='utf-8')))
+ALLTOK, ALLTYPES = sum(int(r['freq']) for r in rows), len(rows)
+NPOP = int(sys.argv[4]) if len(sys.argv) > 4 else 0     # 모집단 = 이름을 뺀 빈도 상위 N개(사용자 12-01 「3048단어로 모집단」). 0 이면 표 전체
+PROP = sum(int(r['freq']) for r in rows if r['pos'] == 'PROPN') / ALLTOK * 100
+if NPOP:
+    rows = [r for r in rows if r['pos'] != 'PROPN'][:NPOP]
 W = [r['word'] for r in rows]; F = [int(r['freq']) for r in rows]; P = [r['pos'] for r in rows]
 TOT = sum(F)
 LV = levels(F)                       # [(이름, 끝 순위)]
@@ -67,7 +72,7 @@ for e in eps:   # 편 배치: 아는 낱말 90% 를 처음 넘는 구간(L4 까�
     e['cum'] = cum
     e['place'] = max(2, next((i for i, c in enumerate(cum) if c >= 90), 5))
 
-json.dump({'total_tokens': TOT, 'types': len(F), 'levels': table, 'conv': {'episodes': len(eps), 'lines': len(all_lines), 'tokens': ntok,
+json.dump({'total_tokens': TOT, 'types': len(F), 'all_tokens': ALLTOK, 'all_types': ALLTYPES, 'names_pct': PROP, 'levels': table, 'conv': {'episodes': len(eps), 'lines': len(all_lines), 'tokens': ntok,
            'not_in_table': len(unknown)}, 'place': {NAMES[i]: sum(e['place'] == i for e in eps) for i in range(2, 6)}},
           open(f'{out}/cliff_levels_kk.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -158,7 +163,7 @@ ul.note{{margin:0;padding-left:1.2em;max-width:70ch}} ul.note li{{margin:4px 0}}
 </style>
 <main>
 <header><h1>카자흐어 절벽구간</h1>
-<p class="mut">대사에 나오는 말을 자주 쓰는 순서로 세우면 앞쪽 몇십 개가 절반을 넘게 차지하고, 뒤로 갈수록 한 낱말이 보태는 몫이 급하게 줄어듭니다. 그 경사가 꺾이는 자리에서 구간을 끊습니다. 카자흐어는 낱말에 접사가 붙으므로 기본형 하나와 굴절 접사 하나하나를 각각 한 낱말로 셉니다. 대사 {n0(TOT)}토큰, 낱말 종류 {n0(len(F))}개입니다. 이 페이지는 분석이고, 앱의 구간은 아직 그대로입니다.</p></header>''')
+<p class="mut">대사에 나오는 말을 자주 쓰는 순서로 세우면 앞쪽 몇십 개가 절반을 넘게 차지하고, 뒤로 갈수록 한 낱말이 보태는 몫이 급하게 줄어듭니다. 그 경사가 꺾이는 자리에서 구간을 끊습니다. 카자흐어는 낱말에 접사가 붙으므로 기본형 하나와 굴절 접사 하나하나를 각각 한 낱말로 셉니다. 대사 {n0(ALLTOK)}토큰, 낱말 종류 {n0(ALLTYPES)}개 가운데 이름({PROP:.1f}%)을 빼고 자주 쓰는 순서로 앞 {n0(len(F))}개만 모집단으로 삼아, 그 합을 100%로 놓았습니다. 이 {n0(len(F))}개가 전체 대사의 {TOT / ALLTOK * 100:.1f}%입니다. 이 페이지는 분석이고, 앱의 구간은 아직 그대로입니다.</p></header>''')
 
 # 합친 안
 h.append('<section><h2>합친 안 — L0A · L0B · L1 · L2 · L3 · L4</h2>')
@@ -166,14 +171,14 @@ h.append(f'<p class="mut">전체 누적 55 · 60% 직전에서 L0A · L0B를 끊
 h.append('<div class="bars" style="margin-top:12px"><span class="lab">낱말 수</span><div class="bar">' + ''.join(
     f'<span class="{C[i]}" style="flex:{r["words"]}" title="{r["level"]} {n0(r["words"])}개"></span>' for i, r in enumerate(table)) + '</div><span class="lab">덮는 몫</span><div class="bar">' + ''.join(
     f'<span class="{C[i]}" style="flex:{r["share"]:.1f}" title="{r["level"]} {p1(r["share"])}%p"><b>{r["level"] if r["share"] >= 6 else ""}</b></span>' for i, r in enumerate(table)) + '</div></div>')
-h.append(f'<div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {len(eps)}편에서 아는 낱말(누적)</th><th>통째로 읽히는 줄(누적)</th></tr></thead><tbody>')
+h.append(f'<div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>모집단 안 누적</th><th>전체 대사 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {len(eps)}편에서 아는 낱말(누적)</th><th>통째로 읽히는 줄(누적)</th></tr></thead><tbody>')
 for i, r in enumerate(table):
-    h.append(f'<tr><th><span class="dot {C[i]}"></span>{r["level"]}</th><td>{n0(r["from"])}~{n0(r["to"])}위</td><td>{n0(r["words"])}</td><td>{p1(r["share"])}%p</td><td>{p1(r["cum"])}%</td><td>{r["per100"]:.2f}</td><td class="grp">{p1(r["conv_known"])}%</td><td>{p1(r["conv_lines"])}%</td></tr>')
-h.append(f'</tbody></table></div><p class="sm" style="margin-top:8px">「L4 밖」은 {n0(l4 + 1)}위부터 빈도표 끝까지입니다. 회화 열은 그 구간까지 다 익혔을 때의 값입니다. 「L4 밖」 줄이 100%가 안 되는 것은 빈도표에 아예 없는 낱말(이름, 드문 낱말, 분석이 어긋난 꼴 {n0(len(unknown))}종) 때문입니다.</p></section>')
+    h.append(f'<tr><th><span class="dot {C[i]}"></span>{r["level"]}</th><td>{n0(r["from"])}~{n0(r["to"])}위</td><td>{n0(r["words"])}</td><td>{p1(r["share"])}%p</td><td>{p1(r["cum"])}%</td><td>{p1(r["cum"] * TOT / ALLTOK)}%</td><td>{r["per100"]:.2f}</td><td class="grp">{p1(r["conv_known"])}%</td><td>{p1(r["conv_lines"])}%</td></tr>')
+h.append(f'</tbody></table></div><p class="sm" style="margin-top:8px">「L4 밖」은 {n0(l4 + 1)}위부터 모집단 끝 {n0(len(F))}위까지입니다. 덮는 몫과 100개당 %p는 모집단 합 기준입니다. 회화 열은 그 구간까지 다 익혔을 때의 값입니다. 「L4 밖」 줄이 100%가 안 되는 것은 모집단에 없는 낱말(이름, 드문 낱말, 분석이 어긋난 꼴 {n0(len(unknown))}종) 때문입니다.</p></section>')
 
 # 그래프
 h.append('<section><h2>L0 포함 — 전체 낱말로 끊기</h2>' + graph('L0 포함 누적', 0, [(0, a), (1, b)], max(300, b * 5),
-         f'전체 빈도 합을 100%로 놓은 누적 곡선입니다. 55% 직전 {n0(a)}위에서 L0A, 60% 직전 {n0(b)}위에서 L0B가 끝납니다. 가로는 {n0(max(300, b * 5))}위까지만 그렸습니다.') + '</section>')
+         f'모집단 합을 100%로 놓은 누적 곡선입니다. 55% 직전 {n0(a)}위에서 L0A, 60% 직전 {n0(b)}위에서 L0B가 끝납니다. 가로는 {n0(max(300, b * 5))}위까지만 그렸습니다.') + '</section>')
 h.append('<section><h2>L0 제외 — 나머지로 다시 끊기</h2>' + graph('L0 제외 누적', b, [(2, l1)], min(len(F), b + (l1 - b) * 3),
          f'L0({n0(b)}위까지)를 빼고 남은 빈도 합을 100%로 놓았습니다. 55% 직전 {n0(l1)}위에서 L1이 끝납니다.') + '</section>')
 h.append('<section><h2>L0 · L1 제외 — 한 번 더 끊기</h2>' + graph('L0·L1 제외 누적', l1, [(3, l2), (4, l3), (5, l4)], min(len(F), l1 + round((l4 - l1) * 1.25)),
@@ -220,7 +225,7 @@ h.append(f'''<section><h2>잰 방법과 한계</h2><ul class="note">
 <li>낱말 단위: 형태 분석기가 낸 기본형 하나(동사는 사전형 -у)와 굴절 접사(복수 · 소유 · 격 · 부정 · 시제 · 인칭 · 부동사 · 분사 · 동명사) 하나하나. 접사는 모음조화로 꼴이 달라도 대표형 하나로 묶었습니다.</li>
 <li>회화도 같은 분석기 · 같은 단위로 쪼개 빈도표 순위와 맞췄습니다. 줄은 한 턴이고, 이름 자리와 구두점 · 숫자는 뺐습니다.</li>
 <li>분석기가 틀리는 낱말이 있습니다. 드문 동사의 사전형이 어긋나고(шығу가 шықу로 나오는 식), 짧은 구어 줄에서 품사를 잘못 잡기도 합니다. 빈도표와 회화가 같은 식으로 틀리므로 서로 맞추는 데는 영향이 작지만, 낱말 목록의 꼴은 사전과 다를 수 있습니다.</li>
-<li>빈도표는 번역 대사가 많아 외국 이름이 순위에 섞여 있습니다(목록에 「이름」으로 표시).</li>
+<li>이름은 분석기가 고유명사로 본 것을 뺐습니다. 번역 대사가 많아 분석기가 놓친 외국 이름이 목록에 조금 남아 있고, 보통 낱말이 이름으로 빠진 것도 있습니다. 사전과 맞춰 없는 말 · 오타를 거르는 일은 하지 못했습니다.</li>
 <li>회화 줄은 짧아서(한 줄 평균 {ntok / len(all_lines):.1f}토큰) 「통째로 읽히는 줄」은 낱말 하나에 크게 흔들립니다.</li>
 </ul></section>
 </main>''')
