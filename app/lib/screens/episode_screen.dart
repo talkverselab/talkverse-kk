@@ -1,6 +1,8 @@
 import '../core/embed_env.dart';
 import 'dart:convert';
 
+import '../services/usage.dart';
+
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -43,9 +45,9 @@ class EpisodeCatalog {
   static const List<String> levels = ['L1', 'L2', 'L3'];
 
   static Map<String, String> get levelLabels => {
-    'L1': tr('R1 첫걸음'),
-    'L2': tr('R2 일상'),
-    'L3': tr('R3 이야기'),
+    'L1': tr('L1 첫걸음'),
+    'L2': tr('L2 일상'),
+    'L3': tr('L3 이야기'),
   };
 
   List<EpisodeMeta> forLevel(String level) => _byLevel[level] ?? const [];
@@ -106,6 +108,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
   @override
   void initState() {
     super.initState();
+    Usage.dialogue(widget.meta.id);
     _load();
   }
 

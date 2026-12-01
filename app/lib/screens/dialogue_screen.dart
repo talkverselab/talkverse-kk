@@ -1,3 +1,4 @@
+import '../services/usage.dart';
 import 'package:flutter/material.dart';
 
 import '../core/l10n.dart';
@@ -217,6 +218,7 @@ class _DialogueScreenState extends State<DialogueScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
+    Usage.dialogue(d.id);
   }
 
   @override

@@ -421,7 +421,7 @@ class _MenuGrid extends StatelessWidget {
           builder: (_) => const SpeakingPracticeScreen()),
       ]),
       (tr('단어'), [
-        _MenuItem(label: tr('절벽 단어'), sub: 'R1~R5', badge: 'F', color: AppColors.kazakh,
+        _MenuItem(label: tr('절벽 단어'), sub: 'L0~L3', badge: 'F', color: AppColors.kazakh,
           builder: (_) => const WordFreqScreen()),
         _MenuItem(label: tr('주제 단어'), sub: 'Сөз', badge: 'W', color: AppColors.oliva,
           builder: (_) => const TopicVocabScreen()),

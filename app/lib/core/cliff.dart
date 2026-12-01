@@ -8,6 +8,10 @@ const int kWordCap = 1500;
 const double kWordCapPct = 88.5;
 const int kUnit = 20;
 
+/// 화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3(사용자 12-01, ~/talkverse/VI_STANDARD.md §1). 내부 키는 R1~R5 그대로.
+const kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+String cliffLabel(String region) => RegExp(r'^R[1-5]$').hasMatch(region) ? kCliffNames[int.parse(region.substring(1)) - 1] : region;
+
 String regionOf(int rank) {
   for (var i = 0; i < kCliffs.length; i++) {
     if (rank <= kCliffs[i]) return 'R${i + 1}';

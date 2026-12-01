@@ -25,6 +25,9 @@ void main() {
       expect(find.textContaining('할인'), findsNothing);
       expect(find.textContaining('Talkverse → '), findsOneWidget); // 해지 안내는 Talkverse 이름
       expect(find.textContaining('커리큘럼 2단계부터'), findsOneWidget);
+      expect(find.textContaining('S6부터'), findsOneWidget);
+      expect(find.textContaining('이용 기록이 스토어에 제공'), findsOneWidget);
+      expect(find.textContaining('30%'), findsNothing); // 앱 안 결제 화면에는 열람률 문구 없음
       expect(t.takeException(), isNull);
     });
   }

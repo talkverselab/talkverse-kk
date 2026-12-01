@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../data/entitlement.dart';
 import '../services/curriculum_service.dart';
 import '../services/script_sync.dart';
+import '../services/usage.dart';
 import 'package:video_player/video_player.dart';
 
 import '../core/l10n.dart';
@@ -21,6 +22,9 @@ import '../core/embed_env.dart';
 /// 내용은 간단하게 시작해 차차 늘린다 — 회차를 늘리려면 JSON 에 lessons 만 더하면 된다.
 final _kDoneKey = pk('sense_course_done');
 const _kAsset = 'assets/data/grammar/sense_course.json';
+
+/// 화면 이름: 언어감각 급은 S1~S10(S = 세션, 사용자 11-29, ~/talkverse/VI_STANDARD.md §2). 내부 id·영상 주소는 `L<n>` 그대로.
+String senseLabel(String id) => id.replaceFirst(RegExp(r'^L'), 'S');
 
 class SenseCourse {
   static Map<String, dynamic>? _cache;
@@ -48,7 +52,7 @@ class SenseCourse {
             {...lv, 'lessons': (lv['lessons'] as List).cast<Map<String, dynamic>>().where(hasContent).toList()},
       ];
 
-  /// 잠긴 회차인가 — 무료 급 수(서버 freeSenseLevels, 없으면 1) 다음 급부터 이용권(PAYWALL_SPEC §2, 2026-11-23).
+  /// 잠긴 회차인가 — 무료 급 수(서버 freeSenseLevels, 없으면 5) 다음 급부터 이용권(PAYWALL_SPEC §2, 2026-11-23).
   static bool lockedAt(Map<String, dynamic> d, int flatIndex) {
     if (Entitlement.premium) return false;
     final f = flat(d);
@@ -127,7 +131,7 @@ class _SenseCourseScreenState extends State<SenseCourseScreen> {
     for (final lv in SenseCourse.levels(d)) {
       children.add(Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Text('${lv['id']}  ${lv['title']}',
+        child: Text('${senseLabel('${lv['id']}')}  ${lv['title']}',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
       ));
       var n = 1;
@@ -210,7 +214,9 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
   void initState() {
     super.initState();
     SenseCourse.load().then((d) {
-      if (mounted) setState(() => _all = SenseCourse.flat(d));
+      if (!mounted) return;
+      setState(() => _all = SenseCourse.flat(d));
+      if (widget.index < _all!.length) Usage.sense('${_all![widget.index].$2['id']}');
     });
   }
 
@@ -252,7 +258,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${lv['id']} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
+        title: Text('${senseLabel('${lv['id']}')} · ${isRef ? tr('참고') : trf('{0}회', [n])}  ${ls['title']}', overflow: TextOverflow.ellipsis),
         actions: const [KoReadingToggleAction()],
       ),
       body: ListView(

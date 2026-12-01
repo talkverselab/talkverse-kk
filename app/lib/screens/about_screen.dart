@@ -24,7 +24,7 @@ class AboutScreen extends StatelessWidget {
         body: ListView(
           padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
           children: [
-            _Lead(tr('대사에서 자주 나오는 말은 아주 적습니다. 처음 45개 단어가 대사의 55%를 차지하고, 477개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(R1~R5)을 나눕니다.')),
+            _Lead(tr('대사에서 자주 나오는 말은 아주 적습니다. 처음 45개 단어가 대사의 55%를 차지하고, 477개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0A·L0B·L1~L3)을 나눕니다.')),
             const SizedBox(height: 18),
             _H(tr('1. 단어 기준')),
             if (kCliffReady) const _CliffTable() else _Para(tr('카자흐어 절벽 경계는 단어 목록(약 1,500어)을 만들 때 산출합니다 — 지금은 준비 중입니다.')),
@@ -32,12 +32,12 @@ class AboutScreen extends StatelessWidget {
             _H(tr('2. 산출 방식')),
             _Para(tr('말뭉치 — 공개 자막 167편, 약 60만 토큰. 카자흐스탄에서 만든 영화·드라마 대사 자료가 적어 대부분 번역 자막이고, 형태소는 자동 분석기로 나눴습니다(격접사·어미는 각각 한 토큰, 동사는 사전형). 더 큰 말뭉치가 생기면 다시 산출합니다.')),
             _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-            _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 R1·R2·R3·R4 의 끝. 80% 밖은 R5. 이 네 비율은 Talkverse 언어 앱 공통 기준입니다.')),
+            _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 L0A·L0B·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 언어 앱 공통 기준입니다.')),
             _Para(tr('단어 목록 — 앱의 1,500어는 이 경계에 맞춰 따로 정리한 학습용 목록이라, 순위가 말뭉치 순위와 꼭 같지는 않습니다.')),
             const SizedBox(height: 18),
             _H(tr('3. 앱에서 쓰는 곳')),
-            _Para(tr('절벽 단어 — R1→R5 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다.')),
-            _Para(tr('회화 — 카자흐어 회화는 R3 까지, 약 150편을 만듭니다.')),
+            _Para(tr('절벽 단어 — L0A→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+            _Para(tr('회화 — 카자흐어 회화는 L3 까지, 약 150편을 만듭니다.')),
             const SizedBox(height: 24),
             const BrushDivider(),
             const SizedBox(height: 10),
@@ -78,7 +78,7 @@ class _Para extends StatelessWidget {
       );
 }
 
-/// 구간표 — R1~R5: 순위 범위 · 개수 · 누적 %. 막대는 구간 등폭 5칸.
+/// 구간표 — L0A~L3: 순위 범위 · 개수 · 누적 %. 막대는 구간 등폭 5칸.
 class _CliffTable extends StatelessWidget {
   const _CliffTable();
 
@@ -92,10 +92,10 @@ class _CliffTable extends StatelessWidget {
     var prev = 0;
     for (var i = 0; i < kCliffs.length && i < 4; i++) {
       final end = kCliffs[i];
-      rows.add(('R${i + 1}', '${prev + 1}-$end', '${end - prev}$unit', _pct[i]));
+      rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', _pct[i]));
       prev = end;
     }
-    rows.add(('R5', '${prev + 1}-$kWordCap', '${kWordCap - prev}$unit', '$kWordCapPct%'));
+    rows.add((kCliffNames.last, '${prev + 1}-$kWordCap', '${kWordCap - prev}$unit', '$kWordCapPct%'));
     return Container(
       decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(8)),
       child: Column(children: [
@@ -135,7 +135,7 @@ class _CliffTable extends StatelessWidget {
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 12),
-          child: Text(tr('격접사·어미도 각각 한 단어로 세고, 용언은 기본형으로 셉니다. R5 는 1,500위에서 끊습니다(누적 89.2%).'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
+          child: Text(tr('격접사·어미도 각각 한 단어로 세고, 용언은 기본형으로 셉니다. L3 은 1,500위에서 끊습니다(누적 89.2%).'), style: const TextStyle(color: AppColors.sumiLight, fontSize: 11, height: 1.5)),
         ),
       ]),
     );

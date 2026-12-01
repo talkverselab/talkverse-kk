@@ -337,8 +337,8 @@ class CurriculumService {
   static const serverUrl = 'https://talkverse.uk/api/curriculum/kk';
   static final _kServer = pk('curriculum_server');
   List<Map<String, dynamic>> _stages = [];
-  int _freeSense = 1, _freeSteps = 2;
-  /// 무료 언어감각 급 수 · 문법 스텝 수(PAYWALL_SPEC §2, 서버 커리큘럼 JSON 최상위 — 없으면 1·2).
+  int _freeSense = 5, _freeSteps = 2;
+  /// 무료 언어감각 급 수 · 문법 스텝 수(PAYWALL_SPEC §2, 서버 커리큘럼 JSON 최상위 — 없으면 5·2, 사용자 11-29 「무료는 s5까지 일단 통일」).
   int get freeSenseLevels => _freeSense;
   int get freeSteps => _freeSteps;
 
@@ -408,7 +408,7 @@ class CurriculumService {
       }
     }
     _stages = out;
-    _freeSense = ((j?['freeSenseLevels'] as num?) ?? 1).toInt();
+    _freeSense = ((j?['freeSenseLevels'] as num?) ?? 5).toInt();
     _freeSteps = ((j?['freeSteps'] as num?) ?? 2).toInt();
   }
 

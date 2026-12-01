@@ -1,3 +1,4 @@
+import '../services/usage.dart';
 import 'package:flutter/material.dart';
 
 import '../core/l10n.dart';
@@ -70,10 +71,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.sumi)),
                   const SizedBox(height: 10),
-                  // 이용권이 여는 것(PAYWALL_SPEC §2) — 1단계·글자·발음·단어 기본·언어감각 1급은 무료
+                  // 이용권이 여는 것(PAYWALL_SPEC §2) — 1단계·글자·발음·단어 기본·언어감각 S1~S5 는 무료
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계부터 끝까지')),
                   _row(Icons.check_circle, tr('회화 2단계 이상 모든 편(음성·장면 그림 포함)')),
-                  _row(Icons.check_circle, tr('언어감각 익히기 2급부터')),
+                  _row(Icons.check_circle, tr('언어감각 익히기 S6부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, tr('앞으로 추가되는 회화·장면 그림·음성도 추가 결제 없이')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 폰·태블릿 어디서나')),
@@ -148,6 +149,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4),
                   ),
+                  Text(AppLangPrefs.isKo ? Usage.storeRefundLine : Usage.storeRefundLineEn, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
                   const LegalLinks(),
                 ]),
               ),

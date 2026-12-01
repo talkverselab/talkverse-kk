@@ -7,6 +7,7 @@ import '../data/account.dart';
 import '../data/entitlement.dart';
 import '../data/purchase.dart';
 import '../screens/login_screen.dart';
+import 'usage_rate_tile.dart';
 
 /// 프로필 '계정' 칸 — Talkverse ID(한자 앱 me_screen 의 계정 칸을 옮김, 2026-11-02).
 /// 로그인 전: 로그인 타일 / 후: 이름·이메일·로그아웃·계정 삭제(스토어 심사 요구). 아래에 평생 이용권·구매 복원.
@@ -31,6 +32,7 @@ class AccountSection extends StatelessWidget {
                     title: Text((u['display_name'] as String?) ?? tr('이름 없음')),
                     subtitle: u['email'] == null ? null : Text(u['email'] as String, style: const TextStyle(fontSize: 12)),
                   ),
+                  const UsageRateTile(), // 유료 화면 열람률(환불 기준)
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.logout, color: AppColors.tintaLight),

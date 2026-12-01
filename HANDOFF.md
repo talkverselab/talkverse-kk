@@ -106,3 +106,11 @@
 - 마지막 빌드: Zealot 9(https://apps.talkverse.uk/ABjlY/655)·TestFlight 2611230337 — 11-23 오후 수정(이용권·로그인·복원)은 단독 빌드엔 아직 없음(통합 앱 1.0.0+15 에 묶임).
 - **11-29 임시 파일 정리**(uk 「언어세션들에 임시파일 삭제 요청」): app/android/.gradle·app/ios/Pods·.wrangler 2·__pycache__·옛 로그 5(Grok·Gemini·TTS 실행 기록)·scratchpad 지움 → 약 15MB(build/·.dart_tool 은 11-23 에 이미 지움). 남김: 커밋 안 한 검수 프롬프트·브리프, 초안, 서명 키.
 - **다시 열면 할 일(11-29 공지)**: `~/talkverse/VI_STANDARD.md` 항목(L 표기·언어감각 S1~S10·열람 기록·결제 문구) 확인, 단계 이름 R→L 화면 글자, 언어감각 무료 S5(freeSenseLevels 기본값·잠금). 카자흐어 출시 예정 2027 가을(미얀마어 다음).
+
+## 2026-12-01 — 절벽 이름 L0A·L0B·L1~L3 + 베트남어 기준(VI_STANDARD) 맞춤
+- 화면 글자만: 절벽 `cliffLabel`(lib/core/cliff.dart), 단어·앱 소개·홈 메뉴·표시 언어 사전, 회화 이름 L1~L3(R0·R4·R5 편 없음). 내부 키 R1~R5·편 id 그대로.
+- 언어감각 S1~S10(`senseLabel`), 무료 S5(기본값 5, `curriculum_kk.json` rev 4 = 서버 rev 3 과 내용 같음).
+- 열람 기록 v2: `lib/usage_log.dart`(공용 복사)·`lib/services/usage.dart`, 화면 ID conv/<편>·sense/<회>, 목록 `app/tool/usage_catalog.json` 80개(무료 40·유료 40, `python3 tools/usage_catalog_kk.py`). 내 정보 열람률 칸, 결제 화면 이용 기록 한 줄. 문법 스텝 화면은 kk 에 없음. 맞춤 회화 메뉴는 숨김 그대로(§6 해당 없음).
+- 테스트 43건 통과, analyze 0. 빌드·실기기 확인은 안 함.
+- 회화↔구간 어긋남은 재지 못함: 회화 줄에 사전형(lemma)이 없고 카자흐어는 접사가 붙어 형태 분석이 있어야 함.
+- 살필 것(안 고침): ① 홈 「오늘의 미션」(main_screen `_TodayMission`)이 L1 편을 다 외우면 잠금 확인 없이 L2 편을 연다. ② 앱 소개 각주 「누적 89.2%」와 표의 88.5%(cliff.dart)가 다르다. 사전의 옛 키(49개·522개)도 화면 글(45·477)과 달라 번역이 안 나온다.

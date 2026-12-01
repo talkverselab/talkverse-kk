@@ -52,10 +52,10 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
     final out = {'ALL': tr('전체')};
     var from = 1;
     for (var i = 0; i < kCliffs.length; i++) {
-      out['R${i + 1}'] = 'R${i + 1} · $from-${kCliffs[i]}';
+      out['R${i + 1}'] = '${kCliffNames[i]} · $from-${kCliffs[i]}';
       from = kCliffs[i] + 1;
     }
-    out['R5'] = 'R5 · $from-$kWordCap';
+    out['R5'] = '${kCliffNames.last} · $from-$kWordCap';
     if (_withConv) out['C'] = tr('회화');
     return out;
   }
@@ -243,7 +243,7 @@ class _UnitBlock extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
-              child: Text(conv ? tr('회화') : first.region, style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800)),
+              child: Text(conv ? tr('회화') : cliffLabel(first.region), style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800)),
             ),
           ]),
         ),

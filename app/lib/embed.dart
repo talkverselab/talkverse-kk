@@ -14,6 +14,7 @@ import 'main.dart';
 import 'services/achievement_service.dart';
 import 'services/content_sync.dart';
 import 'services/script_sync.dart';
+import 'services/usage.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 
@@ -41,6 +42,7 @@ Future<void> _embedInit(bool embedded) async {
   if (!embedded) await migrateStorage(); // 단독 앱만 옛 저장 이름에서 한 번 옮긴다
   appDb = AppDatabase();
   await SeedLoader(appDb).seedIfNeeded();
+  Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   await KoReadingPrefs.load();
   await AppLangPrefs.load();
   await LearnerPrefs.load(); // 학습자 이름·성별 — 화자 A 의 목소리·{name}(언어 공통)
