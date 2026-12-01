@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """카자흐어 절벽구간 분석 페이지(2026-12-01, ~/talkverse/NOTICES.md 「절벽구간 분석 아티팩트」 — 분석만, 앱 구간은 바꾸지 않는다).
 
-  ~/.venvs/kk-corpus/bin/python tools/corpus/cliff_report_kk.py <lang_kk_full.csv> <출력 폴더> <분석기 모델 폴더> [모집단 낱말 수 — 지금 판은 3048]
+  ~/.venvs/kk-corpus/bin/python tools/corpus/cliff_report_kk.py <lang_kk_full.csv> <출력 폴더> <분석기 모델 폴더> [모집단 낱말 수 — 지금 판은 2000]
 
 - 끊는 법은 베트남어 세션의 cliff_levels.py 와 같다: ① 전체 55·60% 직전 = L0A·L0B ② L0 뺀 나머지의 55% 직전 = L1
   ③ L0·L1 뺀 나머지의 60·70·80% 직전 = L2·L3·L4.
@@ -20,14 +20,16 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src, out, model = sys.argv[1], sys.argv[2], sys.argv[3]
 rows = list(csv.DictReader(open(src, encoding='utf-8')))
 ALLTOK, ALLTYPES = sum(int(r['freq']) for r in rows), len(rows)
-NPOP = int(sys.argv[4]) if len(sys.argv) > 4 else 0     # 모집단 = 이름을 뺀 빈도 상위 N개(사용자 12-01 「3048단어로 모집단」). 0 이면 표 전체
+NPOP = int(sys.argv[4]) if len(sys.argv) > 4 else 0     # 모집단 = 이름을 뺀 빈도 상위 N개(사용자 12-01 「절벽구간은 모집단 2000개까지를 기준으로만」). 0 이면 표 전체
 PROP = sum(int(r['freq']) for r in rows if r['pos'] == 'PROPN') / ALLTOK * 100
 if NPOP:
     rows = [r for r in rows if r['pos'] != 'PROPN'][:NPOP]
 W = [r['word'] for r in rows]; F = [int(r['freq']) for r in rows]; P = [r['pos'] for r in rows]
 TOT = sum(F)
 LV = levels(F)                       # [(이름, 끝 순위)]
-NAMES = [n for n, _ in LV] + ['L4 밖']
+LV = LV[:5]                          # 소수언어 — L3 에서 끝(사용자 12-01 「L3에서 끊자 소수언어잖아」). 80% 문턱(L4)은 쓰지 않는다
+K = len(LV); LAST = LV[-1][0]; OUT = LAST + ' 밖'
+NAMES = [n for n, _ in LV] + [OUT]
 ENDS = [e for _, e in LV] + [len(F)]
 rank = {w: i + 1 for i, w in enumerate(W)}
 lv_of = lambda r: next(i for i, e in enumerate(ENDS) if r <= e)
@@ -66,20 +68,20 @@ for i, row in enumerate(table):
     lo, hi = row['from'] - 1, row['to']
     row['conv_holds'] = sum(1 for w in W[lo:hi] if w in seen) / (hi - lo) * 100
     row['conv_holds_n'] = sum(1 for w in W[lo:hi] if w in seen)
-for e in eps:   # 편 배치: 아는 낱말 90% 를 처음 넘는 구간(L4 까지 안 되면 L4)
+for e in eps:   # 편 배치: 아는 낱말 90% 를 처음 넘는 구간(끝 구간까지 안 되면 끝 구간)
     n = sum(len(l) - 1 for l in e['lines'])
-    cum = [sum(1 for l in e['lines'] for x in l[:-1] if x <= i) / n * 100 for i in range(6)]
+    cum = [sum(1 for l in e['lines'] for x in l[:-1] if x <= i) / n * 100 for i in range(K)]
     e['cum'] = cum
-    e['place'] = max(2, next((i for i, c in enumerate(cum) if c >= 90), 5))
+    e['place'] = max(2, next((i for i, c in enumerate(cum) if c >= 90), K - 1))
 
 json.dump({'total_tokens': TOT, 'types': len(F), 'all_tokens': ALLTOK, 'all_types': ALLTYPES, 'names_pct': PROP, 'levels': table, 'conv': {'episodes': len(eps), 'lines': len(all_lines), 'tokens': ntok,
-           'not_in_table': len(unknown)}, 'place': {NAMES[i]: sum(e['place'] == i for e in eps) for i in range(2, 6)}},
+           'not_in_table': len(unknown)}, 'place': {NAMES[i]: sum(e['place'] == i for e in eps) for i in range(2, K)}},
           open(f'{out}/cliff_levels_kk.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # ── 페이지 ──
 app = {r['word']: r for r in csv.DictReader(open(f'{R}/app/assets/data/freq/kk_words.csv', encoding='utf-8'))}
 POSKO = {'PROPN': '이름', 'SUFF': '접사', 'AUX': '보조 동사', 'INTJ': '감탄사'}
-C = ['c0', 'c1', 'c2', 'c3', 'c5', 'c6', 'c4']
+C = ['c0', 'c1', 'c2', 'c3', 'c5', 'c6'][:K] + ['c4']
 E = html.escape
 n0 = lambda v: f'{v:,}'
 p1 = lambda v: f'{v:.1f}'
@@ -117,7 +119,7 @@ def graph(title, start, cuts, xmax, note):
     return ''.join(o)
 
 
-a, b, l1, l2, l3, l4 = [e for _, e in LV]
+a, b, l1, l2, l3 = [e for _, e in LV]; l4 = l3
 h = []
 h.append(f'''<title>카자흐어 절벽구간</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -166,23 +168,23 @@ ul.note{{margin:0;padding-left:1.2em;max-width:70ch}} ul.note li{{margin:4px 0}}
 <p class="mut">대사에 나오는 말을 자주 쓰는 순서로 세우면 앞쪽 몇십 개가 절반을 넘게 차지하고, 뒤로 갈수록 한 낱말이 보태는 몫이 급하게 줄어듭니다. 그 경사가 꺾이는 자리에서 구간을 끊습니다. 카자흐어는 낱말에 접사가 붙으므로 기본형 하나와 굴절 접사 하나하나를 각각 한 낱말로 셉니다. 대사 {n0(ALLTOK)}토큰, 낱말 종류 {n0(ALLTYPES)}개 가운데 이름({PROP:.1f}%)을 빼고 자주 쓰는 순서로 앞 {n0(len(F))}개만 모집단으로 삼아, 그 합을 100%로 놓았습니다. 이 {n0(len(F))}개가 전체 대사의 {TOT / ALLTOK * 100:.1f}%입니다. 이 페이지는 분석이고, 앱의 구간은 아직 그대로입니다.</p></header>''')
 
 # 합친 안
-h.append('<section><h2>합친 안 — L0A · L0B · L1 · L2 · L3 · L4</h2>')
-h.append(f'<p class="mut">전체 누적 55 · 60% 직전에서 L0A · L0B를 끊고, L0를 뺀 나머지의 55% 직전에서 L1을, L0 · L1을 뺀 나머지의 60 · 70 · 80% 직전에서 L2 · L3 · L4를 끊었습니다. 끝 순위는 {" · ".join(n0(e) for _, e in LV)}위입니다.</p>')
+h.append('<section><h2>합친 안 — L0A · L0B · L1 · L2 · L3</h2>')
+h.append(f'<p class="mut">전체 누적 55 · 60% 직전에서 L0A · L0B를 끊고, L0를 뺀 나머지의 55% 직전에서 L1을, L0 · L1을 뺀 나머지의 60 · 70% 직전에서 L2 · L3을 끊었습니다. 소수언어라 L3에서 끝내고, 그 뒤는 학습 범위 밖으로 둡니다. 끝 순위는 {" · ".join(n0(e) for _, e in LV)}위입니다.</p>')
 h.append('<div class="bars" style="margin-top:12px"><span class="lab">낱말 수</span><div class="bar">' + ''.join(
     f'<span class="{C[i]}" style="flex:{r["words"]}" title="{r["level"]} {n0(r["words"])}개"></span>' for i, r in enumerate(table)) + '</div><span class="lab">덮는 몫</span><div class="bar">' + ''.join(
     f'<span class="{C[i]}" style="flex:{r["share"]:.1f}" title="{r["level"]} {p1(r["share"])}%p"><b>{r["level"] if r["share"] >= 6 else ""}</b></span>' for i, r in enumerate(table)) + '</div></div>')
 h.append(f'<div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>모집단 안 누적</th><th>전체 대사 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {len(eps)}편에서 아는 낱말(누적)</th><th>통째로 읽히는 줄(누적)</th></tr></thead><tbody>')
 for i, r in enumerate(table):
     h.append(f'<tr><th><span class="dot {C[i]}"></span>{r["level"]}</th><td>{n0(r["from"])}~{n0(r["to"])}위</td><td>{n0(r["words"])}</td><td>{p1(r["share"])}%p</td><td>{p1(r["cum"])}%</td><td>{p1(r["cum"] * TOT / ALLTOK)}%</td><td>{r["per100"]:.2f}</td><td class="grp">{p1(r["conv_known"])}%</td><td>{p1(r["conv_lines"])}%</td></tr>')
-h.append(f'</tbody></table></div><p class="sm" style="margin-top:8px">「L4 밖」은 {n0(l4 + 1)}위부터 모집단 끝 {n0(len(F))}위까지입니다. 덮는 몫과 100개당 %p는 모집단 합 기준입니다. 회화 열은 그 구간까지 다 익혔을 때의 값입니다. 「L4 밖」 줄이 100%가 안 되는 것은 모집단에 없는 낱말(이름, 드문 낱말, 분석이 어긋난 꼴 {n0(len(unknown))}종) 때문입니다.</p></section>')
+h.append(f'</tbody></table></div><p class="sm" style="margin-top:8px">「{OUT}」은 {n0(l4 + 1)}위부터 모집단 끝 {n0(len(F))}위까지입니다. 덮는 몫과 100개당 %p는 모집단 합 기준입니다. 회화 열은 그 구간까지 다 익혔을 때의 값입니다. 「{OUT}」 줄이 100%가 안 되는 것은 모집단에 없는 낱말(이름, 드문 낱말, 분석이 어긋난 꼴 {n0(len(unknown))}종) 때문입니다.</p></section>')
 
 # 그래프
 h.append('<section><h2>L0 포함 — 전체 낱말로 끊기</h2>' + graph('L0 포함 누적', 0, [(0, a), (1, b)], max(300, b * 5),
          f'모집단 합을 100%로 놓은 누적 곡선입니다. 55% 직전 {n0(a)}위에서 L0A, 60% 직전 {n0(b)}위에서 L0B가 끝납니다. 가로는 {n0(max(300, b * 5))}위까지만 그렸습니다.') + '</section>')
 h.append('<section><h2>L0 제외 — 나머지로 다시 끊기</h2>' + graph('L0 제외 누적', b, [(2, l1)], min(len(F), b + (l1 - b) * 3),
          f'L0({n0(b)}위까지)를 빼고 남은 빈도 합을 100%로 놓았습니다. 55% 직전 {n0(l1)}위에서 L1이 끝납니다.') + '</section>')
-h.append('<section><h2>L0 · L1 제외 — 한 번 더 끊기</h2>' + graph('L0·L1 제외 누적', l1, [(3, l2), (4, l3), (5, l4)], min(len(F), l1 + round((l4 - l1) * 1.25)),
-         f'L0 · L1({n0(l1)}위까지)을 빼고 남은 빈도 합을 100%로 놓았습니다. 60 · 70 · 80% 직전 {n0(l2)} · {n0(l3)} · {n0(l4)}위에서 L2 · L3 · L4가 끝납니다. 55~60% 사이 좁은 구간은 L2에 합쳤습니다.') + '</section>')
+h.append('<section><h2>L0 · L1 제외 — 한 번 더 끊기</h2>' + graph('L0·L1 제외 누적', l1, [(3, l2), (4, l3)], min(len(F), l1 + round((l3 - l1) * 1.4)),
+         f'L0 · L1({n0(l1)}위까지)을 빼고 남은 빈도 합을 100%로 놓았습니다. 60 · 70% 직전 {n0(l2)} · {n0(l3)}위에서 L2 · L3이 끝납니다. 55~60% 사이 좁은 구간은 L2에 합쳤습니다.') + '</section>')
 
 # 회화가 담은 구간 낱말
 h.append(f'<section><h2>지금 회화가 구간 낱말을 담은 비율</h2><p class="mut">회화 {len(eps)}편 {n0(len(all_lines))}줄({n0(ntok)}토큰)에 한 번이라도 나온 낱말이 그 구간 낱말의 몇 %인지입니다.</p>'
@@ -192,8 +194,8 @@ for i, r in enumerate(table):
 h.append('</tbody></table></div></section>')
 
 # 회화 배치
-h.append(f'<section><h2>회화 배치 — 지금 {len(eps)}편을 구간에 놓기</h2><p class="mut">편마다 「그 구간까지 익히면 대사 낱말의 몇 %를 아는가」를 재어 90%를 처음 넘는 구간에 놓았습니다. L0에는 회화를 두지 않으므로 가장 낮은 자리는 L1이고, L4까지 익혀도 90%가 안 되는 편은 L4에 넣었습니다. 괄호는 L1까지 / L2까지 익혔을 때 아는 낱말 비율이고, 앞의 L1~L3은 지금 앱의 단계입니다.</p>')
-for i in range(2, 6):
+h.append(f'<section><h2>회화 배치 — 지금 {len(eps)}편을 구간에 놓기</h2><p class="mut">편마다 「그 구간까지 익히면 대사 낱말의 몇 %를 아는가」를 재어 90%를 처음 넘는 구간에 놓았습니다. L0에는 회화를 두지 않으므로 가장 낮은 자리는 L1이고, L3까지 익혀도 90%가 안 되는 편은 L3에 넣었습니다. 괄호는 L1까지 / L2까지 익혔을 때 아는 낱말 비율이고, 앞의 L1~L3은 지금 앱의 단계입니다.</p>')
+for i in range(2, K):
     es = sorted((e for e in eps if e['place'] == i), key=lambda e: -e['cum'][2])
     if not es:
         h.append(f'<div class="lv"><span class="dot {C[i]}"></span><b>{NAMES[i]}</b> <span class="sm">0편</span></div>')
@@ -207,7 +209,7 @@ h.append('</section>')
 # 낱말 목록
 h.append('<section><h2>구간별 낱말</h2><p class="mut">순위 · 낱말 · 독음 · 뜻입니다. 독음과 뜻은 앱 단어 목록에 있는 낱말만 채웠습니다. 접사는 대표형과 이름으로 적었습니다.</p>')
 filled = 0
-for i in range(6):
+for i in range(K):
     lo, hi = table[i]['from'] - 1, table[i]['to']
     h.append(f'<details class="lv"><summary><span class="dot {C[i]}"></span><b>{NAMES[i]}</b><span class="sm">{n0(lo + 1)}~{n0(hi)}위 · {n0(hi - lo)}개</span></summary><ul class="tiles">')
     for k in range(lo, hi):
@@ -218,7 +220,7 @@ for i in range(6):
         filled += bool(ar or m)
         h.append(f'<li><span class="rk">{k + 1}</span><span class="kk">{E(word)}</span>' + (f'<span class="rd">{E(rd)}</span>' if rd else '') + (f'<span class="ko">{E(ko)}</span>' if ko else '') + '</li>')
     h.append('</ul></details>')
-h.append(f'<p class="sm" style="margin-top:8px">L4까지 {n0(l4)}개 가운데 독음 · 뜻을 채운 것은 {n0(filled)}개입니다.</p></section>')
+h.append(f'<p class="sm" style="margin-top:8px">L3까지 {n0(l3)}개 가운데 독음 · 뜻을 채운 것은 {n0(filled)}개입니다.</p></section>')
 
 # 방법과 한계
 h.append(f'''<section><h2>잰 방법과 한계</h2><ul class="note">
@@ -233,4 +235,4 @@ open(f'{out}/cliff_kk.html', 'w', encoding='utf-8').write('\n'.join(h))
 print('끝 순위', [e for _, e in LV])
 for r in table:
     print(f"{r['level']:6} {r['from']:>6}~{r['to']:<6} {r['words']:>6}개 {r['share']:5.1f}%p 누적 {r['cum']:5.1f}% 100개당 {r['per100']:.2f} | 아는 낱말 {r['conv_known']:5.1f}% 줄 {r['conv_lines']:5.1f}% 담음 {r['conv_holds']:5.1f}%")
-print('배치', {NAMES[i]: sum(e['place'] == i for e in eps) for i in range(2, 6)}, '· 표에 없는 낱말', len(unknown), unknown[:40])
+print('배치', {NAMES[i]: sum(e['place'] == i for e in eps) for i in range(2, K)}, '· 표에 없는 낱말', len(unknown), unknown[:40])
