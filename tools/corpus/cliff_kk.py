@@ -8,15 +8,13 @@
 - 단위: 형태소 분석기(stanza kk)로 낱말의 기본형(동사는 사전형 -у) 하나 + 붙은 굴절 접사 하나하나(복수·소유·격·부정·시제·인칭·부동사·분사·동명사)를
   각각 한 토큰으로 세어 분자·분모 모두에 넣는다(몽골어 「격접사·어미는 각각 한 토큰」과 같은 뜻). 접사 토큰은 대표형(「-да (처격)」 식)으로 묶는다.
 - 문장부호·숫자·라틴 문자 낱말은 뺀다. 고유명사·감탄사는 남긴다. 청각장애인용 소리 설명(괄호·대괄호·♪)은 지운다.
-출력: lang_kk_top2500.csv(rank,word,pos,frequency,cum_pct,region — 인명이 섞여 저장소 밖에 둘 것) · kk_cliff_summary.json
+출력: lang_kk_full.csv(word,freq,pos — 전체) · lang_kk_top2500.csv(rank,word,pos,frequency,cum_pct,region — 인명이 섞여 저장소 밖에 둘 것) · kk_cliff_summary.json
 """
 import csv, json, re, sys, time, zipfile
 from collections import Counter
 
 import stanza
 
-src, out = sys.argv[1], sys.argv[2]
-MODEL_DIR = sys.argv[3] if len(sys.argv) > 3 else None
 TAG_RE = re.compile(r'<[^>]+>')
 SDH = re.compile(r'\([^)]*\)|\[[^\]]*\]|♪[^♪]*♪?|^\s*-\s*')
 CYR = re.compile(r'[а-яёәғқңөұүһі]', re.I)
@@ -112,38 +110,47 @@ def docs(zf):
         yield key, [re.sub(r'\s+', ' ', l).strip() for l in lines if l.strip()]
 
 
-nlp = stanza.Pipeline('kk', processors='tokenize,pos,lemma', dir=MODEL_DIR, verbose=False, download_method=None, tokenize_no_ssplit=True)
-cnt = Counter(); pos = {}; total = 0; ndoc = 0; t0 = time.time()
-with zipfile.ZipFile(src) as zf:
-    for key, lines in docs(zf):
-        lines = [l for l in lines if l]
-        for i in range(0, len(lines), 400):
-            d = nlp('\n\n'.join(lines[i:i + 400]))
-            for s in d.sentences:
-                for w in s.words:
-                    for tok, p in tokens(w):
-                        cnt[tok] += 1; total += 1; pos.setdefault(tok, p)
-        ndoc += 1
-        print(f'{ndoc} docs · {total} tokens · {time.time() - t0:.0f}s', flush=True)
+def main():
+    src, out = sys.argv[1], sys.argv[2]
+    MODEL_DIR = sys.argv[3] if len(sys.argv) > 3 else None
+    nlp = stanza.Pipeline('kk', processors='tokenize,pos,lemma', dir=MODEL_DIR, verbose=False, download_method=None, tokenize_no_ssplit=True)
+    cnt = Counter(); pos = {}; total = 0; ndoc = 0; t0 = time.time()
+    with zipfile.ZipFile(src) as zf:
+        for key, lines in docs(zf):
+            lines = [l for l in lines if l]
+            for i in range(0, len(lines), 400):
+                d = nlp('\n\n'.join(lines[i:i + 400]))
+                for s in d.sentences:
+                    for w in s.words:
+                        for tok, p in tokens(w):
+                            cnt[tok] += 1; total += 1; pos.setdefault(tok, p)
+            ndoc += 1
+            print(f'{ndoc} docs · {total} tokens · {time.time() - t0:.0f}s', flush=True)
 
-ranked = cnt.most_common()
-rows = []; cum = 0.0; cuts = {}
-for r, (wd, n) in enumerate(ranked, 1):
-    fr = n / total; cum += fr
-    for i, th in enumerate((55, 60, 70, 80)):
-        if f'R{i + 1}' not in cuts and cum * 100 >= th:
-            cuts[f'R{i + 1}'] = (r, round(cum * 100, 1))
-    if r <= 2500:
-        rows.append([r, wd, pos[wd], f'{fr:.6f}', f'{cum * 100:.2f}', None])
-ends = [cuts[k][0] for k in ('R1', 'R2', 'R3', 'R4')]
-for row in rows:
-    row[5] = next((f'R{i + 1}' for i, e in enumerate(ends) if row[0] <= e), 'R5')
-import os
-os.makedirs(out, exist_ok=True)
-with open(f'{out}/lang_kk_top2500.csv', 'w', newline='') as fo:
-    wr = csv.writer(fo); wr.writerow(['rank', 'word', 'pos', 'frequency', 'cum_pct', 'region']); wr.writerows(rows)
-cum_at = lambda k: float(rows[min(k, len(rows)) - 1][4])
-summary = {'docs': ndoc, 'tokens': total, 'types': len(cnt), 'cuts': cuts, 'cum_1500': cum_at(1500), 'cum_2500': cum_at(2500),
-           'suffix_share_pct': round(100 * sum(n for w, n in cnt.items() if pos[w] == 'SUFF') / total, 1)}
-json.dump(summary, open(f'{out}/kk_cliff_summary.json', 'w'), ensure_ascii=False, indent=1)
-print('CLIFF_DONE', json.dumps(summary, ensure_ascii=False))
+    ranked = cnt.most_common()
+    rows = []; cum = 0.0; cuts = {}
+    for r, (wd, n) in enumerate(ranked, 1):
+        fr = n / total; cum += fr
+        for i, th in enumerate((55, 60, 70, 80)):
+            if f'R{i + 1}' not in cuts and cum * 100 >= th:
+                cuts[f'R{i + 1}'] = (r, round(cum * 100, 1))
+        if r <= 2500:
+            rows.append([r, wd, pos[wd], f'{fr:.6f}', f'{cum * 100:.2f}', None])
+    ends = [cuts[k][0] for k in ('R1', 'R2', 'R3', 'R4')]
+    for row in rows:
+        row[5] = next((f'R{i + 1}' for i, e in enumerate(ends) if row[0] <= e), 'R5')
+    import os
+    os.makedirs(out, exist_ok=True)
+    with open(f'{out}/lang_kk_full.csv', 'w', newline='') as fo:  # 전체 빈도표(word,freq,pos) — 절벽구간 분석(cliff_levels)용, 저장소 밖
+        wr = csv.writer(fo); wr.writerow(['word', 'freq', 'pos']); wr.writerows([w, n, pos[w]] for w, n in ranked)
+    with open(f'{out}/lang_kk_top2500.csv', 'w', newline='') as fo:
+        wr = csv.writer(fo); wr.writerow(['rank', 'word', 'pos', 'frequency', 'cum_pct', 'region']); wr.writerows(rows)
+    cum_at = lambda k: float(rows[min(k, len(rows)) - 1][4])
+    summary = {'docs': ndoc, 'tokens': total, 'types': len(cnt), 'cuts': cuts, 'cum_1500': cum_at(1500), 'cum_2500': cum_at(2500),
+               'suffix_share_pct': round(100 * sum(n for w, n in cnt.items() if pos[w] == 'SUFF') / total, 1)}
+    json.dump(summary, open(f'{out}/kk_cliff_summary.json', 'w'), ensure_ascii=False, indent=1)
+    print('CLIFF_DONE', json.dumps(summary, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

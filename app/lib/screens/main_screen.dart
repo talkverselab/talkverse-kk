@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/entitlement.dart';
 
 import '../core/pane.dart';
 import '../core/platform.dart';
@@ -327,6 +328,12 @@ class _TodayMissionState extends State<_TodayMission> {
     final ratio = _total == 0 ? 0.0 : _learned / _total;
     return InkWell(
       onTap: () async {
+        // 옛 레벨 L2·L3 = 회화 R2·R3 — 이용권 없으면 편을 열지 않고 결제 화면(잠금 구멍 고침 2026-12-01)
+        if (dialogueLevelLocked(meta.level.replaceFirst('L', 'R'))) {
+          await Entitlement.showPaywall(context);
+          if (mounted) setState(() {});
+          return;
+        }
         await openPane(context, (_) => EpisodeScreen(meta: meta));
         _load();
       },
