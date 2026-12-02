@@ -140,7 +140,9 @@ def graph(title, start, cuts, tail_name):
 
 
 h = []
-h.append(f'''<title>카자흐어 절벽구간과 진행률</title>
+h.append(f'''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>카자흐어 절벽구간과 진행률</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -177,10 +179,11 @@ summary:focus-visible{{outline:2px solid var(--c3);outline-offset:3px}}
 .rk{{font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}}
 .vi{{font-family:var(--vi);font-weight:600;font-size:16px;line-height:1.3;overflow-wrap:anywhere}}
 .rd{{font-size:12px;color:var(--mut)}} .ko{{font-size:12px;overflow-wrap:anywhere}}
+a{{color:var(--c5)}}
 svg{{width:100%;height:auto;display:block}}.g{{stroke:var(--line);stroke-width:1}}.cut{{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 3}}.ax{{fill:var(--mut);font-size:11px;font-family:var(--kr)}}.leg{{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:8px 0 0}}.fig{{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}}.tiles li.x{{opacity:.55;border-style:dashed}}
 .mt{{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}}.mt span{{display:block;height:100%}}.mv{{font-size:12px;color:var(--mut)}}td.m{{white-space:nowrap;text-align:left}}
 .sub{{display:block;font-size:11px;color:var(--mut);font-weight:400}}td.tx{{text-align:left;white-space:normal;min-width:120px}}
-</style>
+</style></head><body>
 <main>
 <header><h1>카자흐어 절벽구간과 진행률</h1>
 <p class="mut">{datetime.datetime.now().strftime("%Y년 %-m월 %-d일 %H:%M")} 기준입니다. 확정한 절벽구간(L0 1~{b}위 · L1 ~{l1} · L2 ~{l2} · L3 ~{l3}위, 소수언어라 L3까지)으로 회화와 낱말이 어디까지 됐는지 정리했고, 아래쪽에 구간을 끊은 방법과 그래프, 낱말 목록을 붙였습니다. 낱말은 기본형 하나와 굴절 접사 하나하나를 각각 한 개로 셉니다. 회화는 {len(eps)}편입니다.</p></header>''')
@@ -203,6 +206,16 @@ h.append(f'<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 �
 h.append('<div class="tw" style="margin-top:12px"><table style="min-width:420px"><thead><tr><th>L3 도메인(임시)</th>' + ''.join(f'<th>{d}</th>' for d in ('여행', '생활', '연애', '친구·문화', '일·공부')) + '<th>합</th></tr></thead><tbody><tr><th>옛 회화 편 수</th>'
          + ''.join(f'<td>{doms.get(d, 0)}</td>' for d in ('여행', '생활', '연애', '친구·문화', '일·공부')) + f'<td>{len(kept[4])}</td></tr></tbody></table></div>')
 h.append('<p class="sm" style="margin-top:6px">도메인 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다. 지금 앱의 묶음(생존 · 여행 → 여행, 친구 · 문화 → 친구·문화)을 그대로 옮긴 것입니다.</p></section>')
+
+# 리뷰 진행률(사용자 12-02 kk 창 「진행률 아티팩트에 리뷰진행률도 올려 아티팩트 링크도 달아주고」)
+REVIEW_URL = 'https://claude.ai/artifact/M1zFWoUq9aERFQav5kgLL8'
+rs = json.load(open(f'{R}/data/review/page/status.json')) if os.path.exists(f'{R}/data/review/page/status.json') else {}
+written = {i: len(glob.glob(f'{R}/data/newconv/parsed/l{i - 1}_*.json')) for i in (2, 3)}
+h.append(f'<section><h2>리뷰 진행률</h2><p class="mut">리뷰 페이지: <a href="{REVIEW_URL}">카자흐어 리뷰</a> — 고칠 곳에 메모를 남기는 곳입니다. 메모가 없으면 이상 없음으로 봅니다.</p>'
+         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>대상</th><th>전체</th><th style="text-align:left">Gemini 작성 · 검수</th><th>리뷰 페이지에 올라온 것</th><th>리뷰 끝</th></tr></thead><tbody>'
+         f'<tr><th>{dot(0)}L0 자주 쓰는 문장</th><td>{len(l0s)}문장</td><td class="m">{meter(0, rs.get("l0_seen", 0), len(l0s))}<span class="sub">검수 받음 · 고침 제안 {rs.get("l0_flag", 0)}건</span></td><td>{len(l0s)}문장</td><td>0</td></tr>'
+         + ''.join(f'<tr><th>{dot(i)}{NAMES[i]} 새 회화</th><td>{PLAN[i][0]}편</td><td class="m">{meter(i, written[i], PLAN[i][0])}<span class="sub">Gemini가 쓴 편</span></td><td>{written[i]}편</td><td>0</td></tr>' for i in (2, 3))
+         + '</tbody></table></div><p class="sm" style="margin-top:6px">L0 검수 제안은 리뷰 페이지에 「지금 → 제안」으로 모아 두었고, 아직 앱에는 반영하지 않았습니다. 새 회화는 Gemini가 한 편씩 쓰는 대로 올립니다.</p></section>')
 
 # ② 레벨별 낱말 목표
 h.append('<section><h2>레벨별 낱말 목표</h2><div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>')
@@ -267,8 +280,9 @@ for i in range(K):
     lo, hi = band(i)
     h.append(f'<details class="lv"><summary>{dot(i)}<b>{NAMES[i]}</b><span class="sm">{n0(lo + 1)}~{n0(hi)}위 · 학습 {n0(hi - lo)}개</span></summary><ul class="tiles">' + ''.join(tile(k) for k in range(lo, hi)) + '</ul></details>')
 h.append(f'<details class="lv"><summary>{dot(5)}<b>학습범위 밖</b><span class="sm">{n0(l3 + 1)}위~ · {n0(len(F) - l3)}개 · 지우지 않고 둠(앞 400개만 보임)</span></summary><ul class="tiles">' + ''.join(tile(k, True) for k in range(l3, min(len(F), l3 + 400))) + '</ul></details>')
-h.append('</div></section></main>')
-open(f'{out}/cliff_kk.html', 'w', encoding='utf-8').write('\n'.join(h))
+h.append('</div></section></main></body></html>')
+os.makedirs(f'{out}/progress', exist_ok=True)
+open(f'{out}/progress/index.html', 'w', encoding='utf-8').write('\n'.join(h))
 print('끝 순위', ENDS, '· 남긴 편', {NAMES[i]: len(kept[i]) for i in (2, 3, 4)}, '· L3 도메인', doms)
 for name, lo, hi, upto in [('L0', 0, b, 1), ('L1', b, l1, 2), ('L2', l1, l2, 3), ('L3', l2, l3, 4)]:
     print(name, hi - lo, '만남', sum(w in seen_upto[upto] for w in W[lo:hi]), '어디든', sum(w in seen_any for w in W[lo:hi]))

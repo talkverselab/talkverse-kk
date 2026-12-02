@@ -60,3 +60,4 @@ db/gemini_check/
 # Python
 scripts/__pycache__/
 *.pyc
+data/_local/

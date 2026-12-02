@@ -138,3 +138,5 @@
 - **12-02 사용자(kk 창) 「바꿔」**: 옛 회화 60편의 `{name}` 도 **Джин(진)** 으로 바꿈 — speakers.A 60편 + 대사 1턴(r1_love_a22). 서버 원고 rev 6, db 8, r1_love_a22 음성 다시 올림. 학습자 목소리(남·여 판)는 화자 A 기준이라 그대로. 미공개 초안(data/drafts)의 {name} 은 안 바꿈.
 - **12-02 사용자(kk 창) 「레벨별 낱말폭을 벗어나는건 괜찮아 자연스러움이 더 중요해」**: 새 회화는 자연스러움이 먼저. 구간 낱말은 참고로만 주고 억지로 넣게 하지 않는다. 낱말 폭을 벗어났다는 이유로 고치거나 다시 쓰게 하지 않는다.
 - **12-02 사용자(kk 창) 「랜덤 챗방-> 언어교류앱으로 수정」**: 새 회화의 장소로 「랜덤 챗방」을 쓰지 않는다 — 언어교류앱으로.
+- **12-02 아티팩트 주소 바뀜(세션 계정이 lab → jhaha 로 바뀌어 옛 주소 BfW2F52U… 는 이 세션에서 못 고침)**: 진행률 = https://claude.ai/artifact/6jzrX2NVkcwPc1VBPMDhvH (slug 2e7e95d5-066a-4504-8a84-f79968fedf12, 「리뷰 진행률」 구획 + 리뷰 페이지 링크 추가) · 리뷰 페이지 = https://claude.ai/artifact/M1zFWoUq9aERFQav5kgLL8 (slug a21a0e0e-c1bd-476b-b406-5e0f888c0309, db `reviews/kk_v1` notes{id: 글}). 다시 만들기: `python3 tools/review/review_page_kk.py`(→ data/review/page/index.html) → `cliff_progress_kk.py`(→ ~/corpus/kk/out2/progress/index.html, 올릴 때는 `data/_local/progress/` 로 복사 — 저장소 밖 파일은 올리지 못함, 이 폴더는 gitignore).
+- 12-02 Gemini(자동 모드)는 긴 답을 자주 끊는다 → L0 검수는 5문장씩(`data/l0/review/part/`), `GEMINI_MODE=자동 GEMINI_MUST='|' GEMINI_STABLE=4`.

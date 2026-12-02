@@ -12,8 +12,10 @@ E = html.escape
 # L0 + Gemini 검수
 l0 = []
 for st in json.load(open(f'{R}/data/l0/kk_l0_sentences.json', encoding='utf-8'))['sets']:
-    rv, f = {}, f"{R}/data/l0/review/{st['id']}_gemini.md"
-    if os.path.exists(f):
+    rv = {}
+    for f in [f"{R}/data/l0/review/{st['id']}_gemini.md"] + sorted(glob.glob(f"{R}/data/l0/review/part/{st['id']}_*_gemini.md")):   # 하루치 답 또는 5문장 조각 답
+        if not os.path.exists(f):
+            continue
         for l in open(f, encoding='utf-8'):
             m = re.match(r'^\s*(\d+)\s*\|(.*)$', l)
             if m:
@@ -131,4 +133,5 @@ h.append('''</main>
 </script></body></html>''')
 os.makedirs(f'{R}/data/review/page', exist_ok=True)
 open(f'{R}/data/review/page/index.html', 'w', encoding='utf-8').write('\n'.join(h))
+json.dump({'l0': len(l0), 'l0_seen': seen, 'l0_flag': len(flag), 'conv_wait': len(conv), 'conv_done': len(done_ids)}, open(f'{R}/data/review/page/status.json', 'w'))
 print('L0', len(l0), '검수 받음', seen, '제안', len(flag), '· 새 회화', len(conv))
