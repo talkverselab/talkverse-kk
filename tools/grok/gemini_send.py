@@ -33,7 +33,7 @@ def run(c):
     for _ in range(60):  # 입력창·모델 단추가 뜰 때까지
         time.sleep(0.5)
         model = (c.ev(MODEL) or '').strip()
-        if model and model != '자동' and c.ev("!!" + BOX): break  # 2026-11-22: 새 탭은 잠깐 「자동」으로 떴다가 마지막 모드로 바뀐다
+        if model and (model != '자동' or WANT == '자동') and c.ev("!!" + BOX): break  # GEMINI_MODE=자동 이면 고르지 않고 그대로(사용자 12-02 kk 창 「일반모드로 해」)  # 2026-11-22: 새 탭은 잠깐 「자동」으로 떴다가 마지막 모드로 바뀐다
         if model == '자동' and c.ev("!!" + BOX):  # 2026-11-22: 새 탭이 「자동」으로 뜨면 선택기에서 Neon 을 고른다
             r = c.ev("document.querySelector('[aria-label*=\"모드 선택 도구\"]').getBoundingClientRect().toJSON()")
             for tp in ('mousePressed', 'mouseReleased'): c.call('Input.dispatchMouseEvent', type=tp, x=r['x'] + r['width'] / 2, y=r['y'] + r['height'] / 2, button='left', clickCount=1)
@@ -44,7 +44,7 @@ def run(c):
         return 'BLOCKED' if 'google.com/sorry' in (c.ev('location.href') or '') else 'NOINPUT'
     # 2026-11-23: 로그인 판정 — 「로그인」 단추가 있으면 손님 상태. 보내지 않고 물러난다(uk: 자동 모드는 한도 표시가 아님).
     if c.ev("[...document.querySelectorAll('a,button')].some(e=>/^(로그인|Sign in)$/.test(e.innerText.trim()))"): return 'LOGGEDOUT'
-    if 'Lite' in model or model.startswith(('Hydrogen', '자동')): return 'BADMODEL ' + model
+    if WANT != '자동' and ('Lite' in model or model.startswith(('Hydrogen', '자동'))): return 'BADMODEL ' + model
     c.ev(BOX + ".focus()")
     c.call('Input.insertText', text=open(src, encoding='utf-8').read().strip()); time.sleep(1)
     for _ in range(5):
@@ -53,7 +53,7 @@ def run(c):
     else:
         return 'NOSEND'
     last, stable, blank = '', 0, 0
-    for k in range(60):
+    for k in range(int(os.environ.get('GEMINI_WAIT', '60'))):
         time.sleep(5)
         path = c.ev('location.pathname') or ''
         busy = c.ev(BUSY)
@@ -65,12 +65,13 @@ def run(c):
             blank = 0; c.call('Page.reload'); time.sleep(6); continue
         if cur and cur == last and not busy:
             stable += 1
-            if stable >= 2: break
+            if stable >= int(os.environ.get('GEMINI_STABLE', '2')): break  # 「자동」 모드는 쓰다가 10초 넘게 쉬는 일이 있어 끊긴 답이 저장됐다(12-02) — 그때는 GEMINI_STABLE=6
         else: stable = 0
         last = cur
     if not last:
         return 'TIMEOUT %s q %s r %s' % (c.ev('location.pathname'), c.ev("document.querySelectorAll('user-query').length"), c.ev("document.querySelectorAll('model-response').length"))
-    if sum(m in last for m in '①②③④⑤') < 5:  # 검수 항목이 없는 답은 저장하지 않는다
+    MUST = os.environ.get('GEMINI_MUST', '①②③④⑤')  # 답에 꼭 있어야 하는 글자들(회화 검수 양식). 다른 양식은 GEMINI_MUST 로 바꾼다(빈 값 = 검사 안 함)
+    if sum(m in last for m in MUST) < len(MUST):  # 양식이 아닌 답은 저장하지 않는다
         return 'REFUSED ' + last.strip()[:60].replace('\n', ' ')
     open(dst, 'w', encoding='utf-8').write(f'<!-- Gemini 모델: {model} -->\n' + last.strip() + '\n')
     return 'OK ' + dst
