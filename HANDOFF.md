@@ -63,7 +63,7 @@
 ## 2026-11-22 — 콜드 출시 준비(사용자 「막힌 것은 각자 판단대로 완료」, 빌드 범위 「콜드출시 가능할 때까지」 — uk 경유)
 세션이 스스로 고른 것(사용자 확인 전):
 - **회화 = Grok 대사 45편만**(급마다 30%: R1 27·R2 11·R3 7, 반전·형식 고르게 `data/grok/rewrite_45.txt`). 2026-11-18 원칙대로 Claude 초안 150편은 `data/drafts/` 로 빼 앱에 넣지 않음. 「빠른」 모드는 초안 대사를 첨부하면 베끼므로 대사 칸을 비운 뼈대(`tools/grok/brief.py`)를 보냄. 나머지 105편을 Grok 으로 쓸지는 사용자 결정 대기.
-- **사용자 리뷰는 건너뜀**(uk: 「사용자 리뷰 — 그냥 진행」). Gemini 검수는 M4 9226(chrome-grok-vi, 구글 로그인된 공용 프로필)에서 페르시아어 다음 차례 — fa 가 「9226 끝」을 보내면 `GEMINI_CDP_PORT=9226 /usr/bin/python3 tools/grok/gemini_batch.py data/review/dialogues/list.tsv -j 1 --gap 60`(M6→M4 `ssh -fN -L 9226:127.0.0.1:9226 macmini4`), 끝나면 9226 크롬을 끈다. 지적 중 실제 오류만 Grok 에 다시 쓰게 해 반영(Claude 가 대사를 고치지 않음).
+- **사용자 리뷰는 건너뜀**(uk: 「사용자 리뷰 — 그냥 진행」). Gemini 검수는 M4 9226(chrome-grok-vi, 구글 로그인된 공용 프로필)에서 페르시아어 다음 차례 — fa 가 「9226 끝」을 보내면 `GEMINI_CDP_PORT=9226 /usr/bin/python3 tools/grok/gemini_batch.py data/review/dialogues/list.tsv -j 1 --gap 60`(M6→M4 `ssh -fN -L 9226:127.0.0.1:9226 macmini4`), 끝나면 9226 크롬을 끈다. 지적 중 실제 오류만 Grok 에 다시 쓰게 해 반영(Claude 가 대사를 고치지 않음). **[12-02 무효: 9226(chrome-grok-vi)은 베트남어 세션 전용 — 아래 「크롬은 자기 것만」]**
 - **서버 원고**: ScriptSync(일본어앱 빌드 113·114) 이식, `assets/data/script_rev.json` 은 rev 0 자리표 — Gemini 반영 뒤 `cd app && python3 tools/script_publish.py --init` 으로 rev 1 올리고 커밋(R2 `script/kk/`, 읽는 주소 `https://auth.talkverse.uk/art/script/kk/…`).
 - **빈 메뉴 채움**: 단어표 1,190(talkversehanja kk.csv) · 주제 단어(품사별 빈도순 + 음식 50) · 표현 66 · 접사 18(표준 문법 규칙) · 동사 80 활용(규칙 생성, 불규칙 есту, 단어표의 шықу 철자는 동사표에서만 шығу 로) · 언어감각 7급(문장은 Grok 회화에서 `tools/build_sense_course.py`, 설명만 한국어, 영상 없음 = 「영상 준비 중」).
 - **장면 컷 10장**: 캐릭터 시트가 없어 시트 1 + 컷 10(3편 4+3+3). uk 그림 순서 ru → ar → hi → **kk** → my → pt, 힌디어앱의 「Grok 끝」이 시작 신호, 끝나면 크롬 끄고 「Grok 끝」을 uk·미얀마어앱에. 통과는 세션 판단.
@@ -72,7 +72,7 @@
 남은 것: Gemini 45편 → 반영 → 서버 --init → 시트·장면 컷 → 빌드(Zealot·TestFlight, 빌드 번호 7 이상) → uk 에 통합 앱 연결 한 줄(커밋·`kk_app`·새 의존성 video_player·crypto·새 에셋 script_rev.json·grammar/·rev).
 
 ## 2026-11-22 저녁 — 결과·남은 것
-- **Gemini 검수 44/45 끝**(Gemini 4 **Neon** — 3.1 Pro 가 없어짐, M4 9226, 결과 `data/review/dialogues/<id>_gemini.md`). 남은 1편 `r3_work_a2` — Neon 한도가 22:45 에 초기화돼서 남김. 9226 크롬은 끔(M4 0개).
+- **Gemini 검수 44/45 끝**(Gemini 4 **Neon** — 3.1 Pro 가 없어짐, M4 9226, 결과 `data/review/dialogues/<id>_gemini.md`). 남은 1편 `r3_work_a2` — Neon 한도가 22:45 에 초기화돼서 남김. 9226 크롬은 끔(M4 0개). **[12-02 무효: 9226(chrome-grok-vi)은 베트남어 세션 전용 — 아래 「크롬은 자기 것만」]**
   - 새 탭이 「자동」 모드로 떠서 `tools/grok/gemini_send.py` 가 선택기에서 Neon 을 고르게 고침(`GEMINI_MODE` 로 바꿀 수 있음, 카본은 클릭해도 안 바뀜). 백그라운드 작업이 두 번 죽어 배치는 `screen -dmS kk-gemini` 로 돌림.
   - 지적 수(①문법·③말투·④한국어·⑤풍습): 31·19·39·29, ②「교과서체」는 거의 모든 편. Gemini 의 문법 지적 중 틀린 것도 있음(түсу+탈격 강요, келмейді ме, рахмет 표기).
 - **Grok 반영 아직** — 도구 준비 끝: `zsh tools/grok/fix_run.sh data/grok/fix_list.txt`(규칙 `tools/prompts/fix_grok_kk.md`: Grok 이 동의하는 실제 오류만 다시 씀, 취향 지적은 둠) → `python3 tools/grok/fix_apply.py --write` → `python3 tools/check_dialogues.py --fix-rd` → `python3 tools/build_sense_course.py` → `python3 tools/build_legacy_levels.py` + version.json db+1 → `cd app && python3 tools/script_publish.py --publish`(rev 2, 깔린 앱이 받음). **PC 크롬이 막혀 멈춤**: 18:16 재부팅 뒤 D: 디스크 과부하(uk 추정) — pl·hu·kk·mn 크롬 모두 grok.com 빈 화면. uk 가 「PC 크롬 풀림」을 보내면 pl → hu → kk → mn 순서로 켬. 켜기 전 9231→9257 쿠키 동기화·빠른 모드.
@@ -87,13 +87,13 @@
 - **회화 음성 60편 1240줄**: Azure kk-KZ(Aigul·Daulet) 작업 기계에서 미리 생성 `doppler run -p keys -c prd -- python3 tools/tts/azure_pack.py <편…|all> --upload`(R2 audio/kk + D1 audio_lines). 앱은 `DialogueAudio`(서버 녹음이 지금 대사와 같을 때) → 기존 합성. 키는 앱에 넣지 않음(uk). 대사가 바뀐 편은 그 편만 다시.
 - **토크버스 커리큘럼**: 일본어 기준(ja ceb91c3) 옮김 + 칩 줄 Wrap(c941757). 홈 카드로 보임(사용자 「넣어야지」). AI 회화 작성은 `kCustomScriptLive=false` 숨김.
 - **언어감각 10급**: L8~10 은 Claude 작성(`data/sense/claude_levels.json`, 사용자 「언어감각 10급은 클로드로만」), 빈 스텝 숨김 + 서버 목록 그대로(테스트 `test/grammar_server_test.dart`).
-- **Gemini 자동 이어 돌리기**: screen `kk-gem-auto`(`tools/grok/gemini_auto.sh`) — 검수 안 된 편(지금 16: r3_work_a2 + 새 15)을 M4 9226 에서, 남이 쓰면 30분 뒤, 한도면 1시간 뒤, 0 이면 끝. `data/review/dialogues/WAIT` 가 있으면 멈춤. 9226 은 00:05 에 로그아웃이었다가 hu 가 복구했다고 알림(사용자 허락이라고 hu 전언).
+- **Gemini 자동 이어 돌리기**: screen `kk-gem-auto`(`tools/grok/gemini_auto.sh`) — 검수 안 된 편(지금 16: r3_work_a2 + 새 15)을 M4 9226 에서, 남이 쓰면 30분 뒤, 한도면 1시간 뒤, 0 이면 끝. `data/review/dialogues/WAIT` 가 있으면 멈춤. 9226 은 00:05 에 로그아웃이었다가 hu 가 복구했다고 알림(사용자 허락이라고 hu 전언). **[12-02 무효: 9226(chrome-grok-vi)은 베트남어 세션 전용 — 아래 「크롬은 자기 것만」]**
 - **보류(uk 「재개」 전 Grok 금지)**: 옛 45편 Gemini 지적 반영 41편(3편은 `data/grok/fix/` 에 받음, 도구 `fix_run.sh`·`fix_apply.py`).
 - 빌드: Zealot 8 · TestFlight 2611230007. iOS 는 디스크 10GB↑·`pgrep -x xcodebuild` 확인 후, 끝나면 build/ 삭제(uk 규칙).
 
 ## 2026-11-23 03시 — Gemini 60편 검수·Grok 반영 끝
 - 사용자 「그록사용해!」 → 옛 45편 Gemini 지적 Grok 반영 140줄 + 새 16편 48줄(M4 9257 `GROK_HOST=m4`, `tools/grok/fix_run.sh` → `fix_apply.py --write`, 둔 지적은 이유와 함께 `data/grok/fix/applied.md`). 지난 expressions 정리, 서버 원고 **rev 4**, db 7, 바뀐 편 음성 다시(1240줄).
-- Gemini 60편 검수 끝(9226, 사용자가 직접 로그인 — 쿠키 복사는 실패·금지). `gemini_send.py` 는 「로그인」 단추가 보이면 LOGGEDOUT 으로 물러남. 자동 예약 screen `kk-gem-auto` 는 WAIT 로 멈춰 둠(남은 편 0).
+- Gemini 60편 검수 끝(9226, 사용자가 직접 로그인 — 쿠키 복사는 실패·금지). `gemini_send.py` 는 「로그인」 단추가 보이면 LOGGEDOUT 으로 물러남. 자동 예약 screen `kk-gem-auto` 는 WAIT 로 멈춰 둠(남은 편 0). **[12-02 무효: 9226(chrome-grok-vi)은 베트남어 세션 전용 — 아래 「크롬은 자기 것만」]**
 - 남은 것: 나머지 초안 90편(사용자 결정), 원어민 확인.
 
 ## 2026-11-28 — 세션 닫음(uk 「베트남어·일본어만 남기고 언어 세션 닫음」, 사용자 지시)
@@ -129,3 +129,5 @@
 - **L0 음성**: Azure 남·여 판 400줄 올림 — `CLOUDFLARE_ACCOUNT_ID=8112cfd34ae39ba9d47725ed5409d638 doppler run -p keys -c prd -- python3 tools/tts/azure_pack.py l0 --upload`(편 id `l0_d01`~`l0_d10`, 턴 = 묶음 안 차례). 문장을 고치면 그 묶음만 다시. **계정 id 를 주지 않으면 wrangler 가 계정 둘 사이에서 멈춘다**(11-29 에 `.wrangler/` 캐시를 지운 뒤부터).
 - **소수언어 회화 계획 확정**(사용자 mn 창, uk 전달): L3 까지 · 새 회화 L1 20편×8턴 · L2 30편×12턴 · L3 는 턴 제한 없이 도메인별 · 옛 회화는 거의 다 L3. **새 회화 쓰기는 아직 시작 안 함**(누가 쓰는지 사용자 결정 대기), 앱 화면도 그대로.
 - **아티팩트 = 「카자흐어 절벽구간과 진행률」 한 페이지**(같은 주소 6판, 베트남어 형식): `tools/corpus/cliff_progress_kk.py <full.csv> <out> <모델>`(옛 cliff_report_kk.py 는 지움). 옛 회화 분류(베트남어 기준 90%·밖 4종 이하·L2 구간 3종 이상): L1 0 · L2 9 · L3 51편(도메인 임시: 여행 12·생활 10·연애 12·친구·문화 11·일·공부 6), 편별 값은 `~/corpus/kk/out2/cliff_progress_kk.json`. 만나는 낱말: L0 40/40 · L1 71/184 · L2 57/502 · L3 20/189. 95% 목표를 소수언어에 둘지는 미정.
+
+- **12-02 크롬은 자기 것만(uk)**: M4 9226(`~/chrome-grok-vi`)과 그 터널은 베트남어 세션 전용 — 쓰지도 끄지도 않는다. kk 의 Gemini·Grok 은 kk 포트 9257·프로필 `~/chrome-grok-kk` 로만(도구 기본값 바꿈: `gemini_send.py`·`gemini_auto.sh`). 구글 로그인은 사용자가 그 크롬에 직접(쿠키 복사 금지) — 안 돼 있으면 이 창에서 사용자에게 요청하고 보류. 터널은 내가 연 pid 만 끈다. 지금 kk 크롬·터널 없음, Gemini·Grok 정지 그대로.
