@@ -399,6 +399,56 @@
    "page": "sense/L10-ref",
    "tier": "pro",
    "title": "S10 하는 중·해 본 일 한눈에"
+  },
+  {
+   "page": "l0/d01",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 1일"
+  },
+  {
+   "page": "l0/d02",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 2일"
+  },
+  {
+   "page": "l0/d03",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 3일"
+  },
+  {
+   "page": "l0/d04",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 4일"
+  },
+  {
+   "page": "l0/d05",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 5일"
+  },
+  {
+   "page": "l0/d06",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 6일"
+  },
+  {
+   "page": "l0/d07",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 7일"
+  },
+  {
+   "page": "l0/d08",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 8일"
+  },
+  {
+   "page": "l0/d09",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 9일"
+  },
+  {
+   "page": "l0/d10",
+   "tier": "free",
+   "title": "L0 자주 쓰는 문장 10일"
   }
  ]
 }

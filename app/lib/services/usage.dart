@@ -39,6 +39,7 @@ class Usage {
 
   static void dialogue(String episodeId) => UsageLog.view('conv/$episodeId');
   static void sense(String lessonId) => UsageLog.view('sense/$lessonId');
+  static void l0(int day) => UsageLog.view('l0/d${day.toString().padLeft(2, '0')}');
 
   /// 유료 화면 중 연 수·전체(로그인했고 서버가 답할 때만). 못 받으면 null.
   static Future<({int viewed, int total, int cut})?> summary() async {

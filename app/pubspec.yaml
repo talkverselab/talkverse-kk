@@ -83,6 +83,7 @@ flutter:
     - assets/data/script_rev.json
     - assets/curriculum_kk.json
     - assets/data/grammar/
+    - assets/data/sentences/
     - assets/data/freq/
     - assets/data/vocab/
     - assets/audio/

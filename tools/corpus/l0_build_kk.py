@@ -22,9 +22,11 @@ for i, (kk, rd, ko) in enumerate(rows, 1):
     cnt.update(set(toks))
     sents.append({'id': f's{i:03d}', 'kk': kk, 'rd': rd, 'ko': ko})
 hit = [w for w in L0 if cnt[w]]
-out = {'_meta': f'카자흐어 L0 자주 쓰는 문장 — Claude 초안(2026-12-02, 원어민·Gemini 검수 전). 하루 20문장 누적 복습. L0 낱말 {len(hit)}/{len(L0)} 덮음(자동 분석 기준).',
+out = {'_meta': f'카자흐어 L0 자주 쓰는 문장 — Claude 작성(2026-12-02, 사용자 「L0는 리뷰없이 바로 게시」 — 원어민 검수 전). 하루 20문장 누적 복습. L0 낱말 {len(hit)}/{len(L0)} 덮음(자동 분석 기준).',
        'sets': [{'id': f'l0_d{d + 1:02d}', 'title': f'자주 쓰는 문장 {d + 1}일', 'sentences': sents[d * 20:d * 20 + 20]} for d in range((len(sents) + 19) // 20)]}
-json.dump(out, open(f'{R}/data/l0/kk_l0_sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for dst in (f'{R}/data/l0/kk_l0_sentences.json', f'{R}/app/assets/data/sentences/kk_l0_sentences.json'):   # 앱 묶음에도 같은 파일
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('문장', len(sents), '· L0 낱말', len(hit), '/', len(L0), f'= {len(hit) / len(L0) * 100:.1f}%')
 print('안 나온 것', [w for w in L0 if not cnt[w]])
 print('문장 수(낱말별)', {w: cnt[w] for w in L0})

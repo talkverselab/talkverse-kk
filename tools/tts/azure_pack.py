@@ -2,12 +2,16 @@
 """회화 음성(카자흐어) — Azure kk-KZ(여 AigulNeural·남 DauletNeural)으로 턴별 남성판·여성판 mp4 → R2 `audio/kk/<편>/<턴>_<m|f>.mp4` + D1 `audio_lines`.
 MOSS·VoxCPM 이 카자흐어를 못 읽어 클라우드 TTS 를 쓴다(GPU 를 안 쓰므로 새벽 규칙 대상 아님). 목소리가 둘뿐이라 인물마다 높낮이·빠르기로 구분한다.
 학습자(A) 이름 자리는 남성판 「Алекс」, 여성판 「Эмма」. A 가 아닌 턴은 두 판의 소리가 같다(구조를 단순하게 두 파일·두 줄).
-  doppler run -p keys -c prd -- python3 tools/tts/azure_pack.py <편id…|all> [--upload]
+  doppler run -p keys -c prd -- python3 tools/tts/azure_pack.py <편id…|all|l0> [--upload]
 목록 = data/tts/audio_kk.json(리뷰 페이지용). 몽골어앱 tools/tts/azure_pack.py 를 옮김(2026-11-22, 사용자 「카자흐어 회화 45편 음성 TTS하면 되는거 아니야」)."""
 import datetime, glob, hashlib, html, json, os, subprocess, sys, tempfile, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EP = {os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/app/assets/data/dialogues/R*/*/*.json')}
+# L0 자주 쓰는 문장 — 묶음(l0_dNN) 하나를 편처럼: 턴 = 묶음 안 차례, 화자 = 학습자({name}) → 남성판 Daulet·여성판 Aigul
+L0F = f'{R}/app/assets/data/sentences/kk_l0_sentences.json'
+L0 = {st['id']: {'speakers': {'A': '{name}'}, 'turns': [{'num': i, 'speaker': 'A', 'tl': x['kk'], 'rd': x['rd'], 'ko': x['ko']} for i, x in enumerate(st['sentences'], 1)]}
+      for st in (json.load(open(L0F, encoding='utf-8'))['sets'] if os.path.exists(L0F) else [])}
 NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Эмма', '엠마', '에마')}
 FIX = {'Айгерім': ('F', '+6%', '+6%'), 'Мадина': ('F', '-3%', '0%'), 'Дәурен': ('M', '-5%', '-3%'), 'Ержан': ('M', '+3%', '+2%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '할아버지', '삼촌', '아버지')
@@ -63,7 +67,7 @@ def synth(text, v, emo, out):
 
 
 def rows(ep, tmp):
-    d = json.load(open(EP[ep], encoding='utf-8')); out = []
+    d = L0[ep] if ep in L0 else json.load(open(EP[ep], encoding='utf-8')); out = []
     for t in d['turns']:
         nm = d['speakers'].get(t['speaker'], '')
         for g in 'mf':
@@ -92,7 +96,7 @@ def put(r):
 
 def main():
     UP = '--upload' in sys.argv; eps = [x for x in sys.argv[1:] if x != '--upload']
-    eps = sorted(EP) if eps == ['all'] else eps
+    eps = sorted(EP) if eps == ['all'] else sorted(L0) if eps == ['l0'] else eps
     q = lambda s: "'" + s.replace("'", "''") + "'"
     for ep in eps:
         tmp = tempfile.mkdtemp()

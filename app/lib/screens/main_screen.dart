@@ -12,6 +12,7 @@ import 'chunk_search_screen.dart';
 import 'affix_screens.dart';
 import 'dialogue_screen.dart';
 import 'curriculum_screen.dart';
+import 'l0_course_screen.dart';
 import 'custom_script_screen.dart';
 import 'verb_map_screen.dart';
 import 'episode_screen.dart';
@@ -250,6 +251,8 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 // 토크버스 커리큘럼 — 전 언어 공통, 회화 메뉴 위(사용자 지시 2026-11-22, 기준 ~/talkverse/CURRICULUM_SPEC.md · 일본어앱 ceb91c3)
+                const L0HomeCard(), // L0 자주 쓰는 문장(무료, 2026-12-02)
+                const SizedBox(height: 10),
                 const CurriculumHomeCard(),
                 const SizedBox(height: 14),
                 _MenuGrid(),
