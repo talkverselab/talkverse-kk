@@ -67,7 +67,6 @@
 - **서버 원고**: ScriptSync(일본어앱 빌드 113·114) 이식, `assets/data/script_rev.json` 은 rev 0 자리표 — Gemini 반영 뒤 `cd app && python3 tools/script_publish.py --init` 으로 rev 1 올리고 커밋(R2 `script/kk/`, 읽는 주소 `https://auth.talkverse.uk/art/script/kk/…`).
 - **빈 메뉴 채움**: 단어표 1,190(talkversehanja kk.csv) · 주제 단어(품사별 빈도순 + 음식 50) · 표현 66 · 접사 18(표준 문법 규칙) · 동사 80 활용(규칙 생성, 불규칙 есту, 단어표의 шықу 철자는 동사표에서만 шығу 로) · 언어감각 7급(문장은 Grok 회화에서 `tools/build_sense_course.py`, 설명만 한국어, 영상 없음 = 「영상 준비 중」).
 - **장면 컷 10장**: 캐릭터 시트가 없어 시트 1 + 컷 10(3편 4+3+3). uk 그림 순서 ru → ar → hi → **kk** → my → pt, 힌디어앱의 「Grok 끝」이 시작 신호, 끝나면 크롬 끄고 「Grok 끝」을 uk·미얀마어앱에. 통과는 세션 판단.
-- 음성은 새벽 01:00~07:00 만(전역 규칙) — 아직 없음.
 
 남은 것: Gemini 45편 → 반영 → 서버 --init → 시트·장면 컷 → 빌드(Zealot·TestFlight, 빌드 번호 7 이상) → uk 에 통합 앱 연결 한 줄(커밋·`kk_app`·새 의존성 video_player·crypto·새 에셋 script_rev.json·grammar/·rev).
 
@@ -80,7 +79,7 @@
 - **장면 컷 12장 게시**(`/art/kk/scene/manifest` count 12) — `ssh macmini4 'zsh -lc "cd ~/talkverse-uk && /usr/bin/python3 tools/grok_art.py scene kk"'` 로 직접(uk 허락). 다음에 컷을 푸시하면 uk 에 「art 당겨 주세요」.
 - **심사 전 빈 화면 정리**(`e2a18c4`): 학습 탭 = R 회화 목록(옛 L 목록은 전 급 「준비 중」이었음), 문장 카드·말하기·청크 검색·오늘의 학습은 옛 `L1~L3.json`(DB turns)만 읽어 비어 있었음 → `tools/build_legacy_levels.py` 가 R 회화에서 생성(441문장). 회화를 바꾸면 이 스크립트 + version.json db+1. 영상 칸은 주소 있을 때만.
 - 빌드: Zealot 7 · TestFlight 2611221913.
-- 사용자 결정 대기: 나머지 105편 Grok 작성 여부. 음성은 새벽만(아직 없음).
+- 사용자 결정 대기: 나머지 105편 Grok 작성 여부.
 
 ## 2026-11-23 새벽 — 60편·음성·커리큘럼·문법 서버
 - **회화 60편**(사용자 「카자흐어 60편만 우선 완성」): 초안 105편 중 15편(R1 3·R2 6·R3 6, `data/grok/rewrite_15.txt`)을 M4 크롬 9257(`~/chrome-grok-kk`, `GROK_HOST=m4`)에서 Grok 빠른 모드로 → 앱(R1 30·R2 17·R3 13). 서버 원고 **rev 2**(61 파일). 나머지 90편은 그 뒤(사용자).
