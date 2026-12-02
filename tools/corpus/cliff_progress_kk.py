@@ -211,10 +211,10 @@ h.append('<p class="sm" style="margin-top:6px">도메인 묶음의 이름과 개
 REVIEW_URL = 'https://claude.ai/artifact/M1zFWoUq9aERFQav5kgLL8'
 rs = json.load(open(f'{R}/data/review/page/status.json')) if os.path.exists(f'{R}/data/review/page/status.json') else {}
 written = {i: len(glob.glob(f'{R}/data/newconv/parsed/l{i - 1}_*.json')) for i in (2, 3)}
-h.append(f'<section><h2>리뷰 진행률</h2><p class="mut">리뷰 페이지: <a href="{REVIEW_URL}">카자흐어 리뷰</a> — 고칠 곳에 메모를 남기는 곳입니다. 메모가 없으면 이상 없음으로 봅니다.</p>'
-         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>대상</th><th>전체</th><th style="text-align:left">Gemini 작성 · 검수</th><th>리뷰 페이지에 올라온 것</th><th>리뷰 끝</th></tr></thead><tbody>'
-         f'<tr><th>{dot(0)}L0 자주 쓰는 문장</th><td>{len(l0s)}문장</td><td class="m">{meter(0, rs.get("l0_seen", 0), len(l0s))}<span class="sub">검수 받음 · 고침 제안 {rs.get("l0_flag", 0)}건</span></td><td>{len(l0s)}문장</td><td>0</td></tr>'
-         + ''.join(f'<tr><th>{dot(i)}{NAMES[i]} 새 회화</th><td>{PLAN[i][0]}편</td><td class="m">{meter(i, written[i], PLAN[i][0])}<span class="sub">Gemini가 쓴 편</span></td><td>{written[i]}편</td><td>0</td></tr>' for i in (2, 3))
+h.append(f'<section><h2>새 회화 리뷰 진행</h2><p class="mut">리뷰 페이지: <a href="{REVIEW_URL}">카자흐어 리뷰</a> — 고칠 곳에 메모를 남기는 곳입니다. 메모가 없으면 이상 없음으로 봅니다.</p>'
+         '<div class="tw" style="margin-top:10px"><table><thead><tr><th>대상</th><th>목표</th><th style="text-align:left">쓴 편 수 / 목표</th><th>리뷰 마친 편 수</th><th>앱에 넣은 편 수</th></tr></thead><tbody>'
+         f'<tr><th>{dot(0)}L0 자주 쓰는 문장</th><td>{len(l0s)}문장</td><td class="m">{meter(0, rs.get("l0_seen", 0), len(l0s))}<span class="sub">검수 받음 · 고침 제안 {rs.get("l0_flag", 0)}건</span></td><td>검수 중</td><td>{len(l0s)}문장</td></tr>'
+         + ''.join(f'<tr><th>{dot(i)}{NAMES[i]} 새 회화</th><td>{PLAN[i][0]}편</td><td class="m">{meter(i, written[i], PLAN[i][0])}<span class="sub">Gemini가 쓴 편</span></td><td>{rs.get("conv_done", 0) if i == 2 else 0}편</td><td>0편</td></tr>' for i in (2, 3))
          + '</tbody></table></div><p class="sm" style="margin-top:6px">L0 검수 제안은 리뷰 페이지에 「지금 → 제안」으로 모아 두었고, 아직 앱에는 반영하지 않았습니다. 새 회화는 Gemini가 한 편씩 쓰는 대로 올립니다.</p></section>')
 
 # ② 레벨별 낱말 목표

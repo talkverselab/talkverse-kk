@@ -19,6 +19,7 @@ p{margin:0;max-width:64ch}.mut{color:var(--mut)}.sm{font-size:13px;color:var(--m
 .turn{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
 .turn b{color:var(--acc)}.turn.a b{color:var(--warn)}
 .was{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}.to{color:var(--ok);font-weight:800}
+select{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 textarea{width:100%;min-height:42px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical}
 textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:grid;grid-template-columns:36px 1fr;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line)}
@@ -34,7 +35,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <section><h2>새로 쓴 회화</h2>
 <p class="sm">아직 올라온 편이 없습니다. L1 20편과 L2 21편을 Gemini가 한 편씩 쓰는 대로 10편씩 여기에 올립니다.</p>
 </section>
-<section><h2>L0 자주 쓰는 문장 — Gemini 검수 제안 9건</h2><p class="sm">200문장 가운데 107문장의 검수 답을 받았습니다. Gemini가 고치자고 한 문장만 모았습니다. 아직 앱에는 반영하지 않았습니다.</p><div class="list" style="margin-top:10px">
+<section><h2>L0 자주 쓰는 문장 — Gemini 검수 제안 13건</h2><p class="sm">200문장 가운데 142문장의 검수 답을 받았습니다. Gemini가 고치자고 한 문장만 모았습니다. 아직 앱에는 반영하지 않았습니다.</p><div class="list" style="margin-top:10px">
 <div class="card"><div class="sm">3일차 · s048</div><div><span class="kk was" lang="kk">Бұл менің.</span> <span class="ko">이건 내 거야.</span></div><div class="to"><span class="kk" lang="kk">→ Бұл менікі.</span></div><textarea id="n-s048" data-k="s048" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Бұл менің. 메모"></textarea></div>
 <div class="card"><div class="sm">3일차 · s056</div><div><span class="kk was" lang="kk">Олар кім?</span> <span class="ko">저 사람들 누구야?</span></div><div class="to"><span class="kk" lang="kk">→ Олар кімдер?</span></div><p class="sm">복수 주어(Олар)에 맞춰 의문사도 복수형(кімдер)으로 쓰는 것이 카자흐어에서 훨씬 자연스럽습니다.</p><textarea id="n-s056" data-k="s056" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Олар кім? 메모"></textarea></div>
 <div class="card"><div class="sm">3일차 · s059</div><div><span class="kk was" lang="kk">Проблема жоқ.</span> <span class="ko">문제없어.</span></div><div class="to"><span class="kk" lang="kk">→ Ешқандай мәселе жоқ. (또는 Мәселе жоқ.)</span></div><p class="sm">&#x27;Проблема&#x27;는 러시아어 차용어이므로 카자흐스탄 표준 일상어인 &#x27;мәселе&#x27;로 고치는 것이 좋습니다.</p><textarea id="n-s059" data-k="s059" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Проблема жоқ. 메모"></textarea></div>
@@ -44,6 +45,10 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="card"><div class="sm">6일차 · s106</div><div><span class="kk was" lang="kk">Олай деме.</span> <span class="ko">그렇게 말하지 마.</span></div><div class="to"><span class="kk" lang="kk">→ Олай айтпа.</span></div><p class="sm">&quot;деме&quot;보다 &quot;айтпа&quot;가 카자흐어 일상 회화에서 압도적으로 자연스럽고 흔함.</p><textarea id="n-s106" data-k="s106" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Олай деме. 메모"></textarea></div>
 <div class="card"><div class="sm">6일차 · s108</div><div><span class="kk was" lang="kk">Мен істей аламын.</span> <span class="ko">나 할 수 있어.</span></div><div class="to"><span class="kk" lang="kk">→ Мен істей аламын. / Менің қолымнан келеді.</span></div><p class="sm">&quot;Мен істей аламын&quot;도 맞으나, 능력을 말할 때는 &quot;Менің қолымнан келеді&quot;가 훨씬 카자흐어다운 자연스러운 표현임. (혹은 구어체에서 주어 &quot;Мен&quot; 생략 가능)</p><textarea id="n-s108" data-k="s108" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Мен істей аламын. 메모"></textarea></div>
 <div class="card"><div class="sm">6일차 · s109</div><div><span class="kk was" lang="kk">Мен келе алмаймын.</span> <span class="ko">난 못 가.</span></div><div class="to"><span class="kk" lang="kk">→ Мен бара алмаймын.</span></div><p class="sm">&quot;келу&quot;는 화자 쪽으로 &#x27;오다&#x27;이므로, 한국어 &#x27;못 가(다)&#x27;의 정확한 대응어는 &quot;бару&quot;(가다)를 쓴 &quot;бара алмаймын&quot;임.</p><textarea id="n-s109" data-k="s109" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Мен келе алмаймын. 메모"></textarea></div>
+<div class="card"><div class="sm">6일차 · s118</div><div><span class="kk was" lang="kk">Менің барғым келеді.</span> <span class="ko">가고 싶어.</span></div><div class="to"><span class="kk" lang="kk">→ Барғым келеді.</span></div><textarea id="n-s118" data-k="s118" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Менің барғым келеді. 메모"></textarea></div>
+<div class="card"><div class="sm">7일차 · s139</div><div><span class="kk was" lang="kk">Ертең кездесеміз.</span> <span class="ko">내일 만나자.</span></div><div class="to"><span class="kk" lang="kk">→ Ертең кездесейік.</span></div><textarea id="n-s139" data-k="s139" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Ертең кездесеміз. 메모"></textarea></div>
+<div class="card"><div class="sm">8일차 · s142</div><div><span class="kk was" lang="kk">Сен айтқан дұрыс.</span> <span class="ko">네 말이 맞아.</span></div><div class="to"><span class="kk" lang="kk">→ Сенікі дұрыс.</span></div><textarea id="n-s142" data-k="s142" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Сен айтқан дұрыс. 메모"></textarea></div>
+<div class="card"><div class="sm">8일차 · s156</div><div><span class="kk was" lang="kk">Мен оны жақсы деп ойлаймын.</span> <span class="ko">난 그게 좋다고 생각해.</span></div><div class="to"><span class="kk" lang="kk">→ Мен оны дұрыс деп ойлаймын.</span></div><textarea id="n-s156" data-k="s156" placeholder="메모(예: 그대로 두기 / 이렇게 고치기)" aria-label="Мен оны жақсы деп ойлаймын. 메모"></textarea></div>
 </div></section>
 <section><h2>L0 자주 쓰는 문장 — 전체 200문장</h2><p class="sm">하루치씩 접어 두었습니다. 앱에 이미 들어가 있는 문장입니다.</p>
 <details><summary>1일차 <span class="sm">20문장 · 제안 0건</span></summary>
@@ -154,9 +159,9 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="row"><span class="n">17</span><div><div class="kk" lang="kk">Мен шаршадым.</div><div class="rd">멘 샤르샤듬.</div><div class="ko">피곤해.</div><textarea id="n-s097" data-k="s097" placeholder="메모" aria-label="Мен шаршадым. 메모"></textarea></div></div>
 <div class="row"><span class="n">18</span><div><div class="kk" lang="kk">Қатты қорықтым.</div><div class="rd">캇트 코륵틈.</div><div class="ko">엄청 무서웠어.</div><textarea id="n-s098" data-k="s098" placeholder="메모" aria-label="Қатты қорықтым. 메모"></textarea></div></div>
 <div class="row"><span class="n">19</span><div><div class="kk" lang="kk">Қайдан келдің?</div><div class="rd">카이단 켈딩?</div><div class="ko">어디서 왔어?</div><textarea id="n-s099" data-k="s099" placeholder="메모" aria-label="Қайдан келдің? 메모"></textarea></div></div>
-<div class="row"><span class="n">20</span><div><div class="kk" lang="kk">Мен Кореядан келдім.</div><div class="rd">멘 코레야단 켈딤.</div><div class="ko">한국에서 왔어.</div><textarea id="n-s100" data-k="s100" placeholder="메모" aria-label="Мен Кореядан келдім. 메모"></textarea></div></div>
+<div class="row"><span class="n">20</span><div><div class="kk" lang="kk">Мен шетелден келдім.</div><div class="rd">멘 셰텔덴 켈딤.</div><div class="ko">외국에서 왔어.</div><textarea id="n-s100" data-k="s100" placeholder="메모" aria-label="Мен шетелден келдім. 메모"></textarea></div></div>
 </details>
-<details><summary>6일차 <span class="sm">20문장 · 제안 3건</span></summary>
+<details><summary>6일차 <span class="sm">20문장 · 제안 4건</span></summary>
 <div class="row"><span class="n">1</span><div><div class="kk" lang="kk">Мен бармаймын.</div><div class="rd">멘 바르마이믄.</div><div class="ko">난 안 가.</div><textarea id="n-s101" data-k="s101" placeholder="메모" aria-label="Мен бармаймын. 메모"></textarea></div></div>
 <div class="row"><span class="n">2</span><div><div class="kk" lang="kk">Ол келмейді.</div><div class="rd">올 켈메이디.</div><div class="ko">그 사람 안 와.</div><textarea id="n-s102" data-k="s102" placeholder="메모" aria-label="Ол келмейді. 메모"></textarea></div></div>
 <div class="row"><span class="n">3</span><div><div class="kk" lang="kk">Мен олай ойламаймын.</div><div class="rd">멘 올라이 오일라마이믄.</div><div class="ko">난 그렇게 생각하지 않아.</div><textarea id="n-s103" data-k="s103" placeholder="메모" aria-label="Мен олай ойламаймын. 메모"></textarea></div></div>
@@ -174,11 +179,11 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="row"><span class="n">15</span><div><div class="kk" lang="kk">Не істеу керек?</div><div class="rd">네 이스테우 케렉?</div><div class="ko">뭘 해야 해?</div><textarea id="n-s115" data-k="s115" placeholder="메모" aria-label="Не істеу керек? 메모"></textarea></div></div>
 <div class="row"><span class="n">16</span><div><div class="kk" lang="kk">Маған көмек керек.</div><div class="rd">마간 쾨멕 케렉.</div><div class="ko">도움이 필요해.</div><textarea id="n-s116" data-k="s116" placeholder="메모" aria-label="Маған көмек керек. 메모"></textarea></div></div>
 <div class="row"><span class="n">17</span><div><div class="kk" lang="kk">Керек емес.</div><div class="rd">케렉 예메스.</div><div class="ko">필요 없어.</div><textarea id="n-s117" data-k="s117" placeholder="메모" aria-label="Керек емес. 메모"></textarea></div></div>
-<div class="row"><span class="n">18</span><div><div class="kk" lang="kk">Менің барғым келеді.</div><div class="rd">메닝 바르금 켈레디.</div><div class="ko">가고 싶어.</div><textarea id="n-s118" data-k="s118" placeholder="메모" aria-label="Менің барғым келеді. 메모"></textarea></div></div>
+<div class="row"><span class="n">18</span><div><div class="kk" lang="kk">Менің барғым келеді.</div><div class="rd">메닝 바르금 켈레디.</div><div class="ko">가고 싶어. · 위 제안 목록에 있음</div></div></div>
 <div class="row"><span class="n">19</span><div><div class="kk" lang="kk">Менің ұйқым келіп тұр.</div><div class="rd">메닝 우이큼 켈립 투르.</div><div class="ko">졸려.</div><textarea id="n-s119" data-k="s119" placeholder="메모" aria-label="Менің ұйқым келіп тұр. 메모"></textarea></div></div>
 <div class="row"><span class="n">20</span><div><div class="kk" lang="kk">Тамақ ішкім келмейді.</div><div class="rd">타막 이시킴 켈메이디.</div><div class="ko">밥 먹고 싶지 않아.</div><textarea id="n-s120" data-k="s120" placeholder="메모" aria-label="Тамақ ішкім келмейді. 메모"></textarea></div></div>
 </details>
-<details><summary>7일차 <span class="sm">20문장 · 제안 0건</span></summary>
+<details><summary>7일차 <span class="sm">20문장 · 제안 1건</span></summary>
 <div class="row"><span class="n">1</span><div><div class="kk" lang="kk">Қайда барасың?</div><div class="rd">카이다 바라승?</div><div class="ko">어디 가?</div><textarea id="n-s121" data-k="s121" placeholder="메모" aria-label="Қайда барасың? 메모"></textarea></div></div>
 <div class="row"><span class="n">2</span><div><div class="kk" lang="kk">Дүкенге барамын.</div><div class="rd">뒤켄게 바라믄.</div><div class="ko">가게에 가.</div><textarea id="n-s122" data-k="s122" placeholder="메모" aria-label="Дүкенге барамын. 메모"></textarea></div></div>
 <div class="row"><span class="n">3</span><div><div class="kk" lang="kk">Жұмысқа бара жатырмын.</div><div class="rd">주므스카 바라 자트르믄.</div><div class="ko">출근하는 중이야.</div><textarea id="n-s123" data-k="s123" placeholder="메모" aria-label="Жұмысқа бара жатырмын. 메모"></textarea></div></div>
@@ -197,12 +202,12 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="row"><span class="n">16</span><div><div class="kk" lang="kk">Бұл жерде не бар?</div><div class="rd">불 제르데 네 바르?</div><div class="ko">여기 뭐가 있어?</div><textarea id="n-s136" data-k="s136" placeholder="메모" aria-label="Бұл жерде не бар? 메모"></textarea></div></div>
 <div class="row"><span class="n">17</span><div><div class="kk" lang="kk">Біз қазір қайдамыз?</div><div class="rd">비즈 카지르 카이다므즈?</div><div class="ko">우리 지금 어디야?</div><textarea id="n-s137" data-k="s137" placeholder="메모" aria-label="Біз қазір қайдамыз? 메모"></textarea></div></div>
 <div class="row"><span class="n">18</span><div><div class="kk" lang="kk">Үйге қайтайық.</div><div class="rd">위이게 카이타이윽.</div><div class="ko">집에 돌아가자.</div><textarea id="n-s138" data-k="s138" placeholder="메모" aria-label="Үйге қайтайық. 메모"></textarea></div></div>
-<div class="row"><span class="n">19</span><div><div class="kk" lang="kk">Ертең кездесеміз.</div><div class="rd">예르텡 케즈데세미즈.</div><div class="ko">내일 만나자.</div><textarea id="n-s139" data-k="s139" placeholder="메모" aria-label="Ертең кездесеміз. 메모"></textarea></div></div>
+<div class="row"><span class="n">19</span><div><div class="kk" lang="kk">Ертең кездесеміз.</div><div class="rd">예르텡 케즈데세미즈.</div><div class="ko">내일 만나자. · 위 제안 목록에 있음</div></div></div>
 <div class="row"><span class="n">20</span><div><div class="kk" lang="kk">Кеше қайда болдың?</div><div class="rd">케셰 카이다 볼등?</div><div class="ko">어제 어디 있었어?</div><textarea id="n-s140" data-k="s140" placeholder="메모" aria-label="Кеше қайда болдың? 메모"></textarea></div></div>
 </details>
-<details><summary>8일차 <span class="sm">20문장 · 제안 0건</span></summary>
+<details><summary>8일차 <span class="sm">20문장 · 제안 2건</span></summary>
 <div class="row"><span class="n">1</span><div><div class="kk" lang="kk">Бұл мен айтқан кісі.</div><div class="rd">불 멘 아잇칸 키시.</div><div class="ko">이분이 내가 말한 분이야.</div><textarea id="n-s141" data-k="s141" placeholder="메모" aria-label="Бұл мен айтқан кісі. 메모"></textarea></div></div>
-<div class="row"><span class="n">2</span><div><div class="kk" lang="kk">Сен айтқан дұрыс.</div><div class="rd">센 아잇칸 두르스.</div><div class="ko">네 말이 맞아.</div><textarea id="n-s142" data-k="s142" placeholder="메모" aria-label="Сен айтқан дұрыс. 메모"></textarea></div></div>
+<div class="row"><span class="n">2</span><div><div class="kk" lang="kk">Сен айтқан дұрыс.</div><div class="rd">센 아잇칸 두르스.</div><div class="ko">네 말이 맞아. · 위 제안 목록에 있음</div></div></div>
 <div class="row"><span class="n">3</span><div><div class="kk" lang="kk">Мен көрген кино жақсы екен.</div><div class="rd">멘 쾨르겐 키노 작스 예켄.</div><div class="ko">내가 본 영화 괜찮더라.</div><textarea id="n-s143" data-k="s143" placeholder="메모" aria-label="Мен көрген кино жақсы екен. 메모"></textarea></div></div>
 <div class="row"><span class="n">4</span><div><div class="kk" lang="kk">Ол келген бе?</div><div class="rd">올 켈겐 베?</div><div class="ko">그 사람 왔어?</div><textarea id="n-s144" data-k="s144" placeholder="메모" aria-label="Ол келген бе? 메모"></textarea></div></div>
 <div class="row"><span class="n">5</span><div><div class="kk" lang="kk">Мен мұнда бұрын болғанмын.</div><div class="rd">멘 문다 부른 볼간믄.</div><div class="ko">여기 전에 와 봤어.</div><textarea id="n-s145" data-k="s145" placeholder="메모" aria-label="Мен мұнда бұрын болғанмын. 메모"></textarea></div></div>
@@ -216,7 +221,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 <div class="row"><span class="n">13</span><div><div class="kk" lang="kk">Мен де барамын.</div><div class="rd">멘 데 바라믄.</div><div class="ko">나도 갈게.</div><textarea id="n-s153" data-k="s153" placeholder="메모" aria-label="Мен де барамын. 메모"></textarea></div></div>
 <div class="row"><span class="n">14</span><div><div class="kk" lang="kk">Ол да келеді.</div><div class="rd">올 다 켈레디.</div><div class="ko">그 사람도 와.</div><textarea id="n-s154" data-k="s154" placeholder="메모" aria-label="Ол да келеді. 메모"></textarea></div></div>
 <div class="row"><span class="n">15</span><div><div class="kk" lang="kk">Бұл да жақсы.</div><div class="rd">불 다 작스.</div><div class="ko">이것도 좋아.</div><textarea id="n-s155" data-k="s155" placeholder="메모" aria-label="Бұл да жақсы. 메모"></textarea></div></div>
-<div class="row"><span class="n">16</span><div><div class="kk" lang="kk">Мен оны жақсы деп ойлаймын.</div><div class="rd">멘 오느 작스 뎁 오일라이믄.</div><div class="ko">난 그게 좋다고 생각해.</div><textarea id="n-s156" data-k="s156" placeholder="메모" aria-label="Мен оны жақсы деп ойлаймын. 메모"></textarea></div></div>
+<div class="row"><span class="n">16</span><div><div class="kk" lang="kk">Мен оны жақсы деп ойлаймын.</div><div class="rd">멘 오느 작스 뎁 오일라이믄.</div><div class="ko">난 그게 좋다고 생각해. · 위 제안 목록에 있음</div></div></div>
 <div class="row"><span class="n">17</span><div><div class="kk" lang="kk">Ол ертең келемін деп айтты.</div><div class="rd">올 예르텡 켈레민 뎁 아잇트.</div><div class="ko">그 사람이 내일 온다고 했어.</div><textarea id="n-s157" data-k="s157" placeholder="메모" aria-label="Ол ертең келемін деп айтты. 메모"></textarea></div></div>
 <div class="row"><span class="n">18</span><div><div class="kk" lang="kk">Бұл не деген сөз?</div><div class="rd">불 네 데겐 쇠즈?</div><div class="ko">이게 무슨 말이야?</div><textarea id="n-s158" data-k="s158" placeholder="메모" aria-label="Бұл не деген сөз? 메모"></textarea></div></div>
 <div class="row"><span class="n">19</span><div><div class="kk" lang="kk">Өзің біл.</div><div class="rd">외징 빌.</div><div class="ko">네가 알아서 해.</div><textarea id="n-s159" data-k="s159" placeholder="메모" aria-label="Өзің біл. 메모"></textarea></div></div>
@@ -272,6 +277,8 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
 (async () => {
   const st = document.getElementById('st'), boxes = [...document.querySelectorAll('textarea[data-k]')];
   const say = t => { st.textContent = t; };
+  const sels = [...document.querySelectorAll('select[data-v]')];
+  let verdicts = {};
   let notes = {}, doc = null, timer = null, saving = false, dirty = false;
   const count = () => Object.values(notes).filter(v => v && v.trim()).length;
   const fail = setTimeout(() => say('저장소에 연결하지 못했습니다. 메모는 이 화면에만 남습니다 — 새로 고치면 사라집니다.'), 10000);
@@ -282,17 +289,19 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;fo
   try {
     const s = await doc.get();
     const d = s && (typeof s.data === 'function' ? s.data() : s.data);
-    notes = (d && d.notes) || {};
+    notes = (d && d.notes) || {}; verdicts = (d && d.verdicts) || {};
+    for (const x of sels) if (verdicts[x.dataset.v]) x.value = verdicts[x.dataset.v];
     for (const b of boxes) if (notes[b.dataset.k]) b.value = notes[b.dataset.k];
     clearTimeout(fail); say('메모 ' + count() + '건 저장됨');
   } catch (e) { clearTimeout(fail); say('저장된 메모를 읽지 못했습니다. 새로 쓰는 메모는 저장을 시도합니다.'); }
   const save = async () => {
     if (saving) { dirty = true; return; }
     saving = true; say('저장하는 중…');
-    try { await doc.set({ notes, updated: new Date().toISOString() }); say('메모 ' + count() + '건 저장됨'); }
+    try { await doc.set({ notes, verdicts, updated: new Date().toISOString() }); say('메모 ' + count() + '건 저장됨'); }
     catch (e) { say('저장하지 못했습니다. 잠시 뒤 다시 입력해 보세요.'); }
     saving = false; if (dirty) { dirty = false; save(); }
   };
+  for (const x of sels) x.addEventListener('change', () => { if (x.value) verdicts[x.dataset.v] = x.value; else delete verdicts[x.dataset.v]; save(); });
   for (const b of boxes) b.addEventListener('input', () => {
     const v = b.value.trim(); if (v) notes[b.dataset.k] = v; else delete notes[b.dataset.k];
     clearTimeout(timer); timer = setTimeout(save, 900);

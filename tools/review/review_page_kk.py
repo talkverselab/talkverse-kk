@@ -2,7 +2,7 @@
 """카자흐어 리뷰 페이지(아티팩트) 만들기 — 사용자 12-02 kk 창 「리뷰페이지 아티팩트로 만들어줘」.
   python3 tools/review/review_page_kk.py   → data/review/page/index.html
 담는 것: ① 새로 쓴 회화(data/newconv/parsed/*.json — 아직 리뷰하지 않은 편만, 10편씩 올린다) ② L0 자주 쓰는 문장 200개와 Gemini 검수 제안.
-메모는 아티팩트 저장소(db `reviews/kk_v1` — notes{id: 글}, done[id])에 남는다. 메모가 없으면 이상 없음으로 본다.
+메모·판정은 아티팩트 저장소(db `reviews/kk_v1` — notes{id: 글}, verdicts{편 id: ok|fix|drop})에 남는다. 메모가 없으면 이상 없음으로 본다.
 """
 import glob, html, json, os, re
 
@@ -49,6 +49,7 @@ p{margin:0;max-width:64ch}.mut{color:var(--mut)}.sm{font-size:13px;color:var(--m
 .turn{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
 .turn b{color:var(--acc)}.turn.a b{color:var(--warn)}
 .was{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}.to{color:var(--ok);font-weight:800}
+select{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
 textarea{width:100%;min-height:42px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical}
 textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:grid;grid-template-columns:36px 1fr;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line)}
@@ -70,7 +71,8 @@ if conv:
         h.append(f'<div class="card"><div><span class="tag">{E(c["level"])}</span><b>{E(c["title"])}</b></div><p class="sm">{E(c["scene"])} · B = {E(c["b"])}</p>')
         for t in c['turns']:
             h.append(f'<div class="turn {"a" if t["s"] == "A" else ""}"><b>{t["s"]}</b><div><div class="kk" lang="kk">{E(t["kk"])}</div><div class="rd">{E(t["rd"])}</div><div class="ko">{E(t["ko"])}</div></div></div>')
-        h.append(f'<textarea id="n-{E(c["id"])}" data-k="{E(c["id"])}" placeholder="이 편에 대한 메모(없으면 비워 두세요)" aria-label="{E(c["title"])} 메모"></textarea></div>')
+        h.append(f'<label class="sm">판정 <select id="v-{E(c["id"])}" data-v="{E(c["id"])}"><option value="">아직 안 봄</option><option value="ok">통과</option><option value="fix">고칠 곳 있음</option><option value="drop">빼기</option></select></label>'
+                 f'<textarea id="n-{E(c["id"])}" data-k="{E(c["id"])}" placeholder="이 편에 대한 메모(없으면 비워 두세요)" aria-label="{E(c["title"])} 메모"></textarea></div>')
     h.append('</div>')
 else:
     h.append('<p class="sm">아직 올라온 편이 없습니다. L1 20편과 L2 21편을 Gemini가 한 편씩 쓰는 대로 10편씩 여기에 올립니다.</p>')
@@ -104,6 +106,8 @@ h.append('''</main>
 (async () => {
   const st = document.getElementById('st'), boxes = [...document.querySelectorAll('textarea[data-k]')];
   const say = t => { st.textContent = t; };
+  const sels = [...document.querySelectorAll('select[data-v]')];
+  let verdicts = {};
   let notes = {}, doc = null, timer = null, saving = false, dirty = false;
   const count = () => Object.values(notes).filter(v => v && v.trim()).length;
   const fail = setTimeout(() => say('저장소에 연결하지 못했습니다. 메모는 이 화면에만 남습니다 — 새로 고치면 사라집니다.'), 10000);
@@ -114,17 +118,19 @@ h.append('''</main>
   try {
     const s = await doc.get();
     const d = s && (typeof s.data === 'function' ? s.data() : s.data);
-    notes = (d && d.notes) || {};
+    notes = (d && d.notes) || {}; verdicts = (d && d.verdicts) || {};
+    for (const x of sels) if (verdicts[x.dataset.v]) x.value = verdicts[x.dataset.v];
     for (const b of boxes) if (notes[b.dataset.k]) b.value = notes[b.dataset.k];
     clearTimeout(fail); say('메모 ' + count() + '건 저장됨');
   } catch (e) { clearTimeout(fail); say('저장된 메모를 읽지 못했습니다. 새로 쓰는 메모는 저장을 시도합니다.'); }
   const save = async () => {
     if (saving) { dirty = true; return; }
     saving = true; say('저장하는 중…');
-    try { await doc.set({ notes, updated: new Date().toISOString() }); say('메모 ' + count() + '건 저장됨'); }
+    try { await doc.set({ notes, verdicts, updated: new Date().toISOString() }); say('메모 ' + count() + '건 저장됨'); }
     catch (e) { say('저장하지 못했습니다. 잠시 뒤 다시 입력해 보세요.'); }
     saving = false; if (dirty) { dirty = false; save(); }
   };
+  for (const x of sels) x.addEventListener('change', () => { if (x.value) verdicts[x.dataset.v] = x.value; else delete verdicts[x.dataset.v]; save(); });
   for (const b of boxes) b.addEventListener('input', () => {
     const v = b.value.trim(); if (v) notes[b.dataset.k] = v; else delete notes[b.dataset.k];
     clearTimeout(timer); timer = setTimeout(save, 900);
