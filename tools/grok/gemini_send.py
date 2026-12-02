@@ -30,6 +30,8 @@ def browser(method, **params):
 
 
 def run(c):
+    if FG:
+        c.call('Page.bringToFront'); c.call('Emulation.setFocusEmulationEnabled', enabled=True)
     for _ in range(60):  # 입력창·모델 단추가 뜰 때까지
         time.sleep(0.5)
         model = (c.ev(MODEL) or '').strip()
@@ -77,7 +79,9 @@ def run(c):
     return 'OK ' + dst
 
 
-tid = browser('Target.createTarget', url='https://gemini.google.com/app', background=True)['targetId']
+# 2026-12-02: 「자동」 모드는 가려진 탭(hidden)에서 답이 몇 글자에서 멈춘다 → GEMINI_FG=1 이면 앞에 보이는 탭으로 연다(kk 전용 크롬이라 남을 가리지 않음)
+FG = os.environ.get('GEMINI_FG') == '1'
+tid = browser('Target.createTarget', url='https://gemini.google.com/app', background=not FG)['targetId']
 try:
     r = run(g.CDP({'webSocketDebuggerUrl': f'ws://127.0.0.1:{PORT}/devtools/page/{tid}'}))
 finally:
