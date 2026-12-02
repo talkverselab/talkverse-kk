@@ -23,7 +23,7 @@ W = ['npx', '-y', 'wrangler@4']; MF = f'{R}/data/tts/audio_kk.json'
 
 def voice(name, g):
     """(azure 목소리, 높낮이, 빠르기, 이름표)"""
-    if name == '{name}':
+    if name in ('{name}', 'Джин'):   # 학습자(A) — 2026-12-02 부터 이름 자리 대신 정한 이름 Джин
         return ('kk-KZ-DauletNeural', '0%', '0%', 'am') if g == 'm' else ('kk-KZ-AigulNeural', '0%', '0%', 'af')
     if name in FIX:
         s, p, r = FIX[name]
