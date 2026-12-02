@@ -13,14 +13,14 @@ import 'tts_service.dart';
 /// 회화 턴의 서버 녹음(mp4) — 일본어앱 `DialogueAudio` 방식(2026-11-22, 사용자 지시 「음성이 없는 건 TTS 로」).
 ///
 /// 목록 = `GET …/art/kk/audio/manifest` → items[{episode, turn, voice(m·f), key, ms, text}], 파일 = base + key.
-/// 녹음 글(이름 자리는 남 「Алекс」·여 「Эмма」)이 지금 대사와 같을 때만 녹음을 쓴다 — 대사를 고친 뒤 옛 녹음이 남아 있거나
+/// 녹음 글(이름 자리는 남 「Алекс」·여 「Стелла」)이 지금 대사와 같을 때만 녹음을 쓴다 — 대사를 고친 뒤 옛 녹음이 남아 있거나
 /// 녹음이 없는 턴은 false 를 돌려주고, 부르는 쪽이 기존 음성(`TtsService`: 앱 번들 mp3 → 실시간 합성)으로 넘긴다.
 /// 기기 내장 TTS 는 카자흐어 목소리가 없는 기기가 대부분이라 쓰지 않는다(그 경우 무음).
 class DialogueAudio {
   DialogueAudio._();
   static final DialogueAudio instance = DialogueAudio._();
 
-  static const _names = {'m': 'Алекс', 'f': 'Эмма'};
+  static const _names = {'m': 'Алекс', 'f': 'Стелла'};
   final Map<String, Map<int, Map<String, _Line>>> _index = {};
   Future<void>? _loading;
   AudioPlayer? _player;

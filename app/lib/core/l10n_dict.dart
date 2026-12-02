@@ -4,6 +4,7 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '없음 — 회화에서 알렉스·스텔라로 나와요': 'None — shown as Alex or Stella in dialogues',
   'L0 자주 쓰는 문장': 'L0 Everyday sentences',
   '카자흐어 화자가 정말 많이 쓰는 문장 {0}개예요. 하루 20문장씩, 2일차부터는 맨 위의 누적 복습을 먼저 해요.': '{0} sentences Kazakh speakers really use a lot. 20 a day; from day 2, do the cumulative review at the top first.',
   '{0}/{1}일 마침': '{0}/{1} days done',
@@ -384,6 +385,7 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '없음 — 회화에서 알렉스·스텔라로 나와요': 'なし — 会話ではアレックス・ステラと表示',
   'L0 자주 쓰는 문장': 'L0 よく使う文',
   '카자흐어 화자가 정말 많이 쓰는 문장 {0}개예요. 하루 20문장씩, 2일차부터는 맨 위의 누적 복습을 먼저 해요.': 'カザフ語話者が本当によく使う文{0}個です。1日20文、2日目からは一番上の累積復習を先にします。',
   '{0}/{1}일 마침': '{0}/{1}日 完了',
@@ -753,6 +755,7 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '없음 — 회화에서 알렉스·스텔라로 나와요': '无 — 在对话中显示为亚历克斯或斯特拉',
   'L0 자주 쓰는 문장': 'L0 常用句子',
   '카자흐어 화자가 정말 많이 쓰는 문장 {0}개예요. 하루 20문장씩, 2일차부터는 맨 위의 누적 복습을 먼저 해요.': '哈萨克语母语者真正常用的{0}个句子。每天20句,从第2天起先做最上面的累积复习。',
   '{0}/{1}일 마침': '已完成 {0}/{1} 天',

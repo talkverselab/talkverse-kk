@@ -29,13 +29,18 @@ class LearnerPrefs {
 
   static bool get isFemale => gender.value == 'female';
 
+  /// 이름을 넣지 않았을 때의 학습자 이름 — 전 언어 공통 알렉스(남)·스텔라(여)(사용자 2026-12-02, 한국 이름·나라 언급 없음).
+  static String get defaultName => isFemale ? 'Стелла' : 'Алекс';
+  static String get defaultNameKo => isFemale ? '스텔라' : '알렉스';
+  static String get shownName => name.value.isNotEmpty ? name.value : defaultName;
+
   /// 화자 코드 → 목소리 성별. A = 학습자(프로필), C = 남성 조연, 그 밖(B·D) = 여성.
   static String voiceGender(String speaker) => speaker == 'A' ? gender.value : (speaker == 'C' ? 'male' : 'female');
 
-  /// 본문의 `{name}` 치환. 이름이 없으면 자리표시 「○○」.
+  /// 본문의 `{name}` 치환. 이름이 없으면 알렉스·스텔라(한국어 칸은 한글로).
   static String fill(String text, {bool ko = false}) {
     if (!text.contains('{')) return text;
-    final n = name.value.isNotEmpty ? name.value : '○○';
+    final n = name.value.isNotEmpty ? name.value : (ko ? defaultNameKo : defaultName);
     return text.replaceAll('{name}', n).replaceAll(RegExp(r'\{(country|city|lang)\}'), '○○');
   }
 }

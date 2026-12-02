@@ -9,6 +9,8 @@ bool _askedThisRun = false;
 /// 회화에 `{name}` 자리가 있는데 학습자 이름이 비어 있으면 이름·성별을 묻는 작은 창(사용자 지시 2026-11-04
 /// "〇〇です 로 나오는 건 고쳐 주든지 팝업 띄워서 설정하게"). 앱을 켠 뒤 한 번만 묻고, 「나중에」면 〇〇 그대로.
 Future<void> ensureLearnerName(BuildContext context, {required bool needed}) async {
+  return; // 2026-12-02: 이름을 묻지 않는다 — 비어 있으면 알렉스·스텔라로 나온다(사용자 「이름 그냥 정해서 진행해」). 프로필에서 바꿀 수 있다.
+  // ignore: dead_code
   if (!needed || _askedThisRun || LearnerPrefs.name.value.isNotEmpty) return;
   _askedThisRun = true;
   final c = TextEditingController();

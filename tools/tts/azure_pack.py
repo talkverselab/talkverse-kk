@@ -12,7 +12,7 @@ EP = {os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/app/assets/data/dialo
 L0F = f'{R}/app/assets/data/sentences/kk_l0_sentences.json'
 L0 = {st['id']: {'speakers': {'A': '{name}'}, 'turns': [{'num': i, 'speaker': 'A', 'tl': x['kk'], 'rd': x['rd'], 'ko': x['ko']} for i, x in enumerate(st['sentences'], 1)]}
       for st in (json.load(open(L0F, encoding='utf-8'))['sets'] if os.path.exists(L0F) else [])}
-NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Эмма', '엠마', '에마')}
+NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Стелла', '스텔라', '스텔라')}
 FIX = {'Айгерім': ('F', '+6%', '+6%'), 'Мадина': ('F', '-3%', '0%'), 'Дәурен': ('M', '-5%', '-3%'), 'Ержан': ('M', '+3%', '+2%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '할아버지', '삼촌', '아버지')
 YOUNG_F = ('점원', '접수원', '약사', '계산원', '매표원', '선생님', '직원')
@@ -23,7 +23,7 @@ W = ['npx', '-y', 'wrangler@4']; MF = f'{R}/data/tts/audio_kk.json'
 
 def voice(name, g):
     """(azure 목소리, 높낮이, 빠르기, 이름표)"""
-    if name in ('{name}', 'Джин'):   # 학습자(A) — 2026-12-02 부터 이름 자리 대신 정한 이름 Джин
+    if name == '{name}':   # 학습자(A) — 남성판 Алекс · 여성판 Стелла
         return ('kk-KZ-DauletNeural', '0%', '0%', 'am') if g == 'm' else ('kk-KZ-AigulNeural', '0%', '0%', 'af')
     if name in FIX:
         s, p, r = FIX[name]
