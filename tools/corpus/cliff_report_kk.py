@@ -193,18 +193,7 @@ for i, r in enumerate(table):
     h.append(f'<tr><th><span class="dot {C[i]}"></span>{r["level"]}</th><td>{n0(r["words"])}</td><td>{n0(r["conv_holds_n"])}</td><td>{p1(r["conv_holds"])}%</td></tr>')
 h.append('</tbody></table></div></section>')
 
-# 회화 배치
-h.append(f'<section><h2>회화 배치 — 지금 {len(eps)}편을 구간에 놓기</h2><p class="mut">편마다 「그 구간까지 익히면 대사 낱말의 몇 %를 아는가」를 재어 90%를 처음 넘는 구간에 놓았습니다. L0에는 회화를 두지 않으므로 가장 낮은 자리는 L1이고, L3까지 익혀도 90%가 안 되는 편은 L3에 넣었습니다. 괄호는 L1까지 / L2까지 익혔을 때 아는 낱말 비율이고, 앞의 L1~L3은 지금 앱의 단계입니다.</p>')
-for i in range(2, K):
-    es = sorted((e for e in eps if e['place'] == i), key=lambda e: -e['cum'][2])
-    if not es:
-        h.append(f'<div class="lv"><span class="dot {C[i]}"></span><b>{NAMES[i]}</b> <span class="sm">0편</span></div>')
-        continue
-    h.append(f'<details class="lv"{" open" if i == 2 else ""}><summary><span class="dot {C[i]}"></span><b>{NAMES[i]}</b><span class="sm">{len(es)}편</span></summary><ul class="tiles ep">')
-    for e in es:
-        h.append(f'<li><span class="ept">{E(e["title"])}</span><span class="rd">지금 L{e["region"][1:]} · {E(e["island"])} · {p1(e["cum"][2])}% / {p1(e["cum"][3])}%</span></li>')
-    h.append('</ul></details>')
-h.append('</section>')
+# 회화별(편마다) 배치·커버율은 페이지에 넣지 않는다(사용자 12-02 「회화별 절벽구간 낱말 커버율은 삭제」) — 계산값은 json 에만 남는다
 
 # 낱말 목록
 h.append('<section><h2>구간별 낱말</h2><p class="mut">순위 · 낱말 · 독음 · 뜻입니다. 독음과 뜻은 앱 단어 목록에 있는 낱말만 채웠습니다. 접사는 대표형과 이름으로 적었습니다.</p>')
