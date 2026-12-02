@@ -14,7 +14,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.expanduser('~/talkverse/vi/tools/freq'))
 import stanza
 from cliff_kk import tokens
-from cliff_levels import levels
+from cliff_levels import ends
+
+
+def levels(f):
+    """카자흐어 확정 끊는 법(사용자 12-01): 55·60% → L0 뺀 나머지 55% → L0·L1 뺀 나머지 60·70%. 베트남어 도구의 levels 는 12-02 에 다른 방식으로 바뀌어 쓰지 않는다."""
+    a, b = ends(f, 0, [55, 60]); (l1,) = ends(f, b, [55]); l2, l3 = ends(f, l1, [60, 70])
+    return list(zip(['L0A', 'L0B', 'L1', 'L2', 'L3'], [a, b, l1, l2, l3]))
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src, out, model = sys.argv[1], sys.argv[2], sys.argv[3]
