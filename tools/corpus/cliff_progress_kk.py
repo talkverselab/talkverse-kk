@@ -4,7 +4,7 @@
   ~/.venvs/kk-corpus/bin/python tools/corpus/cliff_progress_kk.py <lang_kk_full.csv> <출력 폴더> <분석기 모델 폴더>
 
 차례: ① 레벨의 뜻과 회화 목표 ② 레벨별 낱말 목표 ③ 구간 표·끊는 법·구간별 특징 ④ 그래프 3개 ⑤ 낱말 목록. 회화별(편마다) 커버율은 넣지 않는다.
-카자흐어 확정값(사용자 12-01·12-02): 모집단 = 이름 뺀 빈도 상위 2,000, L3 에서 끝(끝 순위 29·40·224·726·915), 회화 L1 20편×8턴·L2 30편×12턴·L3 도메인별.
+카자흐어 확정값(사용자 12-01·12-02): 모집단 = 이름 뺀 빈도 상위 2,000, L3 에서 끝(끝 순위 29·40·224·726·915), 회화 L1 20편×8턴·L2 30편×12턴·L3 도메인별(L2 는 옛 9 + 새 21 = 30편).
 낱말 나누기는 빈도표와 같은 분석기·같은 단위(기본형 + 굴절 접사 하나하나). 출력: <출력 폴더>/cliff_kk.html · cliff_progress_kk.json(편 분류 포함).
 """
 import csv, datetime, glob, html, json, os, re, sys
@@ -15,7 +15,7 @@ from cliff_kk import tokens
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src, out, model = sys.argv[1], sys.argv[2], sys.argv[3]
-NPOP, PLAN = 2000, {2: (20, 8), 3: (30, 12)}            # 새로 쓸 회화: 구간 번호 → (편 수, 턴 수)
+NPOP, PLAN = 2000, {2: (20, 8), 3: (21, 12)}            # 새로 쓸 회화: 구간 번호 → (편 수, 턴 수). L2 는 옛 9 + 새 21 = 30편(사용자 kk 창 12-02 「옛 9 + 새 21 로 맞추자」)
 DOMAIN = {'travel': '여행', 'survival': '여행', 'life': '생활', 'love': '연애', 'friends': '친구·문화', 'culture': '친구·문화', 'work': '일·공부'}
 
 
@@ -199,7 +199,7 @@ for name, ci, m, form in mean:
         au = f'{cnt_a}편(남·여 판)' if n else '—'
     h.append(f'<tr><th>{dot(ci)}{name}</th><td class="tx">{m}</td><td class="tx">{form}</td><td>{now}</td><td class="m">{goal}</td><td class="tx">{au}</td></tr>')
 h.append('</tbody></table></div>')
-h.append(f'<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고, L1 · L2에는 쓸 만한 편만 남깁니다. 남길 기준은 그 레벨까지의 낱말을 90% 이상 알고, 레벨 밖 낱말이 4종류 이하이며, L2는 L2 구간 낱말을 3종류 이상 쓰는 편입니다. 이 기준으로 L1에 {len(kept[2])}편, L2에 {len(kept[3])}편이 남고 {len(kept[4])}편이 L3로 갑니다. L1 20편(8턴)과 L2 30편(12턴)은 절벽구간 낱말에 맞춰 새로 씁니다. 누가 쓸지는 아직 정해지지 않아 시작하지 않았습니다.</p>')
+h.append(f'<p class="mut" style="margin-top:10px">옛 회화 {len(eps)}편은 장면을 먼저 정하고 쓴 것이라 거의 다 L3로 옮기고, L1 · L2에는 쓸 만한 편만 남깁니다. 남길 기준은 그 레벨까지의 낱말을 90% 이상 알고, 레벨 밖 낱말이 4종류 이하이며, L2는 L2 구간 낱말을 3종류 이상 쓰는 편입니다. 이 기준으로 L1에 {len(kept[2])}편, L2에 {len(kept[3])}편이 남고 {len(kept[4])}편이 L3로 갑니다. L1 20편(8턴)은 절벽구간 낱말에 맞춰 새로 쓰고, L2는 남긴 옛 {len(kept[3])}편에 새 {PLAN[3][0]}편(12턴)을 더해 {len(kept[3]) + PLAN[3][0]}편으로 맞춥니다. 누가 쓸지는 아직 정해지지 않아 시작하지 않았습니다.</p>')
 h.append('<div class="tw" style="margin-top:12px"><table style="min-width:420px"><thead><tr><th>L3 도메인(임시)</th>' + ''.join(f'<th>{d}</th>' for d in ('여행', '생활', '연애', '친구·문화', '일·공부')) + '<th>합</th></tr></thead><tbody><tr><th>옛 회화 편 수</th>'
          + ''.join(f'<td>{doms.get(d, 0)}</td>' for d in ('여행', '생활', '연애', '친구·문화', '일·공부')) + f'<td>{len(kept[4])}</td></tr></tbody></table></div>')
 h.append('<p class="sm" style="margin-top:6px">도메인 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다. 지금 앱의 묶음(생존 · 여행 → 여행, 친구 · 문화 → 친구·문화)을 그대로 옮긴 것입니다.</p></section>')
