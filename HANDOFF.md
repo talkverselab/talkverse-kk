@@ -198,3 +198,8 @@
 - 12-03 저녁: 화면 문구 번역 20개 언어 끝(764문장 중 756 — 빠진 8은 화면에 안 나오는 개발용 문구), 서버 원고 rev 10. 한두 글자 낱말(요일·모음 글자 이름·조사 뜻풀이 67개)은 `app/data/i18n/fixed.json` 값으로 고정(번역 원고보다 우선). 번역은 하위 에이전트가 했고 표본만 봤다 — 원어민 검수 없음, 특히 미얀마어·크메르어·라오어 문법 설명. 기기에서 아직 안 봄(빌드 없음).
 - 「신사 참배 예절 배우기」 같은 다른 언어 앱 예시 문구가 `custom_script` 쪽에 남아 있다 — 카자흐어 예시로 바꿀 것.
 - 12-03 밤: 학습 자료 뜻풀이 영어 번역 끝 — L0 문장·언어감각 과정·주제 단어·빈도 단어 뜻 1,651항목(묶음 1,627문장, 화면 문구와 겹치는 키는 뺌), 서버 `script/kk/i18n_content/en.json`(고른 언어만 받음). 도구 `app/tools/i18n/extract_content.py`·`pack_content.py --upload`, 지침 `TRANSLATE_CONTENT_BRIEF.md`, 원고 `app/data/i18n/content_tr/en/`. 다른 언어는 아직(uk 차례: 영어 먼저). 새 회화가 앱에 들어가면 회화 뜻도 뽑아 번역해야 한다.
+
+## 2026-12-04 번역표 반영 · 뜻풀이 번역(12/20개 언어에서 멈춤)
+- 전 앱 공용 화면 문구 번역표 반영 끝(`app/tools/i18n/apply_menu.py`, 서버 원고 rev 14, `~/talkverse/MENU_DONE.tsv` ff0ca5f).
+- 뜻풀이(원문 2,481건) 번역 끝: en ja zh-Hant vi th id ms fil my km hi lo → `app/data/i18n/content_tr/<코드>/`. 원어민 검수 없음.
+- **남은 것(사용자 uk 창 「지금 에이전트만 마무리하고 추가 작업은 중지」 — 사용자가 다시 말할 때)**: uz mn es pt de fr it nl 번역(조각은 `python3 tools/i18n/chunk_content.py make <코드>`, 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 끝나면 `merge <코드>`) → `tools/i18n/pack_content.py --upload`(뜻풀이는 아직 서버에 올리지 않음 — 앱에는 예전 영어 묶음만) → 빌드·Zealot → `~/talkverse/TR_DONE.tsv` 한 줄 + uk 알림.
