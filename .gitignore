@@ -62,3 +62,4 @@ scripts/__pycache__/
 *.pyc
 data/_local/
 app/data/i18n/_todo/
+app/data/i18n/content_chunks/
