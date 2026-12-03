@@ -1,7 +1,7 @@
+import 'package:kk_app/services/script_sync.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/embed_env.dart';
@@ -27,7 +27,7 @@ class L0Data {
   static const perDay = 20;
   static const asset = 'assets/data/sentences/kk_l0_sentences.json';
   static Future<List<L0Item>>? _f;
-  static Future<List<L0Item>> load() => _f ??= rootBundle.load(assetPath(asset)).then((b) => parse(utf8.decode(b.buffer.asUint8List())));
+  static Future<List<L0Item>> load() => _f ??= ScriptSync.instance.load(asset.substring('assets/data/'.length)).then(parse); // 서버 원고가 있으면 그것(빌드 없이 고침)
 
   static List<L0Item> parse(String raw) => [
         for (final s in ((jsonDecode(raw) as Map<String, dynamic>)['sets'] as List).cast<Map<String, dynamic>>())

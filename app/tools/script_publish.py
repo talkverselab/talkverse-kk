@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """원고를 서버에 올려 깔린 앱이 심사·새 빌드 없이 받게 한다(사용자 지시 2026-11-17). 규격 = docs/CONTENT_SYNC.md §6.
 
-대상: 회화 편 `assets/data/dialogues/R0~R4/**.json` + 언어감각 과정 `assets/data/grammar/sense_course.json`.
+대상: 회화 편 `assets/data/dialogues/R0~R4/**.json` + 언어감각 과정 `assets/data/grammar/sense_course.json`
++ L0 자주 쓰는 문장 `sentences/*.json`(원본 = 저장소 `data/l0/kk_l0_draft.tsv` → tools/corpus/l0_build_kk.py, 앱 파일을 직접 고치지 말 것) + 주제 단어·표현 `vocab/*.json`.
+단어표(freq)·동사 활용(verbs_core)은 DB 에 심는 자료라 서버 원고 대상이 아님 — version.json db 를 올려 새 빌드로.
 앱 안 기준표 `assets/data/script_rev.json`(rev·파일별 sha1 앞 12자리)과 지금 파일을 견주어 바뀐 것만 올린다.
 
   python3 tools/script_publish.py             # 무엇이 바뀌었는지만 본다(아무것도 안 올림)
@@ -28,7 +30,8 @@ PREFIX = 'script/kk'
 
 
 def current():
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / 'grammar/sense_course.json')]
+    paths = (sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / 'grammar/sense_course.json')]
+             + sorted(glob.glob(str(DATA / 'sentences/*.json'))) + sorted(glob.glob(str(DATA / 'vocab/*.json'))))   # 12-03 L0 문장·주제 단어·표현도 서버 원고로
     out = {}
     for p in paths:
         b = Path(p).read_bytes()

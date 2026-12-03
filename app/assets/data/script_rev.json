@@ -1,6 +1,9 @@
 {
 "files": {
-"grammar/sense_course.json": "ad8bb059a9a6"
+"grammar/sense_course.json": "ad8bb059a9a6",
+"sentences/kk_l0_sentences.json": "ed73cbf02de9",
+"vocab/travel_expressions.json": "3a63d2109bbc",
+"vocab/travel_words.json": "524d42abf6de"
 },
-"rev": 8
+"rev": 9
 }
