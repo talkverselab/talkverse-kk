@@ -157,3 +157,12 @@
 - 회화가 있어야 도는 테스트 4개는 건너뜀(`test/curriculum_test.dart` `noConv`), 화면 목록 검사는 conv 0편으로(`test/usage_test.dart`) — **새 회화를 넣으면 되돌릴 것**. 화면 목록 30(무료 20 · 유료 10) → uk 가 올려야 함.
 - **새 회화 요청문**: `tools/grok/shadow_prompts.py <plan.tsv> <턴>`(섀도잉 교재 짜임 — 한 편 한 장면, 한 숨 길이 입말, 통째 표현 풀이. 책 본문은 저장소 밖 `~/corpus/kk/ref_shadowing/`, 싣지 않음). 계획 `data/newconv/plan_l1.tsv`(20편 8턴)·`plan_l2.tsv`(21편 12턴). 어제 옛 요청문으로 받은 L1 20편은 지움. 받기 `zsh tools/grok/newconv_run.sh data/newconv/list_l2.tsv 12`.
 - L2 「옛 9 + 새 21」의 옛 9편도 함께 내려갔다 → L2 편 수를 어떻게 맞출지 사용자 결정 필요.
+
+## 2026-12-03 오후 — 회화 방식: Claude 밑글 → 젬마 → Claude 검토 → Gemini 검수 (uk 전달)
+- Gemini 가 회화를 쓰는 것은 멈춤. Gemini 가 새 요청문으로 쓴 L2 21편은 `data/newconv/gemini_written/`(쓸지는 사용자 결정).
+- **밑글(Claude)**: `data/newconv/draft/l1.txt`(20편×8턴)·`l2.txt`(21편×12턴). 절벽구간 낱말을 넣어 씀(uk: 「절벽구간 커버률 확인하면서 회화작성」, 낮은 구간부터). 커버률 `~/.venvs/kk-corpus/bin/python tools/corpus/cover_kk.py ~/corpus/kk/out2/lang_kk_full.csv ~/corpus/kk/stanza data/newconv/draft/l1.txt data/newconv/draft/l2.txt` → 회화만으로 L0A 100 · L0B 100 · L1 83 · L2 39 · L3 17%(안 나온 낱말은 `draft/cover.json`). L1 에 남은 것은 자막 말뭉치의 싸움·판타지 낱말이 많음.
+- **젬마(GB10)**: `python3 tools/grok/gemma_para.py data/newconv/draft/l1.txt`(한 편씩, 있는 편은 건너뜀) → `data/newconv/gemma/`. **차례제 — uk 의 「젬마 시작」을 받아야 돌린다**(베트남어 다음이 소수언어, 9곳이 한 편씩). 다 받으면 uk 에 「젬마 끝」. 받은 것 3편(l1_sh_01~03). 젬마의 카자흐어는 틀린 꼴이 섞임(예: азғанғандыр·Шынықпа·Распы) → 줄마다 검토 필수.
+- **검토(Claude)**: `data/newconv/picked/l1.txt` — 줄 끝 출처 g(젬마 그대로)·gc(젬마를 Claude 가 고침: 구간 낱말·핵심 표현 되살림, 다시 젬마에 안 보냄)·d(밑글, 쓸 변형 없음). 뜻이 달라졌거나 문법이 깨진 변형만 버림.
+- **Gemini 검수**: `python3 tools/grok/final_review.py prompt data/newconv/picked/l1.txt` → 목록대로 `gemini_send.py`(M4 9257, `GEMINI_FG=1 GEMINI_MODE=자동 GEMINI_MUST='|' GEMINI_STABLE=3`) → `final_review.py read …` → `data/newconv/final/<id>.json`(독음·표현·고친 까닭 포함). 끝난 것 2편(l1_sh_01·02: 16줄 중 Gemini 고침 5).
+- 저장소 커밋까지만 — 앱·운영 서버·리뷰 페이지·음성에는 넣지 않음. 끝나면 진행률 아티팩트에 구간별 커버률 표·편 수(도구 `cliff_progress_kk.py` 는 앱 회화 0편에서 0 나누기가 나므로 먼저 고칠 것).
+- 프로세스는 pid 로만 끈다(다른 언어도 `gemma_para.py` 라는 이름을 씀 — pkill 패턴 금지).
