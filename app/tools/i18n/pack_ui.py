@@ -18,7 +18,7 @@ PH = re.compile(r'\{\d+\}')
 
 
 def main():
-    DAYS = json.loads((ROOT / 'data/i18n/extra_days.json').read_text(encoding='utf-8'))
+    FIXED = json.loads((ROOT / 'data/i18n/fixed.json').read_text(encoding='utf-8'))
     src = json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))
     S, T = set(src['s']), set(src['t'])
     out_dir = ROOT / 'assets/data/i18n'
@@ -27,10 +27,12 @@ def main():
         code = Path(p).stem
         d = json.loads(Path(p).read_text(encoding='utf-8'))
         s = {k: v for k, v in d.get('s', {}).items() if k in S and v and not HAN.search(v) and v != k}
-        # 코드 식 안에 있어 뽑히지 않는 문구·뒤에 고친 문구(번역 원고는 옛 키)
-        if code in DAYS: s['일(날)'] = DAYS[code]
-        old = d.get('s', {}).get('예: Minsu')
-        if old and '예: Alex' not in s: s['예: Alex'] = re.sub(r'\S+$', 'Alex', old)
+        # 한두 글자라 뜻이 갈리는 문구는 정해 둔 값으로(data/i18n/fixed.json — 요일·모음 글자 이름. 빈 값 = 옮기지 않음)
+        for k, m in FIXED.items():
+            v = m.get(code, m.get('*'))
+            if v is None: continue
+            if v: s[k] = v
+            else: s.pop(k, None)
         t, bad = [], 0
         for k, v in d.get('t', {}).items():
             if k not in T or not v: continue

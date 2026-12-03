@@ -1,9 +1,29 @@
 {
 "files": {
 "grammar/sense_course.json": "ad8bb059a9a6",
+"i18n/de.json": "4e4a8e339d63",
+"i18n/en.json": "2f9937ce7b46",
+"i18n/es.json": "07778c5ad845",
+"i18n/fil.json": "72121cc7d411",
+"i18n/fr.json": "03d37d817b2a",
+"i18n/hi.json": "e0b4f447f8d5",
+"i18n/id.json": "702bdd2fba82",
+"i18n/it.json": "284dcae5587b",
+"i18n/ja.json": "05308c623cf1",
+"i18n/km.json": "49b41c9f82c7",
+"i18n/lo.json": "19990f2145cd",
+"i18n/mn.json": "ae6ddef82a48",
+"i18n/ms.json": "9212aa338b53",
+"i18n/my.json": "46698ee4be4f",
+"i18n/nl.json": "acf65f8db5ca",
+"i18n/pt.json": "d7ba19bf6507",
+"i18n/th.json": "0d3e02166b1a",
+"i18n/uz.json": "cef515a55188",
+"i18n/vi.json": "cca8d89fe551",
+"i18n/zh-Hant.json": "860c3ec1fdf3",
 "sentences/kk_l0_sentences.json": "ed73cbf02de9",
 "vocab/travel_expressions.json": "3a63d2109bbc",
 "vocab/travel_words.json": "524d42abf6de"
 },
-"rev": 9
+"rev": 10
 }

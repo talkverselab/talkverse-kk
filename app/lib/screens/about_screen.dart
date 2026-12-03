@@ -88,7 +88,7 @@ class _CliffTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unit = tr('어');
+    final unit = UiLang.code == 'ko' ? '어' : ' ${tr('단어')}'; // 「어」는 모음 글자 이름과 겹친다
     final rows = <(String, String, String, String)>[];
     var prev = 0;
     for (var i = 1; i < kCliffs.length && i < 4; i++) { // L0 = 옛 L0A + L0B(1~kCliffs[1])
