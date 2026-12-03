@@ -1,7 +1,8 @@
 import 'package:kk_app/services/script_sync.dart';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/embed_env.dart';

@@ -61,3 +61,4 @@ db/gemini_check/
 scripts/__pycache__/
 *.pyc
 data/_local/
+app/data/i18n/_todo/

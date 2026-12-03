@@ -1,5 +1,6 @@
 import '../core/embed_env.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/l10n.dart';
 

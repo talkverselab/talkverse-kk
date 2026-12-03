@@ -1,5 +1,6 @@
 import '../services/usage.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -149,7 +150,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4),
                   ),
-                  Text(AppLangPrefs.isKo ? Usage.storeRefundLine : Usage.storeRefundLineEn, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
+                  Text(UiLang.code == 'ko' ? Usage.storeRefundLine : (UiLang.code == 'en' ? Usage.storeRefundLineEn : UiLang.tr(Usage.storeRefundLine)), textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
                   const LegalLinks(),
                 ]),
               ),

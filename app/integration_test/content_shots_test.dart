@@ -47,7 +47,7 @@ void main() {
     appDb = AppDatabase();
     await SeedLoader(appDb).seedIfNeeded();
     await KoReadingPrefs.load();
-    await AppLangPrefs.load();
+    await UiLang.init();
     await LearnerPrefs.load();
     await AchievementService.instance.load();
     await t.pumpWidget(const GermanUniverseApp());

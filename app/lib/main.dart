@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'core/tr_text.dart';
 import 'package:flutter/services.dart';
 
 import 'core/embed_env.dart';
@@ -7,7 +8,7 @@ import 'embed.dart';
 import 'data/db/app_database.dart';
 import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
-import 'core/l10n.dart';
+import 'screens/ui_lang_select_screen.dart';
 
 late final AppDatabase appDb;
 
@@ -41,11 +42,11 @@ class GermanUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
-      valueListenable: AppLangPrefs.lang,
+    return ValueListenableBuilder<String>(
+      valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
-        key: ValueKey(lang),
-        title: tr('카자흐어유니버스'),
+        key: ValueKey('$lang${UiLang.chosen}'),
+        title: UiLang.tr('카자흐어유니버스'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
@@ -61,8 +62,17 @@ class GermanUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+        // 화면 언어를 아직 안 골랐으면 먼저 고른다(처음 한 번, 그 뒤에는 프로필 설정에서).
+        home: !UiLang.chosen ? const _FirstLang() : (syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
       ),
     );
   }
+}
+
+/// 처음 켰을 때 화면 언어 고르기 → 홈.
+class _FirstLang extends StatelessWidget {
+  const _FirstLang();
+  @override
+  Widget build(BuildContext context) => UiLangSelectScreen(
+      onDone: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const MainScreen())));
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'core/tr_text.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,7 +45,7 @@ Future<void> _embedInit(bool embedded) async {
   await SeedLoader(appDb).seedIfNeeded();
   Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   await KoReadingPrefs.load();
-  await AppLangPrefs.load();
+  await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다(ScriptSync 를 먼저 읽을 필요는 없음: 없으면 앱 안 묶음)
   await LearnerPrefs.load(); // 학습자 이름·성별 — 화자 A 의 목소리·{name}(언어 공통)
   await AchievementService.instance.load(); // 성과(편 완주·그림 카드)
   Account.load(); // Talkverse ID — 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)

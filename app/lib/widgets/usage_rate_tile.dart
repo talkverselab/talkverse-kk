@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../core/tr_text.dart';
 
-import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../services/usage.dart';
 import 'legal_links.dart';
 
-String _t2(String ko, String en) => AppLangPrefs.isKo ? ko : en;
+String _t2(String ko, String en) => UiLang.code == 'ko' ? ko : (UiLang.code == 'en' ? en : UiLang.tr(ko));
 
 /// 「내 정보」의 열람률 한 칸 — 유료 화면 중 연 수/전체 + 환불 기준 한 줄(누르면 환불 규정). 베트남어 기준 b333a09.
 /// 로그인하지 않았거나 서버가 답하지 않으면 아무것도 그리지 않는다.

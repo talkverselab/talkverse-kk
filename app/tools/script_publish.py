@@ -31,7 +31,8 @@ PREFIX = 'script/kk'
 
 def current():
     paths = (sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))) + [str(DATA / 'grammar/sense_course.json')]
-             + sorted(glob.glob(str(DATA / 'sentences/*.json'))) + sorted(glob.glob(str(DATA / 'vocab/*.json'))))   # 12-03 L0 문장·주제 단어·표현도 서버 원고로
+             + sorted(glob.glob(str(DATA / 'sentences/*.json'))) + sorted(glob.glob(str(DATA / 'vocab/*.json')))
+             + sorted(glob.glob(str(DATA / 'i18n/*.json'))))   # 12-03 화면 문구 번역 묶음(빌드 없이 고침)   # 12-03 L0 문장·주제 단어·표현도 서버 원고로
     out = {}
     for p in paths:
         b = Path(p).read_bytes()
