@@ -110,7 +110,7 @@ def main():
                 err = [e for e in ex.map(put, rs) if e]
             if err:
                 sys.exit('R2 실패 ' + ' | '.join(err[:3]))
-            now = datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%d %H:%M:%S')
+            now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
             sql = [f"DELETE FROM audio_lines WHERE lang='kk' AND episode='{ep}';"] + [
                 "INSERT INTO audio_lines (lang,episode,turn,voice,speaker,emotion,key,ms,sha1,text,reading,rd,ko,created_at) VALUES "
                 f"('kk','{ep}',{r['turn']},'{r['voice']}',{q(r['speaker'])},'{r['emotion']}','{r['key']}',{r['ms']},'{r['sha1']}',{q(r['text'])},'',{q(r['rd'])},{q(r['ko'])},'{now}');" for r in rs]

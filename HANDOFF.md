@@ -4,6 +4,14 @@
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
 > **출시 = Talkverse 통합 앱 하나(com.talkverse.app)** — 이 저장소는 통합 앱이 패키지(`app/`, 이름 `kk_app`)로 가져간다. 단독 앱 빌드(Zealot·TestFlight)는 개발·시험용으로 그대로 유지.
 
+## 2026-12-03 밤 — 새 회화 41편 앱 반영(uk 전달 「넘어가라고 해」)
+- **앱 자료**: `python3 tools/newconv_to_app.py`(확정본 `data/newconv/final` → `app/assets/data/dialogues/R1|R2/<섬>/l?_sh_NN.json` + pubspec 자료 줄 + `app/assets/curriculum_kk.json` rev 5) → `tools/build_legacy_levels.py` → version.json db 11 → 서버 원고 rev 11. 확정본을 고치면(리뷰 반영) 이 순서를 다시 돌린다 — 앱 파일을 직접 고치지 않는다.
+- **무료 범위(편 단위)**: 커리큘럼 1단계 = L1 앞 10편(무료)·2단계 = L1 나머지·3단계 = L2 앞 5편(무료)·4단계 = L2 나머지. `dialogueLocked(id, region)`(dialogue_screen.dart) 이 `CurriculumService.dialogueFree` 로 본다. 화면 목록 71(무료 35·유료 36, `app/tool/usage_catalog.json`). **서버 커리큘럼(운영 DB, rev 4 — 옛 편 id)은 건드리지 않음**(사용자 말 필요) — 앱 안 것이 rev 가 커서 이긴다.
+- **음성**: `tools/tts/azure_pack.py all --upload`(여자 이름 표 `FEM` 추가). 결과는 아래 「남은 것」 줄 참고.
+- **글쓴이 표시**(uk da7bf34e): 확정본에 `written_by: cg`, 목록 `~/talkverse/train/written_by/kk.tsv`(c 13·cg 41·x 67). 앱 자료·서버 원고에는 넣지 않음(공개 주소).
+- **화면 문구 Fable 검토**: en·ja·zh-Hant·es 반영 끝. 나머지는 `_todo/<code>.rev.src.json` → Fable 에이전트(둘씩) → `tools/i18n/todo_ui.py rev <codes>` → `pack_ui.py` → 원고 올림.
+- **남은 것**: 빌드(디스크 14GB 라 미룸 — 30GB 규칙) · 회화 뜻풀이 추출(`extract_content.py` 에 회화 넣기) · 리뷰 페이지 새 회화로 다시 · check_dialogues.py 는 옛 규격(반전·감정)이라 새 회화에 오류 164(무시) · 「한국어」 키가 문장 카드 앞면 표시와 겹침(번역 언어에서 Korean 으로 뜸).
+
 ## 진행 단계
 
 | 단계 | 상태 |
