@@ -62,9 +62,9 @@ class Text extends m.StatelessWidget {
   static m.InlineSpan _span(m.InlineSpan s) {
     if (s is! m.TextSpan) return s;
     final t = s.text, c = s.children;
-    if ((t == null || UiLang.tr(t) == t) && c == null) return s;
+    if ((t == null || UiLang.show(t) == t) && c == null) return s;
     return m.TextSpan(
-      text: t == null ? null : UiLang.tr(t),
+      text: t == null ? null : UiLang.show(t),
       children: c?.map(_span).toList(),
       style: s.style,
       recognizer: s.recognizer,
@@ -81,7 +81,7 @@ class Text extends m.StatelessWidget {
   m.Widget build(m.BuildContext context) {
     final d = data;
     if (d != null) {
-      return m.Text(UiLang.tr(d),
+      return m.Text(UiLang.show(d),
           style: style, strutStyle: strutStyle, textAlign: textAlign, textDirection: textDirection, locale: locale, softWrap: softWrap,
           overflow: overflow, textScaler: textScaler, maxLines: maxLines, semanticsLabel: semanticsLabel, textWidthBasis: textWidthBasis,
           textHeightBehavior: textHeightBehavior, selectionColor: selectionColor);

@@ -103,10 +103,18 @@ class UiLang {
     try {
       texts.add(await ScriptSync.instance.load('i18n/$code.json'));
     } catch (_) {}
-    try {
-      final f = await _contentFile(code);
-      if (f.existsSync()) texts.add(await f.readAsString());
-    } catch (_) {}
+    // 고른 언어의 뜻풀이가 아직 없으면 영어 뜻풀이라도 — 그 위에 고른 언어 것을 얹는다
+    var content = false;
+    for (final c in {'en', code}) {
+      try {
+        final f = await _contentFile(c);
+        if (f.existsSync()) {
+          texts.add(await f.readAsString());
+          content = true;
+        }
+      } catch (_) {}
+    }
+    _content = content;
     for (final text in texts) {
       try {
         final j = json.decode(text) as Map<String, dynamic>;
@@ -130,7 +138,10 @@ class UiLang {
     }
     _s = s;
     _t = t;
-    if (fetch) _fetchContent(code).ignore();
+    if (fetch) {
+      if (code != 'en') _fetchContent('en').ignore();
+      _fetchContent(code).ignore();
+    }
   }
 
   /// 학습 자료 뜻풀이 묶음 — 언어마다 크므로(수만 문장) 고른 언어 것만, 서버 자리
@@ -152,8 +163,19 @@ class UiLang {
       await f.writeAsBytes(r.bodyBytes, flush: true);
       final tag = r.headers['etag'];
       if (tag != null) await p.setString(tagKey, tag);
-      if (c == code) await _load0(fetch: false);
+      if (c == code || (c == 'en' && code != 'ko')) await _load0(fetch: false);
     } catch (_) {/* 없거나 끊기면 다음에 */}
+  }
+
+  static bool _content = false;
+  static final _readingOnly = RegExp(r'''^[가-힣ㄱ-ㅎㅏ-ㅣ\s\d.,!?~…"'“”‘’()\-·/:]+$''');
+
+  /// 화면에 그릴 글 — 번역하고, 번역 언어에서 한글만으로 된 글(한글 독음 등 번역이 없는 것)은 그리지 않는다.
+  /// 뜻풀이 묶음을 받기 전에는 숨기지 않는다(빈 화면이 되지 않게).
+  static String show(String ko) {
+    final out = tr(ko);
+    if (code != 'ko' && _content && out == ko && _hangul.hasMatch(ko) && _readingOnly.hasMatch(ko)) return '';
+    return out;
   }
 
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.
