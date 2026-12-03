@@ -48,8 +48,10 @@ else:
         rows, exprs = {}, []
         for l in open(f, encoding='utf-8'):
             p = [x.strip().strip('*') for x in l.strip().strip('|').split('|')]
-            if len(p) >= 4 and p[0].isdigit():
+            if len(p) >= 4 and p[0].isdigit() and p[1][:2] in ('그대', '고침'):
                 rows[int(p[0])] = p
+            elif len(p) >= 4 and p[0].isdigit():      # 표현을 번호로 적은 답(1 | 표현 | 독음 | 뜻 | 쓰임)
+                exprs.append({'kk': p[1], 'rd': p[2], 'ko': p[3], 'use': p[4] if len(p) > 4 else ''})
             elif len(p) >= 4 and p[0] == '표현':
                 exprs.append({'kk': p[1], 'rd': p[2], 'ko': p[3], 'use': p[4] if len(p) > 4 else ''})
         if len(rows) < len(e['turns']):
