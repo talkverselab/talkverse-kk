@@ -71,6 +71,8 @@ if conv:
         h.append(f'<div class="card"><div><span class="tag">{E(c["level"])}</span><b>{E(c["title"])}</b></div><p class="sm">{E(c["scene"])} · B = {E(c["b"])}</p>')
         for t in c['turns']:
             h.append(f'<div class="turn {"a" if t["s"] == "A" else ""}"><b>{t["s"]}</b><div><div class="kk" lang="kk">{E(t["kk"])}</div><div class="rd">{E(t["rd"])}</div><div class="ko">{E(t["ko"])}</div></div></div>')
+        if c.get('exprs'):
+            h.append('<p class="sm" style="margin-top:8px"><b>골라 익힐 표현</b></p>' + ''.join(f'<div class="turn"><b>·</b><div><div class="kk" lang="kk">{E(x["kk"])}</div><div class="rd">{E(x["rd"])}</div><div class="ko">{E(x["ko"])} — {E(x["use"])}</div></div></div>' for x in c['exprs']))
         h.append(f'<label class="sm">판정 <select id="v-{E(c["id"])}" data-v="{E(c["id"])}"><option value="">아직 안 봄</option><option value="ok">통과</option><option value="fix">고칠 곳 있음</option><option value="drop">빼기</option></select></label>'
                  f'<textarea id="n-{E(c["id"])}" data-k="{E(c["id"])}" placeholder="이 편에 대한 메모(없으면 비워 두세요)" aria-label="{E(c["title"])} 메모"></textarea></div>')
     h.append('</div>')
