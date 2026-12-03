@@ -199,18 +199,18 @@ for name, ci, m, form in mean:
         au = '아직 안 만듦' if n else '—'
     h.append(f'<tr><th>{dot(ci)}{name}</th><td class="tx">{m}</td><td class="tx">{form}</td><td>{now}</td><td class="m">{goal}</td><td class="tx">{au}</td></tr>')
 h.append('</tbody></table></div>')
-h.append(f'<p class="mut" style="margin-top:10px">옛 회화 60편은 12월 3일 앱에서 내렸습니다. 새 회화는 Claude가 절벽구간 낱말을 옆에 두고 밑글을 쓰고, 젬마가 줄마다 두 가지로 바꿔 쓰고, Claude가 골라 고친 뒤 Gemini가 한 편씩 검수했습니다. L1 {len(kept[2])}편(8턴) · L2 {len(kept[3])}편(12턴)이 저장소에만 있고, 앱 · 서버 · 음성에는 아직 넣지 않았습니다. L3는 아직 계획이 없습니다.</p></section>')
+h.append(f'<p class="mut" style="margin-top:10px">옛 회화 60편은 12월 3일 앱에서 내렸습니다. 새 회화는 절벽구간 낱말을 옆에 두고 밑글을 쓰고, 바꿔쓰기 모델이 줄마다 두 가지로 바꿔 쓰고, 그중에서 골라 고친 뒤 검수 모델이 한 편씩 검수했습니다. L1 {len(kept[2])}편(8턴) · L2 {len(kept[3])}편(12턴)이 저장소에만 있고, 앱 · 서버 · 음성에는 아직 넣지 않았습니다. L3는 아직 계획이 없습니다.</p></section>')
 
 # 리뷰 진행률(사용자 12-02 kk 창 「진행률 아티팩트에 리뷰진행률도 올려 아티팩트 링크도 달아주고」)
 REVIEW_URL = 'https://claude.ai/artifact/M1zFWoUq9aERFQav5kgLL8'
 rs = json.load(open(f'{R}/data/review/page/status.json')) if os.path.exists(f'{R}/data/review/page/status.json') else {}
 NLINE = sum(SRC.values())
-h.append(f'<section><h2>새 회화 만들기 진행</h2><p class="mut">밑글(Claude) → 바꿔 쓰기(젬마, 줄마다 2가지) → 고르고 고치기(Claude) → 검수(Gemini, 한 편씩). 리뷰 페이지: <a href="{REVIEW_URL}">카자흐어 리뷰</a>(새 회화는 아직 올리지 않았습니다).</p>'
+h.append(f'<section><h2>새 회화 만들기 진행</h2><p class="mut">밑글 → 바꿔 쓰기(바꿔쓰기 모델, 줄마다 2가지) → 고르고 고치기 → 검수(검수 모델, 한 편씩). 리뷰 페이지: <a href="{REVIEW_URL}">카자흐어 리뷰</a>(새 회화는 아직 올리지 않았습니다).</p>'
          '<div class="tw" style="margin-top:10px"><table><thead><tr><th>대상</th><th>목표</th><th style="text-align:left">검수까지 끝난 편 수 / 목표</th><th>줄 수</th><th>앱에 넣은 편 수</th></tr></thead><tbody>'
          + ''.join(f'<tr><th>{dot(i)}{NAMES[i]} 새 회화</th><td>{PLAN[i][0]}편</td><td class="m">{meter(i, len(kept[i]), PLAN[i][0])}</td><td>{sum(e["turns"] for e in kept[i])}</td><td>0편</td></tr>' for i in (2, 3))
-         + f'</tbody></table></div><div class="tw" style="margin-top:12px"><table style="min-width:420px"><thead><tr><th>줄의 출처({NLINE}줄)</th><th>젬마 그대로</th><th>젬마를 Claude가 고침</th><th>밑글 그대로</th><th class="grp">Gemini가 고친 줄</th></tr></thead><tbody>'
+         + f'</tbody></table></div><div class="tw" style="margin-top:12px"><table style="min-width:420px"><thead><tr><th>줄의 출처({NLINE}줄)</th><th>바꿔쓰기 모델 그대로</th><th>바꿔 쓴 것을 고침</th><th>밑글 그대로</th><th class="grp">검수 모델이 고친 줄</th></tr></thead><tbody>'
          f'<tr><th>줄 수</th><td>{SRC.get("g", 0)}</td><td>{SRC.get("gc", 0)}</td><td>{SRC.get("d", 0)}</td><td class="grp">{FIXN}</td></tr></tbody></table></div>'
-         f'<p class="sm" style="margin-top:6px">L0 자주 쓰는 문장 {len(l0s)}개는 앱에 있습니다(Gemini 검수 제안 {rs.get("l0_flag", 0)}건은 아직 반영하지 않음).</p></section>')
+         f'<p class="sm" style="margin-top:6px">L0 자주 쓰는 문장 {len(l0s)}개는 앱에 있습니다(검수 모델의 제안 {rs.get("l0_flag", 0)}건은 아직 반영하지 않음).</p></section>')
 
 # 구간별 커버률 — 새 회화와 L0 문장에 그 구간 낱말이 한 번이라도 나오는가(기본형·접사 단위)
 conv_seen = set(conv_all)
@@ -219,6 +219,30 @@ for r in table:
     ws = W[r['from'] - 1:r['to']]; n = len(ws)
     h.append(f'<tr><th>{dot(r["ci"])}{r["level"]}</th><td>{n0(r["from"])}~{n0(r["to"])}위</td><td>{n0(n)}</td><td class="m">{meter(r["ci"], sum(w in l0seen for w in ws), n)}</td><td class="m">{meter(r["ci"], sum(w in conv_seen for w in ws), n)}</td><td class="m">{meter(r["ci"], sum(w in seen_any for w in ws), n)}</td></tr>')
 h.append(f'</tbody></table></div><p class="mut" style="margin-top:10px">새 회화 {len(eps)}편({NLINE}줄) 기준입니다. 낮은 구간부터 채웠고, 자연스러움이 먼저라 구간 밖 낱말도 씁니다. L2 · L3 구간은 낱말이 많아 41편으로는 다 덮이지 않습니다.</p></section>')
+
+# 앱 상태 — 무료 범위·화면 언어·음성·낱말 그림·빌드·정할 것(uk 공지 12-03 「진행률 아티팩트 모두 업데이트」)
+cat = json.load(open(f'{R}/app/tool/usage_catalog.json', encoding='utf-8'))['pages']
+nfree = sum(1 for p in cat if p.get('tier') == 'free')
+uisrc = json.load(open(f'{R}/app/data/i18n/ui_src.json', encoding='utf-8'))
+uipack = json.load(open(f'{R}/app/assets/data/i18n/en.json', encoding='utf-8'))
+ctr = sum(len(json.load(open(p, encoding='utf-8'))) for p in glob.glob(f'{R}/app/data/i18n/content_tr/en/*.json'))
+nlang = len(glob.glob(f'{R}/app/assets/data/i18n/*.json'))
+pict = sum(1 for r in app.values() if r.get('picturable') == 'Y')
+state = [
+    ('무료 범위', f'L0 문장 10일 치 전부와 언어감각 과정 20급 가운데 앞 10급이 무료입니다. 새 회화가 앱에 들어가면 L1 절반 · L2~L3 다섯 편씩 무료로 바꿉니다(아직 회화가 없어 적용 전).'),
+    ('화면 목록', f'{len(cat)}개(무료 {nfree} · 유료 {len(cat) - nfree}) — L0 10 · 언어감각 20 · 회화 0'),
+    ('화면 언어 — 문구', f'한국어 + {nlang}개 언어. 화면 문구 {len(uisrc["s"])}문장 가운데 {len(uipack["s"])}문장 번역(나머지는 화면에 안 나오는 기록용 문구). 처음 켤 때 고르고 프로필에서 바꿉니다. 원어민 검수는 하지 않았습니다.'),
+    ('화면 언어 — 뜻풀이', f'영어만 끝({n0(ctr)}항목: L0 문장 · 언어감각 과정 · 주제 단어 · 빈도 단어 뜻). 다른 {nlang - 1}개 언어는 아직입니다. 회화 뜻은 회화가 앱에 들어간 뒤.'),
+    ('음성 — 녹음 있는 줄', f'L0 문장 {len(l0s)}개(남 · 여 판 {len(l0s) * 2}줄)'),
+    ('음성 — 대기', f'새 회화 {NLINE}줄(앱에 넣기로 정해지면 만듭니다). 언어감각 과정 · 주제 단어는 녹음 파일이 없습니다.'),
+    ('낱말 그림', f'그림으로 나타낼 수 있는 낱말 {pict}개 가운데 178장(음식 50장 포함) 있음. 나머지는 멈춰 둔 상태입니다.'),
+    ('마지막 빌드', '11월 23일 판(안드로이드 9 · iOS 2611230337). 그 뒤 바뀐 것(옛 회화 내림 · L0 합침 · 화면 언어)은 빌드가 없고 기기에서 확인하지 못했습니다.'),
+]
+todo = ['새 회화 41편을 앱에 넣을지(넣기 전에 리뷰 페이지로 먼저 볼지)', 'L3 회화 계획', '검수 모델이 따로 쓴 L2 21편을 쓸지', '언어감각 과정을 내릴지(옛 회화 문장으로 만든 것)',
+        'L0 검수 제안 23건 반영', '소수언어에도 낱말 목표 95%를 둘지', '없는 화면(새 단어 · 문법 한 장 · 달성률 등)을 지금 넣을지']
+h.append('<section><h2>앱 상태</h2><div class="tw"><table style="min-width:520px"><thead><tr><th>항목</th><th style="text-align:left">지금</th></tr></thead><tbody>'
+         + ''.join(f'<tr><th>{E(k)}</th><td class="tx">{E(v)}</td></tr>' for k, v in state)
+         + '</tbody></table></div><h2 style="margin-top:20px">정해야 할 것</h2><ul style="margin:0;padding-left:20px">' + ''.join(f'<li>{E(t)}</li>' for t in todo) + '</ul></section>')
 
 # ② 레벨별 낱말 목표
 h.append('<section><h2>레벨별 낱말 목표</h2><div class="tw"><table><thead><tr><th>레벨</th><th>회화 편 수(지금)</th><th>회화 편 수(예정)</th><th>학습 낱말</th><th>제외</th><th>목표(95%)</th><th style="text-align:left">그 레벨까지 배우면서 만나는 낱말 / 목표</th><th>더 넣을 낱말</th><th style="text-align:left">전체 회화 어디에든 나오는 낱말</th></tr></thead><tbody>')
