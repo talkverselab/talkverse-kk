@@ -136,6 +136,11 @@ def graph(title, start, cuts, tail_name):
     return ''.join(o)
 
 
+# 맨 위 두 줄(uk 공지 53757f4b) — 회화·빌드. 빌드는 ~/talkverse/BUILD_DONE.tsv 의 kk 마지막 줄
+_n = len(glob.glob(f'{R}/app/assets/data/dialogues/R*/*/*.json')); _m = sum(v[0] for v in PLAN.values())
+TOP_CONV = f'다 씀 {_n}편' if _n >= _m else f'쓰는 중 {_n}/{_m}'
+_b = [l.split('\t') for l in open(os.path.expanduser('~/talkverse/BUILD_DONE.tsv'), encoding='utf-8').read().splitlines() if l.startswith('kk\t')] if os.path.exists(os.path.expanduser('~/talkverse/BUILD_DONE.tsv')) else []
+TOP_BUILD = f'{_b[-1][1]} 끝 (<a href="{_b[-1][3]}">{_b[-1][3]}</a>)' if _b else '아직'
 h = []
 h.append(f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -183,6 +188,8 @@ svg{{width:100%;height:auto;display:block}}.g{{stroke:var(--line);stroke-width:1
 </style></head><body>
 <main>
 <header><h1>카자흐어 절벽구간과 진행률</h1>
+<p style="margin:6px 0 2px;font-weight:700">회화: {TOP_CONV}</p>
+<p style="margin:2px 0 8px;font-weight:700">빌드: {TOP_BUILD}</p>
 <p class="mut">{datetime.datetime.now().strftime("%Y년 %-m월 %-d일 %H:%M")} 기준입니다. 확정한 절벽구간(L0 1~{b}위 · L1 ~{l1} · L2 ~{l2} · L3 ~{l3}위, 소수언어라 L3까지)으로 회화와 낱말이 어디까지 됐는지 정리했고, 아래쪽에 구간을 끊은 방법과 그래프, 낱말 목록을 붙였습니다. 낱말은 기본형 하나와 굴절 접사 하나하나를 각각 한 개로 셉니다. 회화는 {len(eps)}편입니다.</p></header>''')
 
 # ① 레벨의 뜻과 회화 목표
@@ -237,9 +244,9 @@ state = [
     ('음성 — 녹음 있는 줄', f'L0 문장 {len(l0s)}개(남 · 여 판 {len(l0s) * 2}줄)'),
     ('음성 — 새 회화', (f'{NAUD}편 녹음 있음(남 · 여 판)' if NAUD else f'{NLINE}줄 아직 없음') + '. 언어감각 과정 · 주제 단어는 녹음 파일이 없습니다.'),
     ('낱말 그림', f'그림으로 나타낼 수 있는 낱말 {pict}개 가운데 178장(음식 50장 포함) 있음. 나머지는 멈춰 둔 상태입니다.'),
-    ('마지막 빌드', '11월 23일 판(안드로이드 9 · iOS 2611230337). 그 뒤 바뀐 것(새 회화 41편 · 편 단위 무료 범위 · L0 합침 · 화면 언어)은 빌드가 없고 기기에서 확인하지 못했습니다.'),
+    ('마지막 빌드', '12월 3일 안드로이드 빌드 10(새 회화 41편 · 편 단위 무료 범위 · 화면 언어 20개 포함). iOS 는 11월 23일 판(2611230337) 그대로입니다. 기기에서 직접 확인하지는 못했습니다.'),
 ]
-todo = ['빌드(기기 디스크 여유가 모자라 미룸)', 'L3 회화 계획', '검수 모델이 따로 쓴 L2 21편을 쓸지', '언어감각 과정을 내릴지(옛 회화 문장으로 만든 것)',
+todo = ['iOS 빌드(기기 디스크 여유가 모자라 미룸)', 'L3 회화 계획', '검수 모델이 따로 쓴 L2 21편을 쓸지', '언어감각 과정을 내릴지(옛 회화 문장으로 만든 것)',
         'L0 검수 제안 23건 반영', '소수언어에도 낱말 목표 95%를 둘지', '없는 화면(새 단어 · 문법 한 장 · 달성률 등)을 지금 넣을지']
 h.append('<section><h2>앱 상태</h2><div class="tw"><table style="min-width:520px"><thead><tr><th>항목</th><th style="text-align:left">지금</th></tr></thead><tbody>'
          + ''.join(f'<tr><th>{E(k)}</th><td class="tx">{E(v)}</td></tr>' for k, v in state)

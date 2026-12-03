@@ -4,6 +4,11 @@
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
 > **출시 = Talkverse 통합 앱 하나(com.talkverse.app)** — 이 저장소는 통합 앱이 패키지(`app/`, 이름 `kk_app`)로 가져간다. 단독 앱 빌드(Zealot·TestFlight)는 개발·시험용으로 그대로 유지.
 
+## 2026-12-03 20시 — 회화 마무리·빌드 10(uk 전달 「회화만 쓰고 마무리하라고 해」)
+- 회화 41편(목표 L1 20·L2 21)은 이미 다 씀 → `~/talkverse/CONV_DONE.tsv` 에 kk 줄. 안드로이드 **빌드 10** → Zealot https://apps.talkverse.uk/ABjlY/942 · PC 백업 `D:\OneDrive\app project\kk_app\` · `~/talkverse/BUILD_DONE.tsv` 에 kk 줄. 올린 뒤 flutter clean. iOS 는 안 만듦(디스크 12GB). 기기 확인은 못 함.
+- 음성: 새로 만들지 않음(uk 58b2f1a1). 남은 L2 14편 336줄은 `~/talkverse/train/moss_pending/kk.tsv`(nomoss — 카자흐어는 MOSS 미지원)에 표시, 앱에서는 기기 TTS 로 나옴(녹음이 없으면 TtsService 로 넘어가는 코드 확인).
+- 진행률 페이지 맨 위 두 줄(회화·빌드)은 `cliff_progress_kk.py` 가 앱 자료와 BUILD_DONE.tsv 에서 읽는다. 사용자 알림(PushNotification)은 이제 보내지 않음(uk 53757f4b). uk 에 보고도 보내지 않음.
+
 ## 2026-12-03 밤 — 멈춤(uk 전달 「언어세션에 지금 하던 작업 다 멈추고」) — 다음 지시 전에는 아래를 이어 하지 말 것
 - **새 회화 음성(Azure)**: 41편 중 27편 올림(L1 20편 전부 + l2_sh_01~07). 남은 것 l2_sh_08~21 14편 — 이어 하기 `CLOUDFLARE_ACCOUNT_ID=… doppler run -p keys -c prd --no-check-version -- /usr/bin/python3 tools/tts/azure_pack.py l2_sh_08 l2_sh_09 … l2_sh_21 --upload`(편 id 를 띄어 따로따로 넘길 것 — 한 덩어리로 넘겨 한 번 실패했음). 편 단위로 끝난 뒤 멈췄으므로 반쯤 올라간 편은 없음.
 - **화면 문구 Fable 판**: 15개 언어 반영·서버 원고 rev 12(커밋 48558b0). 남은 5개 mn·uz·km·lo·my 는 옛 판 그대로 — Fable 한도(12-08 09:00 풀림)로 mn·uz 에이전트가 시작 직후 멈춤(결과 파일 없음). 9개(en·ja·zh-Hant·es·vi·th·id·ms·fil)는 uk 판단으로 다시 옮기지 않음.
