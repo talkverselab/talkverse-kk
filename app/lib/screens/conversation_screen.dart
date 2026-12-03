@@ -85,7 +85,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                         meta: meta,
                         progress: _progress['${meta.level}/${meta.id}'] ?? (0, 0),
                         onTap: () async {
-                          if (dialogueLevelLocked(meta.level.replaceFirst('L', 'R'))) {
+                          if (dialogueLocked(meta.id, meta.level.replaceFirst('L', 'R'))) {
                             await Entitlement.showPaywall(context);
                             return;
                           }

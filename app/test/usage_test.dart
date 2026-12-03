@@ -14,7 +14,7 @@ void main() {
     expect(pages.every((p) => re.hasMatch(p['page'] as String) && ['free', 'pro'].contains(p['tier'])), isTrue);
     expect({for (final p in pages) p['page']}.length, pages.length);
     // 2026-12-03 옛 회화 60편을 내림 — 새 회화가 들어오면 편 수와 무료/유료 경계 검사를 다시 넣는다.
-    expect(pages.where((p) => (p['page'] as String).startsWith('conv/')).length, 0);
+    expect(pages.where((p) => (p['page'] as String).startsWith('conv/')).length, 41);
     // 앱 묶음 커리큘럼의 무료 급 수와 목록의 무료 급이 같다(S1~S5)
     final sense = pages.where((p) => (p['page'] as String).startsWith('sense/'));
     expect({for (final p in sense) if (p['tier'] == 'free') (p['title'] as String).split(' ').first}, {'S1', 'S2', 'S3', 'S4', 'S5'});

@@ -344,6 +344,18 @@ class CurriculumService {
 
   /// 무료 단계인가 — 서버 값, 없으면 1단계만.
   bool isFree(String? n) => (_stage(n)?['free'] as bool?) ?? n == '1';
+  /// 그 편이 무료 단계에 들었는가 — 어느 단계에도 없으면 null.
+  bool? dialogueFree(String id) {
+    bool? hit;
+    for (final s in _stages) {
+      if ((s['ids'] as List).contains(id)) {
+        if (s['free'] == true) return true;
+        hit = false;
+      }
+    }
+    return hit;
+  }
+
   /// 잠겼는가(이용권이 없고 무료가 아님).
   bool stageLocked(String? n) => !isFree(n) && !Entitlement.premium;
 

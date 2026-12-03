@@ -333,7 +333,7 @@ class _TodayMissionState extends State<_TodayMission> {
     return InkWell(
       onTap: () async {
         // 옛 레벨 L2·L3 = 회화 R2·R3 — 이용권 없으면 편을 열지 않고 결제 화면(잠금 구멍 고침 2026-12-01)
-        if (dialogueLevelLocked(meta.level.replaceFirst('L', 'R'))) {
+        if (dialogueLocked(meta.id, meta.level.replaceFirst('L', 'R'))) {
           await Entitlement.showPaywall(context);
           if (mounted) setState(() {});
           return;

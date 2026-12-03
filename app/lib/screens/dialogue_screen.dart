@@ -10,6 +10,7 @@ import '../services/ko_reading.dart';
 import '../widgets/selectable_kk_text.dart';
 import '../data/entitlement.dart';
 import '../services/dialogue_service.dart';
+import '../services/curriculum_service.dart';
 import '../services/learner_prefs.dart';
 import '../services/tts_service.dart';
 import '../services/dialogue_audio.dart';
@@ -23,6 +24,14 @@ import 'dialogue_card_screen.dart';
 /// 폰: 각 단계가 push, 재생은 전체 화면(컷 위·스크립트 아래).
 /// 회화 목록 잠금 — 1단계(R0·R1)는 무료, R2 이상은 이용권(PAYWALL_SPEC §2, 2026-11-23).
 bool dialogueLevelLocked(String region) => !(region == 'R0' || region == 'R1') && !Entitlement.premium;
+
+/// 편 단위 잠금 — 무료 편(커리큘럼의 무료 단계에 든 편: L1 절반 · L2 다섯 편, 2026-12-03 베트남어 기준)이 아니고 이용권이 없으면 잠김.
+/// 어느 단계에도 없는 편은 옛 규칙(구간)으로 본다.
+bool dialogueLocked(String id, String region) {
+  if (Entitlement.premium) return false;
+  final free = CurriculumService.instance.dialogueFree(id);
+  return free == null ? dialogueLevelLocked(region) : !free;
+}
 
 class DialogueHomeScreen extends StatefulWidget {
   const DialogueHomeScreen({super.key});
@@ -64,10 +73,10 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
                         lv: lv,
                         island: isl,
                         count: svc.list(region: lv, island: isl).length,
-                        locked: dialogueLevelLocked(lv),
+                        locked: svc.list(region: lv, island: isl).every((d) => dialogueLocked(d.id, lv)),
                         onTap: () async {
                           // 회화 2단계 이상(R2~) = 이용권(PAYWALL_SPEC §2) — 숨기지 않고 자물쇠 → 결제 화면
-                          if (dialogueLevelLocked(lv)) {
+                          if (svc.list(region: lv, island: isl).every((d) => dialogueLocked(d.id, lv))) {
                             await Entitlement.showPaywall(context);
                             if (mounted) setState(() {});
                             return;
@@ -189,11 +198,20 @@ class DialogueListScreen extends StatelessWidget {
             child: Material(
               color: Colors.transparent,
               child: ListTile(
-                onTap: () => openPane(context, (_) => DialogueScreen(dialogue: d)),
+                onTap: () {
+                  // 무료 편이 아니면 결제 화면(목록에는 그대로 보인다)
+                  if (dialogueLocked(d.id, d.region)) {
+                    Entitlement.showPaywall(context);
+                    return;
+                  }
+                  openPane(context, (_) => DialogueScreen(dialogue: d));
+                },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
                 title: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text(d.sceneShown, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3)),
-                trailing: Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+                trailing: dialogueLocked(d.id, d.region)
+                    ? const Icon(Icons.lock_outline, size: 18, color: AppColors.muted)
+                    : Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
               ),
             ),
           );

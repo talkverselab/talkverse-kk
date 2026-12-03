@@ -10,12 +10,13 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = f'{R}/assets'
 J = lambda p: json.load(open(f'{A}/{p}', encoding='utf-8'))
 cur = J('curriculum_kk.json')
+staged = {i for s in cur.get('stages', []) for i in s['dialogueIds']}   # 12-03 편 단위 무료: 무료 단계에 든 편만(단계에 없는 편은 옛 구간 규칙)
 free_stage = {i for s in cur.get('stages', []) if s.get('free', s['n'] == 1) for i in s['dialogueIds']}
 pages = []
 add = lambda page, tier, title: pages.append({'page': page, 'tier': tier, 'title': title})
 for f in sorted(glob.glob(f'{A}/data/dialogues/R*/*/*.json')):
     e = json.load(open(f, encoding='utf-8'))
-    add(f"conv/{e['id']}", 'free' if e['region'] in ('R0', 'R1') or e['id'] in free_stage else 'pro', f"L{e['region'][1:]} {e.get('title', '')}".strip())
+    add(f"conv/{e['id']}", 'free' if e['id'] in free_stage or (e['id'] not in staged and e['region'] in ('R0', 'R1')) else 'pro', f"L{e['region'][1:]} {e.get('title', '')}".strip())
 fs = cur.get('freeSenseLevels', 1)
 has = lambda ls: bool(ls.get('sentences')) or any(p.get('sentences') for p in ls.get('points') or [])  # SenseCourse.hasContent 와 같음
 levels = [{**l, 'lessons': [x for x in l['lessons'] if has(x)]} for l in J('data/grammar/sense_course.json')['levels'] if any(has(x) for x in l.get('lessons') or [])]
