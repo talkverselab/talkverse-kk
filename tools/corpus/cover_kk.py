@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """절벽구간 커버률 — 회화 밑글에 구간 낱말이 얼마나 나왔는지 센다(uk 전달 12-03 「절벽구간 커버률 확인하면서 회화작성」).
   ~/.venvs/kk-corpus/bin/python tools/corpus/cover_kk.py <lang_kk_full.csv> <모델 폴더> <밑글.txt ...>
-구간 = 이름 뺀 빈도 상위 2,000, 끝 29·40·224·726·915(cliff_progress_kk.py 와 같은 끊는 법·같은 분석기·같은 단위).
+구간 = 이름 뺀 빈도 상위 2,000, 끝 40·224·726·915(L0·L1·L2·L3)(cliff_progress_kk.py 와 같은 끊는 법·같은 분석기·같은 단위).
 출력: 구간별 「L0 문장만 / 회화만 / 합」 커버률과, 회화에 아직 안 나온 구간 낱말(빈도순) → <밑글 폴더>/cover.json"""
 import csv, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +23,7 @@ def ends(f, start, targets):
 rows = [r for r in csv.DictReader(open(src, encoding='utf-8')) if r['pos'] != 'PROPN'][:2000]
 W = [r['word'] for r in rows]; F = [int(r['freq']) for r in rows]
 a, b = ends(F, 0, [55, 60]); (l1,) = ends(F, b, [55]); l2, l3 = ends(F, l1, [60, 70])
-NAMES, ENDS = ['L0A', 'L0B', 'L1', 'L2', 'L3'], [a, b, l1, l2, l3]
+NAMES, ENDS = ['L0', 'L1', 'L2', 'L3'], [b, l1, l2, l3]   # 12-03 L0A·L0B 를 L0 하나로(1~b)
 nlp = stanza.Pipeline('kk', processors='tokenize,pos,lemma', dir=model, verbose=False, download_method=None, tokenize_no_ssplit=True)
 
 
@@ -58,5 +58,5 @@ for name, end in zip(NAMES, ENDS):
     prev = end
 out['per_episode'] = {k: {nm: sum(w in v for w in W[(0 if i == 0 else ENDS[i - 1]):ENDS[i]]) for i, nm in enumerate(NAMES)} for k, v in per.items()}
 json.dump(out, open(os.path.join(os.path.dirname(files[0]), 'cover.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-for nm in NAMES[:3]:
+for nm in NAMES[:2]:
     print(f'\n{nm} 회화에 안 나온 낱말 {len(out["bands"][nm]["missing_conv"])}:', ' · '.join(out['bands'][nm]['missing_conv']))

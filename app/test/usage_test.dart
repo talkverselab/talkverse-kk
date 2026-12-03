@@ -20,8 +20,8 @@ void main() {
     expect({for (final p in sense) if (p['tier'] == 'free') (p['title'] as String).split(' ').first}, {'S1', 'S2', 'S3', 'S4', 'S5'});
   });
 
-  test('표기 — 절벽 L0A·L0B·L1~L3, 언어감각 S, 환불 문구', () {
-    expect([for (var i = 1; i <= 5; i++) cliffLabel('R$i')], ['L0A', 'L0B', 'L1', 'L2', 'L3']);
+  test('표기 — 절벽 L0·L1~L3(L0A·L0B 는 L0 하나), 언어감각 S, 환불 문구', () {
+    expect([for (var i = 1; i <= 5; i++) cliffLabel('R$i')], ['L0', 'L0', 'L1', 'L2', 'L3']);
     expect(cliffLabel('C'), 'C');
     expect(regionOf(1), 'R1'); // 내부 키는 그대로
     expect(senseLabel('L10'), 'S10');

@@ -8,8 +8,8 @@ const int kWordCap = 1500;
 const double kWordCapPct = 88.5;
 const int kUnit = 20;
 
-/// 화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3(사용자 12-01, ~/talkverse/VI_STANDARD.md §1). 내부 키는 R1~R5 그대로.
-const kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+/// 화면 이름: 절벽 구간 R1~R5 → L0·L0·L1·L2·L3. 2026-12-03 L0A·L0B 를 L0 하나로 합침(전 언어) — 내부 키 R1·R2 는 그대로 두어 학습 기록을 지키고, 화면에서만 한 구간으로 묶는다.
+const kCliffNames = ['L0', 'L0', 'L1', 'L2', 'L3'];
 String cliffLabel(String region) => RegExp(r'^R[1-5]$').hasMatch(region) ? kCliffNames[int.parse(region.substring(1)) - 1] : region;
 
 String regionOf(int rank) {

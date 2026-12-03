@@ -32,11 +32,11 @@ class AboutScreen extends StatelessWidget {
             _H(tr('2. 산출 방식')),
             _Para(tr('말뭉치 — 공개 자막 167편, 약 60만 토큰. 카자흐스탄에서 만든 영화·드라마 대사 자료가 적어 대부분 번역 자막이고, 형태소는 자동 분석기로 나눴습니다(격접사·어미는 각각 한 토큰, 동사는 사전형). 더 큰 말뭉치가 생기면 다시 산출합니다.')),
             _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-            _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 L0A·L0B·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 언어 앱 공통 기준입니다.')),
+            _Para(tr('구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 언어 앱 공통 기준입니다.')),
             _Para(tr('단어 목록 — 앱의 1,500어는 이 경계에 맞춰 따로 정리한 학습용 목록이라, 순위가 말뭉치 순위와 꼭 같지는 않습니다.')),
             const SizedBox(height: 18),
             _H(tr('3. 앱에서 쓰는 곳')),
-            _Para(tr('절벽 단어 — L0A→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+            _Para(tr('절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 회화에 나오는 말 중 목록 밖 단어가 「회화」 구간으로 뒤에 붙습니다.')),
             _Para(tr('회화 — 카자흐어 회화는 L3 까지, 약 150편을 만듭니다.')),
             const SizedBox(height: 24),
             const BrushDivider(),
@@ -78,19 +78,19 @@ class _Para extends StatelessWidget {
       );
 }
 
-/// 구간표 — L0A~L3: 순위 범위 · 개수 · 누적 %. 막대는 구간 등폭 5칸.
+/// 구간표 — L0~L3: 순위 범위 · 개수 · 누적 %. 막대는 구간 등폭 5칸.
 class _CliffTable extends StatelessWidget {
   const _CliffTable();
 
   static const _pct = ['55%', '60%', '70%', '80%'];
-  static const _colors = [AppColors.beni, AppColors.beniLight, AppColors.kinDeep, AppColors.matcha, AppColors.muted];
+  static const _colors = [AppColors.beni, AppColors.kinDeep, AppColors.matcha, AppColors.muted];
 
   @override
   Widget build(BuildContext context) {
     final unit = tr('어');
     final rows = <(String, String, String, String)>[];
     var prev = 0;
-    for (var i = 0; i < kCliffs.length && i < 4; i++) {
+    for (var i = 1; i < kCliffs.length && i < 4; i++) { // L0 = 옛 L0A + L0B(1~kCliffs[1])
       final end = kCliffs[i];
       rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', _pct[i]));
       prev = end;
@@ -102,11 +102,11 @@ class _CliffTable extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
           child: Row(children: [
-            for (var i = 0; i < 5; i++)
+            for (var i = 0; i < 4; i++)
               Expanded(
                 child: Container(
                   height: 10,
-                  margin: EdgeInsets.only(right: i < 4 ? 2 : 0),
+                  margin: EdgeInsets.only(right: i < 3 ? 2 : 0),
                   decoration: BoxDecoration(color: _colors[i], borderRadius: BorderRadius.circular(2)),
                 ),
               ),
