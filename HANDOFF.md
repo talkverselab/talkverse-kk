@@ -149,3 +149,11 @@
 ## 출시국 43개국 — `~/talkverse/LAUNCH_COUNTRIES.md` (12-02 확정, uk 전달 12-03)
 - 첫 출시는 한국 1개국. 중국 본토 제외. 스토어 등록·설명문의 나라는 이 목록대로, 인도는 현지 가격.
 - 카자흐어에 걸리는 점: **카자흐스탄이 출시국에 들어 있다**(중앙아시아·몽골 3 = 우즈베키스탄·카자흐스탄·몽골). 러시아·키르기스스탄 등 카자흐어 화자가 있는 다른 나라는 목록에 없으니 스토어 문서에 적지 않는다.
+
+## 2026-12-03 — 옛 회화 60편 내림 · 새 회화는 섀도잉식 요청문으로
+- **사용자(kk 창) 「내려」**: Gemini 가 검수해 넣은 옛 회화 60편(R1 30 · R2 17 · R3 13)을 앱 자료와 서버 원고에서 내림. 서버 원고 **rev 8**(파일은 sense_course.json 하나), `version.json` db 10, 옛 L1~L3.json 은 0편. 되살리려면 git 에서 `app/assets/data/dialogues/R1~R3` 을 되돌리고 `build_legacy_levels.py` → `script_publish.py --publish`.
+- **그대로 둔 것**: R2 음성(`audio/kk/` 1,240줄)·D1 `audio_lines`·음성 manifest, `curriculum_kk.json` 의 편 id(앱이 없는 편은 건너뜀)와 서버 커리큘럼, 언어감각 과정(문장은 옛 회화에서 뽑은 것), 장면 그림, 옛 Grok 검수용 요청문 `data/review/dialogues/`.
+- **지금 앱에서 비는 화면**: 회화 목록·커리큘럼 단계·홈 「오늘의 미션」·문장 카드·문장 말하기·청크 검색(옛 L 파일을 읽는 화면). **기기에서 빈 화면이 어떻게 보이는지 확인 안 함. 새 빌드도 안 만듦** — 깔린 앱은 서버 rev 8 을 받아 편을 숨긴다.
+- 회화가 있어야 도는 테스트 4개는 건너뜀(`test/curriculum_test.dart` `noConv`), 화면 목록 검사는 conv 0편으로(`test/usage_test.dart`) — **새 회화를 넣으면 되돌릴 것**. 화면 목록 30(무료 20 · 유료 10) → uk 가 올려야 함.
+- **새 회화 요청문**: `tools/grok/shadow_prompts.py <plan.tsv> <턴>`(섀도잉 교재 짜임 — 한 편 한 장면, 한 숨 길이 입말, 통째 표현 풀이. 책 본문은 저장소 밖 `~/corpus/kk/ref_shadowing/`, 싣지 않음). 계획 `data/newconv/plan_l1.tsv`(20편 8턴)·`plan_l2.tsv`(21편 12턴). 어제 옛 요청문으로 받은 L1 20편은 지움. 받기 `zsh tools/grok/newconv_run.sh data/newconv/list_l2.tsv 12`.
+- L2 「옛 9 + 새 21」의 옛 9편도 함께 내려갔다 → L2 편 수를 어떻게 맞출지 사용자 결정 필요.
