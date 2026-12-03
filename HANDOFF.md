@@ -4,6 +4,13 @@
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
 > **출시 = Talkverse 통합 앱 하나(com.talkverse.app)** — 이 저장소는 통합 앱이 패키지(`app/`, 이름 `kk_app`)로 가져간다. 단독 앱 빌드(Zealot·TestFlight)는 개발·시험용으로 그대로 유지.
 
+## 2026-12-03 밤 — 멈춤(uk 전달 「언어세션에 지금 하던 작업 다 멈추고」) — 다음 지시 전에는 아래를 이어 하지 말 것
+- **새 회화 음성(Azure)**: 41편 중 27편 올림(L1 20편 전부 + l2_sh_01~07). 남은 것 l2_sh_08~21 14편 — 이어 하기 `CLOUDFLARE_ACCOUNT_ID=… doppler run -p keys -c prd --no-check-version -- /usr/bin/python3 tools/tts/azure_pack.py l2_sh_08 l2_sh_09 … l2_sh_21 --upload`(편 id 를 띄어 따로따로 넘길 것 — 한 덩어리로 넘겨 한 번 실패했음). 편 단위로 끝난 뒤 멈췄으므로 반쯤 올라간 편은 없음.
+- **화면 문구 Fable 판**: 15개 언어 반영·서버 원고 rev 12(커밋 48558b0). 남은 5개 mn·uz·km·lo·my 는 옛 판 그대로 — Fable 한도(12-08 09:00 풀림)로 mn·uz 에이전트가 시작 직후 멈춤(결과 파일 없음). 9개(en·ja·zh-Hant·es·vi·th·id·ms·fil)는 uk 판단으로 다시 옮기지 않음.
+- **진행률 페이지**: 문구는 고쳐 커밋했으나 다시 만들어 올리지 않음(음성 편 수가 바뀌므로 음성이 끝난 뒤).
+- **보내지 않은 보고**: 「새 회화 앱 반영 — 41편」(음성이 끝난 뒤), 「메뉴 다시 옮김 — 678문구 × 20」(5개 언어가 끝난 뒤).
+- **빌드 안 함**: M6 디스크 14GB.
+
 ## 2026-12-03 밤 — 새 회화 41편 앱 반영(uk 전달 「넘어가라고 해」)
 - **앱 자료**: `python3 tools/newconv_to_app.py`(확정본 `data/newconv/final` → `app/assets/data/dialogues/R1|R2/<섬>/l?_sh_NN.json` + pubspec 자료 줄 + `app/assets/curriculum_kk.json` rev 5) → `tools/build_legacy_levels.py` → version.json db 11 → 서버 원고 rev 11. 확정본을 고치면(리뷰 반영) 이 순서를 다시 돌린다 — 앱 파일을 직접 고치지 않는다.
 - **무료 범위(편 단위)**: 커리큘럼 1단계 = L1 앞 10편(무료)·2단계 = L1 나머지·3단계 = L2 앞 5편(무료)·4단계 = L2 나머지. `dialogueLocked(id, region)`(dialogue_screen.dart) 이 `CurriculumService.dialogueFree` 로 본다. 화면 목록 71(무료 35·유료 36, `app/tool/usage_catalog.json`). **서버 커리큘럼(운영 DB, rev 4 — 옛 편 id)은 건드리지 않음**(사용자 말 필요) — 앱 안 것이 rev 가 커서 이긴다.
