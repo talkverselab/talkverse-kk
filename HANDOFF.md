@@ -166,3 +166,12 @@
 - **Gemini 검수**: `python3 tools/grok/final_review.py prompt data/newconv/picked/l1.txt` → 목록대로 `gemini_send.py`(M4 9257, `GEMINI_FG=1 GEMINI_MODE=자동 GEMINI_MUST='|' GEMINI_STABLE=3`) → `final_review.py read …` → `data/newconv/final/<id>.json`(독음·표현·고친 까닭 포함). 끝난 것 2편(l1_sh_01·02: 16줄 중 Gemini 고침 5).
 - 저장소 커밋까지만 — 앱·운영 서버·리뷰 페이지·음성에는 넣지 않음. 끝나면 진행률 아티팩트에 구간별 커버률 표·편 수(도구 `cliff_progress_kk.py` 는 앱 회화 0편에서 0 나누기가 나므로 먼저 고칠 것).
 - 프로세스는 pid 로만 끈다(다른 언어도 `gemma_para.py` 라는 이름을 씀 — pkill 패턴 금지).
+
+## 2026-12-03 화면 언어 고르기 (uk 전달, 베트남어앱 d0b2495 를 옮김)
+
+- 코드: `app/lib/core/ui_lang.dart`(21개 = 한국어 + 20개, 카자흐어 빼고 베트남어) · `tr_text.dart`(Text 를 가려 한국어 문구를 자동으로 옮김) · `screens/ui_lang_select_screen.dart`. 처음 켤 때 고르고(`main.dart` `_FirstLang`) 프로필 「언어 / Language」 에서 바꾼다.
+- 옛 `l10n_dict.dart`(en·ja·zh 사전)는 없앴다. `tr()`·`trf()` 는 `l10n.dart` 에 남아 `UiLang.tr` 을 부른다. 옛 선택(`app_lang`)은 처음 한 번 이어받는다.
+- **`app/CLAUDE.md` §5(표시 언어 4개·l10n_dict) 는 이제 맞지 않는다** — 그 파일은 사용자가 직접 말해야 고친다(다른 세션 전달로는 고치지 않음).
+- 번역: 원본 `app/data/i18n/ui_src.json`(`tools/i18n/extract_ui.py`) → 빠진 것 `tools/i18n/todo_ui.py todo` → 하위 에이전트가 `_todo/<코드>.out.json` → `todo_ui.py merge` → `pack_ui.py` → `tools/script_publish.py --publish`. 지침 `app/data/i18n/TRANSLATE_BRIEF.md`.
+- 번역 에이전트는 동시에 2개까지(계정 한도 공용, uk 규칙). 차례 영어 → 일본어 → 번체 → 스페인어 → 나머지. 429 가 나면 한 시간 뒤 끊긴 자리부터.
+- 학습 자료 뜻풀이 번역(vi a7b98dc·45b7779)은 화면 문구 뒤, 영어 먼저 — 아직 시작하지 않음.
