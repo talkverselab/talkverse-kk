@@ -116,7 +116,7 @@ class _LetterSoundSheetState extends State<_LetterSoundSheet> {
             ],
             const SizedBox(height: 20),
             _section(tr('👄 소리 나는 곳 · 입 모양'), l.place, color),
-            if (vc != null) ...[
+            if (vc != null && UiLang.code == 'ko') ...[ // 한국어 모음과 견주는 도표 — 다른 화면 언어에서는 숨김(번역표에서 비운 칸)
               const SizedBox(height: 14),
               Container(
                 width: double.infinity,
@@ -156,7 +156,7 @@ class _LetterSoundSheetState extends State<_LetterSoundSheet> {
                 ),
             ],
             const SizedBox(height: 14),
-            _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [l.korSim, l.korDiff]), color),
+            if (UiLang.code == 'ko') _section(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [l.korSim, l.korDiff]), color),
           ],
         ),
       ),

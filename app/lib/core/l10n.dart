@@ -15,3 +15,7 @@ String trf(String template, List<Object?> args) {
   }
   return s;
 }
+
+/// 학습자 모국어 쪽 줄의 이름표 — 한국어 화면은 「한국어」, 다른 화면 언어에서는 「번역」(그 줄이 그 언어 번역으로 나오므로).
+/// 2026-12-08 uk 판정 결함 ①: 번역 화면에서 "Korean" 으로 보이던 것.
+String trMeaningLabel() => UiLang.code == 'ko' ? '한국어' : tr('번역');

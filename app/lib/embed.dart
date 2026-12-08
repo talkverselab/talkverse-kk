@@ -29,7 +29,7 @@ const plans = [
   Plan('lang_kk_1m', 1, 3900, listKrw: 5500),
   Plan('lang_kk_3m', 3, 9000, listKrw: 12900),
   Plan('lang_kk_1y', 12, 19900, listKrw: 28500),
-  Plan('lang_kk_life', 0, 49000, listKrw: 69900),
+  Plan('lang_kk_life', 0, 65000, listKrw: 92900),
   Plan('all_1y', 12, 79000, listKrw: 112900, bundle: true),
   Plan('all_life', 0, 329000, listKrw: 469000, bundle: true),
 ];

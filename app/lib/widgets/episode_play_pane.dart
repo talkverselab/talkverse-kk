@@ -442,7 +442,7 @@ class _ControlBar extends StatelessWidget {
       chip('Қазақ', true, null, fixed: true),
       if (hasGloss) chip(tr('단어 뜻'), showGloss, onGloss),
       if (hasRd) chip(tr('독음'), showRd, onRd),
-      chip(tr('한국어'), showKo, onKo),
+      chip(trMeaningLabel(), showKo, onKo),
     ]);
     final speed = Row(mainAxisSize: MainAxisSize.min, children: [
       Text(tr('속도'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.sumi)),

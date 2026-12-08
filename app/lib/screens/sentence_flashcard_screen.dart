@@ -212,7 +212,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _flipped ? tr('정답') : (_koFirst ? tr('한국어') : tr('대상어')),
+                        _flipped ? tr('정답') : (_koFirst ? trMeaningLabel() : tr('대상어')),
                         style: const TextStyle(
                             fontSize: 11,
                             letterSpacing: 2,
