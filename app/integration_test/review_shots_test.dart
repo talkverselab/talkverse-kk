@@ -45,7 +45,7 @@ void main() {
     await wait(t, 2500);
   }
 
-  NavigatorState nav(WidgetTester t) => Navigator.of(t.element(find.byType(Scaffold).first));
+  NavigatorState nav(WidgetTester t) => t.state<NavigatorState>(find.byType(Navigator).first);
 
   Future<void> push(WidgetTester t, Widget w, String name) async {
     nav(t).push(MaterialPageRoute(builder: (_) => w));
