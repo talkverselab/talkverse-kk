@@ -4,6 +4,11 @@
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
 > **출시 = Talkverse 통합 앱 하나(com.talkverse.app)** — 이 저장소는 통합 앱이 패키지(`app/`, 이름 `kk_app`)로 가져간다. 단독 앱 빌드(Zealot·TestFlight)는 개발·시험용으로 그대로 유지.
 
+## 2026-12-10 12시 — 마무리(uk 화면 리뷰 2차 통과) · 최종 빌드 14
+- **최종 빌드 14** → Zealot https://apps.talkverse.uk/ABjlY/1258 · PC 백업 `D:\OneDrive\app project\kk_app\` · `~/talkverse/BUILD_DONE.tsv` 줄. 서버 원고 rev 19. 화면 컷 `~/talkverse/READY/shots/kk/`(빌드 13 30컷 + README 에 리뷰 답).
+- 12-10 한 일: 20개 언어 번역 손질(…·낱말 키 30개·인사말), 늦게 받은 뜻풀이 다시 옮김, 이용권 혜택 줄 사실대로·무료 범위 줄·상품 못 받으면 다시 시도, 이름 한글/로마자 표기·조사, 커리큘럼 단계 번역, 갱신 문구 매월·매년, 영어 화면 남은 한국어(언어감각 머리·💡 설명·접사 알약) 고침 — 영어로 언어감각 회차·접사·동사·글자 시트를 열어 컷으로 확인함.
+- **남은 일**: ① 남은 회화 음성 l2_sh_08~21 14편(위 12-03 밤 항목, MOSS 대기 규칙 — 지시 전 하지 않음) ② 화면 문구 Fable 판 mn·uz·km·lo·my(지시 전 하지 않음) ③ 기기 실측(빌드 14 를 폰에 설치해 결제 상품 줄·구매 흐름 확인 — 스토어 상품 등록은 사용자 몫) ④ iOS 빌드 하지 않음(통합 앱이 가져감). 새 문구 20개 언어 번역은 Claude 번역(원어민 검수 없음).
+
 ## 2026-12-03 20시 — 회화 마무리·빌드 10(uk 전달 「회화만 쓰고 마무리하라고 해」)
 - 회화 41편(목표 L1 20·L2 21)은 이미 다 씀 → `~/talkverse/CONV_DONE.tsv` 에 kk 줄. 안드로이드 **빌드 10** → Zealot https://apps.talkverse.uk/ABjlY/942 · PC 백업 `D:\OneDrive\app project\kk_app\` · `~/talkverse/BUILD_DONE.tsv` 에 kk 줄. 올린 뒤 flutter clean. iOS 는 안 만듦(디스크 12GB). 기기 확인은 못 함.
 - 음성: 새로 만들지 않음(uk 58b2f1a1). 남은 L2 14편 336줄은 `~/talkverse/train/moss_pending/kk.tsv`(nomoss — 카자흐어는 MOSS 미지원)에 표시, 앱에서는 기기 TTS 로 나옴(녹음이 없으면 TtsService 로 넘어가는 코드 확인).
