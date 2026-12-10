@@ -129,7 +129,22 @@ class Dialogue {
   String get sceneShown {
     final t = UiLang.tr(scene);
     final s = t == scene ? scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerLabel('A')) : t;
-    return LearnerPrefs.fill(s, ko: UiLang.code == 'ko');
+    return _withName(s);
+  }
+
+  /// {name} 을 화면 글자 이름(알렉스/Alex)으로 — 한국어는 받침에 맞춰 조사(이/가·은/는·을/를·과/와)도 고친다.
+  String _withName(String s) {
+    if (!s.contains('{name}')) return LearnerPrefs.fill(s, ko: UiLang.code == 'ko');
+    final n = speakerLabel('A');
+    if (UiLang.code == 'ko' && n.isNotEmpty) {
+      final c = n.codeUnitAt(n.length - 1);
+      final open = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 == 0; // 받침 없음
+      if (open) {
+        s = s.replaceAllMapped(RegExp(r'\{name\}(이|은|을|과)(?![가-힣])'),
+            (m) => '{name}${const {'이': '가', '은': '는', '을': '를', '과': '와'}[m[1]]}');
+      }
+    }
+    return LearnerPrefs.fill(s.replaceAll('{name}', n), ko: UiLang.code == 'ko');
   }
 
   /// 화면에 보일 글 — 「〇〇」(학습자 자리)·`{name}` 을 이름으로(일본어앱 빌드 111).
