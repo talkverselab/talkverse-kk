@@ -76,7 +76,7 @@ class _AffixRow extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(border: Border.all(color: a.kind.color, width: 1.2), borderRadius: BorderRadius.circular(8)),
-                child: Text(a.ko.split(' / ').first, style: TextStyle(fontSize: 11.5, color: a.kind.color, fontWeight: FontWeight.w700)),
+                child: Text(tr(a.ko).split(' / ').first, style: TextStyle(fontSize: 11.5, color: a.kind.color, fontWeight: FontWeight.w700)),
               ),
               const SizedBox(height: 2),
               Text(trf('예문 {0}', [count]), style: const TextStyle(fontSize: 10.5, color: AppColors.muted)),
@@ -189,7 +189,7 @@ class _AffixQuizScreenState extends State<AffixQuizScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(border: Border.all(color: c, width: 1.2), borderRadius: BorderRadius.circular(8)),
-                  child: Text('${tr(a.name)} · ${a.ko}', style: TextStyle(fontSize: 13, color: c, fontWeight: FontWeight.w700)),
+                  child: Text('${tr(a.name)} · ${tr(a.ko)}', style: TextStyle(fontSize: 13, color: c, fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(height: 12),
                 Text(q.ko, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: AppColors.sumiLight)),
