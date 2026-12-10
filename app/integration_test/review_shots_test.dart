@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:kk_app/screens/curriculum_screen.dart';
 import 'package:kk_app/core/embed_env.dart';
 import 'package:kk_app/data/purchase.dart';
 import 'package:kk_app/embed.dart';
@@ -144,6 +145,8 @@ void main() {
     await push(t, const WordFreqScreen(), 'word_list');
     await back(t);
     await push(t, const WordFlashcardScreen(), 'word_card');
+    await back(t);
+    await push(t, const CurriculumScreen(), 'curriculum');
     await back(t);
     await locked(t);
     await push(t, const LoginScreen(), 'login');
