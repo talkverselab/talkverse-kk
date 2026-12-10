@@ -19,6 +19,11 @@ class PaywallScreen extends StatefulWidget {
 
   static Future<void> show(BuildContext context) {
     Purchase.status.value = null;
+    // 창을 열 때 상품이 아직 없으면 그때 받기 시작(이미 받는 중이면 그것을 기다림)
+    if (Purchase.products.value.isEmpty) {
+      if (Purchase.productsTried.value) Purchase.productsTried.value = false;
+      Purchase.loadProducts();
+    }
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -60,9 +65,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
           });
         }
         final busy = st == 'pending';
-        return ValueListenableBuilder(
-          valueListenable: Purchase.products,
-          builder: (c, _, _) {
+        return ListenableBuilder(
+          listenable: Listenable.merge([Purchase.products, Purchase.productsTried]),
+          builder: (c, _) {
             final sel = _sel == null ? null : Purchase.plan(_sel!);
             final selPrice = sel == null ? null : Purchase.price(sel.id);
             return SafeArea(
@@ -108,7 +113,20 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       child: Text(tr('스토어에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.sumiLight, fontWeight: FontWeight.w700)),
                     ),
                   if (Purchase.productsTried.value && Purchase.products.value.isEmpty)
-                    OutlinedButton(onPressed: () => Navigator.of(context).maybePop(), child: Text(tr('닫기')))
+                    Row(children: [
+                      Expanded(child: OutlinedButton(onPressed: () => Navigator.of(context).maybePop(), child: Text(tr('닫기')))),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(backgroundColor: AppColors.beni, foregroundColor: Colors.white),
+                          onPressed: () {
+                            Purchase.productsTried.value = false;
+                            Purchase.loadProducts();
+                          },
+                          child: Text(tr('다시 시도')),
+                        ),
+                      ),
+                    ])
                   else
                   FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: AppColors.beni, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(54), textStyle: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900), shape: const StadiumBorder()),

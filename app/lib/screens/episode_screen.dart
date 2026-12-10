@@ -167,7 +167,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
     return Scaffold(
       backgroundColor: AppColors.cal,
       appBar: AppBar(
-        title: Text('${widget.meta.level} · ${widget.meta.title}'),
+        title: Text(tr(widget.meta.title)),
         actions: [
           IconButton(
             tooltip: tr('문장 카드로 연습'),

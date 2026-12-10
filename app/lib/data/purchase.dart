@@ -73,18 +73,30 @@ class Purchase {
     if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
     // 통합 앱에서는 구매 스트림을 통합 앱 하나만 듣는다 — 그쪽이 [onPurchaseUpdates] 로 넘겨준다(EMBED_GUIDE §5)
     if (!Embed.embedded) _sub ??= InAppPurchase.instance.purchaseStream.listen(_onUpdates, onError: (_) => status.value = 'error');
-    try {
-      if (!await InAppPurchase.instance.isAvailable()) return;
-      final r = await InAppPurchase.instance.queryProductDetails({for (final x in list) x.id});
-      products.value = {for (final d in r.productDetails) d.id: d};
-    } catch (_) {}
-    productsTried.value = true;
+    await loadProducts();
     // 시작 때 복원 조회(PAYWALL_SPEC §4) — 안드로이드만 조용히. iOS 는 Apple ID 암호 창이 뜰 수 있어 「구매 복원」 단추로만(애플 기준, uk 2026-11-23),
     // 미완료 거래는 purchaseStream 이 받는다.
     if (!Embed.embedded && Platform.isAndroid) {
       try {
         await InAppPurchase.instance.restorePurchases();
       } catch (_) {}
+    }
+  }
+
+  static Future<void>? _loading;
+
+  /// 상품 받기 — 스토어 확인 10초 제한, 끝나면(실패해도) [productsTried]. 겹쳐 부르면 하나만 돈다(uk 12-10 04:30).
+  static Future<void> loadProducts() => _loading ??= _load().whenComplete(() => _loading = null);
+
+  static Future<void> _load() async {
+    try {
+      if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
+      if (!await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 10))) return;
+      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 10));
+      products.value = {for (final d in r.productDetails) d.id: d};
+    } catch (_) {
+    } finally {
+      productsTried.value = true;
     }
   }
 

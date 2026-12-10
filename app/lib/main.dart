@@ -63,7 +63,7 @@ class GermanUniverseApp extends StatelessWidget {
           );
         },
         // 화면 언어를 아직 안 골랐으면 먼저 고른다(처음 한 번, 그 뒤에는 프로필 설정에서).
-        home: !UiLang.chosen ? const _FirstLang() : (syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+        home: !UiLang.chosen ? const _FirstLang() : (syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()),
       ),
     );
   }

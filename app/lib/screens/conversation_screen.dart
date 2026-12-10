@@ -117,7 +117,7 @@ class _EpisodeTile extends StatelessWidget {
         onTap: onTap,
         leading: Text(meta.emoji, style: const TextStyle(fontSize: 26)),
         title: Text(
-          '${meta.id.toUpperCase()} · ${meta.title}',
+          tr(meta.title),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         subtitle: Column(
@@ -134,7 +134,7 @@ class _EpisodeTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text('$learned / $total turn', style: const TextStyle(fontSize: 11)),
+            Text('$learned / ${trf('{0}턴', [total])}', style: const TextStyle(fontSize: 11)),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),

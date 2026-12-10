@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
+import '../services/learner_prefs.dart';
 import '../data/entitlement.dart';
 
 import '../core/pane.dart';
@@ -358,7 +359,7 @@ class _TodayMissionState extends State<_TodayMission> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              meta.level == 'L1' ? 'БАСТАУЫШ 1' : meta.level,
+              tr(const {'L1': 'L1 첫걸음', 'L2': 'L2 일상', 'L3': 'L3 이야기'}[meta.level] ?? meta.level),
               style: const TextStyle(
                 color: AppColors.gualdaBright,
                 fontSize: 11,
@@ -368,7 +369,7 @@ class _TodayMissionState extends State<_TodayMission> {
             ),
             const SizedBox(height: 6),
             Text(
-              '${meta.level} · ${meta.title}',
+              LearnerPrefs.fill(tr(meta.title)),
               style: const TextStyle(
                 color: AppColors.cal,
                 fontSize: 19,
@@ -376,10 +377,6 @@ class _TodayMissionState extends State<_TodayMission> {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              trf('Minjun & Lucía 스토리 {0}', [meta.emoji]),
-              style: TextStyle(color: AppColors.cal.withValues(alpha: 0.85), fontSize: 12),
-            ),
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
@@ -392,7 +389,7 @@ class _TodayMissionState extends State<_TodayMission> {
             ),
             const SizedBox(height: 6),
             Text(
-              '$_learned / $_total turn',
+              '$_learned / ${trf('{0}턴', [_total])}',
               style: const TextStyle(color: AppColors.cal, fontSize: 11, fontWeight: FontWeight.w600),
             ),
           ],

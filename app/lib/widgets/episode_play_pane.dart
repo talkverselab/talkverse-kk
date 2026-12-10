@@ -261,7 +261,7 @@ class _Script extends StatelessWidget {
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('${t.num}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: on ? AppColors.beni : AppColors.muted, height: 1.5)),
                     const SizedBox(width: 8),
-                    _SpeakerDot(name: d.speakerName(t.speaker), me: me, on: on),
+                    _SpeakerDot(name: d.speakerLabel(t.speaker), me: me, on: on),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -324,7 +324,7 @@ class _CutPanel extends StatelessWidget {
               const SizedBox(width: 6),
               Text(tr('회화 장면'), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi)),
               const Spacer(),
-              Text(d.speakerName(turn.speaker), style: const TextStyle(fontSize: 11, color: AppColors.muted, fontWeight: FontWeight.w700)),
+              Text(d.speakerLabel(turn.speaker), style: const TextStyle(fontSize: 11, color: AppColors.muted, fontWeight: FontWeight.w700)),
             ]),
           ),
         Expanded(child: SceneCut(dialogue: d, turn: turn)), // 문장은 아래 _Caption 에(그림을 덮지 않음, 2026-11-04)
@@ -525,7 +525,7 @@ class SceneCut extends StatelessWidget {
             child: bubble
                 ? Column(children: [
                     Expanded(child: pic),
-                    _LineStrip(speaker: dialogue.speakerName(turn.speaker), me: me, text: LearnerPrefs.fill(turn.tl), small: c.maxHeight < 220),
+                    _LineStrip(speaker: dialogue.speakerLabel(turn.speaker), me: me, text: LearnerPrefs.fill(turn.tl), small: c.maxHeight < 220),
                   ])
                 : pic,
           ),
@@ -585,7 +585,7 @@ class _SceneCard extends StatelessWidget {
           Flexible(child: Text(dialogue.sceneShown, textAlign: TextAlign.center, maxLines: small ? 2 : 3, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: small ? 11 : 13, color: AppColors.sumiLight, height: 1.4))),
           if (!small) ...[
             const SizedBox(height: 6),
-            Text(dialogue.speakerName(turn.speaker), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.beni)),
+            Text(dialogue.speakerLabel(turn.speaker), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.beni)),
           ],
         ]),
       );

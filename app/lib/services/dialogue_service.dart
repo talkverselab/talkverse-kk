@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/ui_lang.dart';
 import 'learner_prefs.dart';
 import 'script_sync.dart';
 
@@ -124,11 +125,16 @@ class Dialogue {
   bool get isChat => kind == 'chat';
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 빌드 111, 사용자 지시 2026-11-17).
-  String get sceneShown => scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
+  /// 화면에 보일 장면 글 — 번역을 먼저 하고 그다음 {name} 을 채운다(채운 뒤 찾으면 틀이 안 맞아 한국어로 남는다, uk 12-09 06:20).
+  String get sceneShown {
+    final t = UiLang.tr(scene);
+    final s = t == scene ? scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerLabel('A')) : t;
+    return LearnerPrefs.fill(s, ko: UiLang.code == 'ko');
+  }
 
   /// 화면에 보일 글 — 「〇〇」(학습자 자리)·`{name}` 을 이름으로(일본어앱 빌드 111).
   String nameIn(String s) {
-    final n = speakerName('A');
+    final n = speakerLabel('A');
     return s.replaceAll('{name}', n).replaceAll('〇〇', n).replaceAll('{country}', '한국').replaceAll('{city}', '서울');
   }
 
@@ -146,6 +152,55 @@ class Dialogue {
     if (raw.contains('{name}')) return LearnerPrefs.shownName;
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
+
+  /// 말한 사람 꼬리표·한국어/번역 글 속 이름 — 키릴 이름은 한국어 화면에서 한글, 다른 화면 언어에서 로마자로(uk 12-09 23:40).
+  /// 카자흐어 대사 안의 이름은 [speakerName](키릴 그대로).
+  String speakerLabel(String sp) {
+    final n = speakerName(sp);
+    final m = _nameScripts[n];
+    return m == null ? n : (UiLang.code == 'ko' ? m.$1 : m.$2);
+  }
+
+  static const _nameScripts = <String, (String, String)>{
+    'Айгерім': ('아이게림', 'Aigerim'),
+    'Айгүл': ('아이귈', 'Aigul'),
+    'Айдана': ('아이다나', 'Aidana'),
+    'Айсұлу': ('아이술루', 'Aisulu'),
+    'Алуа': ('알루아', 'Alua'),
+    'Арай': ('아라이', 'Arai'),
+    'Арман': ('아르만', 'Arman'),
+    'Аружан': ('아루잔', 'Aruzhan'),
+    'Асель': ('아셀', 'Asel'),
+    'Асхат': ('아스하트', 'Askhat'),
+    'Аяулым': ('아야울름', 'Ayaulym'),
+    'Бауыржан': ('바우르잔', 'Bauyrzhan'),
+    'Бақыт': ('바크트', 'Bakyt'),
+    'Ботагөз': ('보타괴즈', 'Botagoz'),
+    'Гүлнар': ('귈나르', 'Gulnar'),
+    'Гүлім': ('귈름', 'Gulim'),
+    'Дана': ('다나', 'Dana'),
+    'Данияр': ('다니야르', 'Daniyar'),
+    'Дина': ('디나', 'Dina'),
+    'Дәурен': ('다우렌', 'Dauren'),
+    'Ерке': ('예르케', 'Yerke'),
+    'Ерлан': ('예를란', 'Yerlan'),
+    'Жанар': ('자나르', 'Zhanar'),
+    'Жанель': ('자넬', 'Zhanel'),
+    'Камила': ('카밀라', 'Kamila'),
+    'Ләйла': ('라일라', 'Laila'),
+    'Мадина': ('마디나', 'Madina'),
+    'Нұрлан': ('누를란', 'Nurlan'),
+    'Сабина': ('사비나', 'Sabina'),
+    'Санжар': ('산자르', 'Sanzhar'),
+    'Сәуле': ('사울레', 'Saule'),
+    'Тимур': ('티무르', 'Timur'),
+    'Томирис': ('토미리스', 'Tomiris'),
+    'Ұлжан': ('울잔', 'Ulzhan'),
+    'Әлия': ('알리야', 'Aliya'),
+    'Әсел': ('아셀', 'Asel'),
+    'Алекс': ('알렉스', 'Alex'),
+    'Стелла': ('스텔라', 'Stella'),
+  };
 
   /// 목소리 성별 — 지금 회화는 화자 이름·성별이 정해진 이야기(A 민 남 · B 사라 여)라 데이터의 성별을 따른다.
   String voiceGender(String sp) => genders[sp] ?? LearnerPrefs.voiceGender(sp);

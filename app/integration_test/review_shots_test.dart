@@ -11,7 +11,6 @@ import 'package:kk_app/main.dart';
 import 'package:kk_app/screens/affix_screens.dart';
 import 'package:kk_app/screens/alphabet_screen.dart';
 import 'package:kk_app/screens/dialogue_screen.dart';
-import 'package:kk_app/screens/grammar_lesson_screen.dart';
 import 'package:kk_app/screens/l0_course_screen.dart';
 import 'package:kk_app/screens/login_screen.dart';
 import 'package:kk_app/screens/paywall_screen.dart';
@@ -78,8 +77,11 @@ void main() {
   }
 
   Future<void> locked(WidgetTester t) async {
-    await push(t, const PaywallScreen(), 'paywall');
-    await back(t);
+    PaywallScreen.show(nav(t).context);
+    await wait(t, 12000); // 스토어 확인 10초 제한이 끝난 상태(돌림표 없이)
+    await shot(t, 'paywall');
+    nav(t).pop();
+    await wait(t, 800);
     await push(t, const DialogueListScreen(region: 'R2', island: 'life'), 'locked_list');
     final tiles = find.byType(ListTile);
     if (tiles.evaluate().isNotEmpty) {
@@ -119,7 +121,6 @@ void main() {
     await back(t);
     await push(t, const SenseCourseScreen(), 'sense_course'); // ⑧
     await back(t);
-    await push(t, const GrammarHubScreen(), 'grammar'); // ⑨
     await back(t);
     await push(t, const AffixDictionaryScreen(), 'only_affix'); // ⑩
     await back(t);
