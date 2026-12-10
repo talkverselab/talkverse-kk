@@ -255,7 +255,8 @@ class _DialogueScreenState extends State<DialogueScreen> {
       backgroundColor: AppColors.washi,
       appBar: AppBar(
         title: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('${d.emoji} ${tr(d.title)}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15)),
+          // 긴 제목(영어 등)은 잘리지 않게 글자를 줄여 한 줄로(uk 리뷰 12-10 ⑤)
+          FittedBox(fit: BoxFit.scaleDown, child: Text('${d.emoji} ${tr(d.title)}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
           const SizedBox(height: 2),
           Text('${tr(DialogueService.levelKo[d.region] ?? d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
               style: const TextStyle(color: AppColors.muted, fontSize: 10, letterSpacing: 1)),

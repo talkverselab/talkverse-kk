@@ -79,11 +79,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const SizedBox(height: 10),
                   // 이용권이 여는 것(PAYWALL_SPEC §2) — 1단계·글자·발음·단어 기본·언어감각 S1~S5 는 무료
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계부터 끝까지')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상 모든 편(음성·장면 그림 포함)')),
+                  _row(Icons.check_circle, tr('회화 2단계 이상 모든 편')),
                   _row(Icons.check_circle, tr('언어감각 익히기 S6부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
-                  _row(Icons.check_circle, tr('앞으로 추가되는 회화·장면 그림·음성도 추가 결제 없이')),
+                  _row(Icons.check_circle, tr('앞으로 추가되는 회화도 추가 결제 없이')),
                   _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 폰·태블릿 어디서나')),
+                  // 지금 없는 것(장면 그림·녹음 일부)은 혜택에 적지 않는다 — 무료 범위는 회색 줄로(uk 리뷰 12-10 ①)
+                  _row(Icons.check_circle_outline, tr('무료: 자주 쓰는 문장 전부 · 글자·발음 · 단어 · 회화 일부 · 언어감각 S1~S5'), muted: true),
                   const SizedBox(height: 10),
                   Text(tr('카자흐어'), style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: AppColors.sumiLight)),
                   const SizedBox(height: 6),

@@ -54,6 +54,9 @@ class UiLang {
   static Map<String, String> _w = const {};
   static List<(RegExp, String)> _t = const [];
   static final Map<String, String> _memo = {};
+
+  /// 번역 묶음을 다시 읽을 때마다 하나씩 — 화면의 Text 가 듣고 다시 그린다.
+  static final revision = ValueNotifier<int>(0);
   static final _hangul = RegExp('[가-힣]');
 
   static String nameOf(String c) => langs.firstWhere((l) => l.$1 == c, orElse: () => langs.first).$2;
@@ -145,6 +148,7 @@ class UiLang {
     _s = s;
     _w = w;
     _t = t;
+    revision.value++;
     if (fetch) {
       if (code != 'en') _fetchContent('en').ignore();
       _fetchContent(code).ignore();

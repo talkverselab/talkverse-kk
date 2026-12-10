@@ -4,6 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:kk_app/core/embed_env.dart';
+import 'package:kk_app/data/purchase.dart';
+import 'package:kk_app/embed.dart';
 import 'package:kk_app/core/l10n.dart';
 import 'package:kk_app/data/db/app_database.dart';
 import 'package:kk_app/data/db/seed_loader.dart';
@@ -100,6 +103,7 @@ void main() {
     await UiLang.set('ko');
     await LearnerPrefs.load();
     await AchievementService.instance.load();
+    Purchase.configure(Embed.code, plans); // 앱처럼 상품 줄(가격 「—」)이 그려지게 — 기다리지 않음
     await t.pumpWidget(const GermanUniverseApp());
     await wait(t, 3000);
 

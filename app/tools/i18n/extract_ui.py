@@ -90,6 +90,12 @@ def main():
                     nonlocal k; k += 1; return '{%d}' % (k - 1)
                 tpl = re.sub('\0', rep, text)
                 if HAN.search(re.sub(r'\{\d+\}', '', tpl)): T.setdefault(tpl, Path(p).name)
+    # 커리큘럼 단계 제목·설명(assets/curriculum_*.json) — 코드 밖이라 위에서 안 잡힌다(uk 12-10 10:55, ms 방식)
+    for p in sorted(glob.glob(str(ROOT / 'assets/curriculum_*.json'))):
+        for st in json.loads(Path(p).read_text(encoding='utf-8')).get('stages', []):
+            for k in ('title', 'desc'):
+                v = st.get(k)
+                if isinstance(v, str) and HAN.search(v): S.setdefault(v, Path(p).name)
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

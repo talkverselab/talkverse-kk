@@ -77,8 +77,13 @@ class Text extends m.StatelessWidget {
     );
   }
 
+  // 뜻풀이 묶음을 뒤늦게 받으면(화면 언어를 바꾼 직후) 이미 그린 글도 다시 옮긴다(uk 리뷰 12-10 ③).
   @override
-  m.Widget build(m.BuildContext context) {
+  m.Widget build(m.BuildContext context) => UiLang.code == 'ko'
+      ? _build(context)
+      : m.ValueListenableBuilder<int>(valueListenable: UiLang.revision, builder: (c, _, _) => _build(c));
+
+  m.Widget _build(m.BuildContext context) {
     final d = data;
     if (d != null) {
       return m.Text(UiLang.show(d),
