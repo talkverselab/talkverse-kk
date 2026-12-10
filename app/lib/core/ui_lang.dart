@@ -50,6 +50,8 @@ class UiLang {
 
   static final _key = pk('ui_lang');
   static Map<String, String> _s = const {};
+  /// 낱말 뜻 — 카자흐어 낱말을 열쇠로(한국어 뜻이 화면 문구와 같거나(금=Fri) 동음이의(차)여도 낱말 뜻으로)
+  static Map<String, String> _w = const {};
   static List<(RegExp, String)> _t = const [];
   static final Map<String, String> _memo = {};
   static final _hangul = RegExp('[가-힣]');
@@ -97,6 +99,7 @@ class UiLang {
     _t = const [];
     if (code == 'ko') return;
     final s = <String, String>{};
+    final w = <String, String>{};
     final t = <(RegExp, String)>[];
     // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
     final texts = <String>[];
@@ -121,6 +124,9 @@ class UiLang {
         (j['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
           if (v is String && v.isNotEmpty) s[k] = v;
         });
+        (j['w'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
+          if (v is String && v.isNotEmpty) w[k] = v;
+        });
         for (final e in (j['t'] as List? ?? const [])) {
           final ko = e[0] as String, tr = e[1] as String;
           if (tr.isEmpty) continue;
@@ -137,6 +143,7 @@ class UiLang {
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
     }
     _s = s;
+    _w = w;
     _t = t;
     if (fetch) {
       if (code != 'en') _fetchContent('en').ignore();
@@ -176,6 +183,12 @@ class UiLang {
     final out = tr(ko);
     if (code != 'ko' && _content && out == ko && _hangul.hasMatch(ko) && _readingOnly.hasMatch(ko)) return '';
     return out;
+  }
+
+  /// 낱말 뜻 — 카자흐어 낱말 [word] 의 뜻 [ko] 를 화면 언어로. 낱말 열쇠 번역이 있으면 그것(화면 문구 번역에 덮이지 않게).
+  static String trWord(String word, String ko) {
+    if (code == 'ko' || ko.isEmpty) return ko;
+    return _w[word.trim()] ?? tr(ko);
   }
 
   /// 한국어 문장을 고른 화면 언어로. 표에 없으면 그대로.

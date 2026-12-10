@@ -293,7 +293,7 @@ class _WordTile extends StatelessWidget {
             WordArtThumb(word: w.word, rank: conv ? null : w.rank, size: art),
             const SizedBox(height: 3),
             FittedBox(fit: BoxFit.scaleDown, child: Text(w.word, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi))),
-            if (w.ko.isNotEmpty) Text(w.ko, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
+            if (w.ko.isNotEmpty) Text(UiLang.trWord(w.word, w.ko), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: AppColors.sumiLight)),
           ]);
         }),
       ),

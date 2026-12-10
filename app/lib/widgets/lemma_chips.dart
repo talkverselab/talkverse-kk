@@ -29,7 +29,7 @@ class LemmaChips extends StatelessWidget {
             for (final h in hits)
               _Chip(
                 label: h.word?.word ?? h.surface,
-                gloss: h.word?.meaningKo,
+                gloss: h.word == null ? null : UiLang.trWord(h.word!.word, h.word!.meaningKo ?? ''),
                 compact: compact,
                 onTap: h.word == null ? null : () => showWordSheet(context, h.word!),
               ),
@@ -89,7 +89,7 @@ Future<void> showWordSheet(BuildContext context, WordRow w) => showModalBottomSh
             ]),
             if ((w.cefr ?? '').isNotEmpty) Text(w.cefr!, style: const TextStyle(fontSize: 14, color: AppColors.muted)),
             const SizedBox(height: 8),
-            Text(w.meaningKo ?? '', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            Text(UiLang.trWord(w.word, w.meaningKo ?? ''), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi)),
             const SizedBox(height: 6),
             Text([if (w.pos != null) w.pos!, regionOf(w.rank), trf('빈도 {0}위', [w.rank])].join(' · '),
                 style: const TextStyle(fontSize: 12, color: AppColors.muted)),

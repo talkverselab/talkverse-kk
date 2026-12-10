@@ -16,6 +16,12 @@ for line in p.stdout:
     if 'SHOT:' in line:
         name = line.split('SHOT:', 1)[1].strip()
         path = os.path.join(out, name + '.png')
-        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', path], check=False)
+        # 화면이 둘인 시뮬레이터는 --display 없이는 찍히지 않는다 — SHOT_DISPLAYS=1,3 처럼 주면 화면마다 찍는다
+        ds = [d for d in os.environ.get('SHOT_DISPLAYS', '').split(',') if d]
+        if not ds:
+            subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', path], check=False)
+        for d in ds:
+            subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', f'--display={d}',
+                            path if d == ds[0] else path[:-4] + f'_d{d}.png'], check=False)
         print(f'>>> saved {path}', flush=True)
 sys.exit(p.wait())
