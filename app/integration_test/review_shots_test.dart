@@ -148,6 +148,27 @@ void main() {
     await back(t);
     await push(t, const CurriculumScreen(), 'curriculum');
     await back(t);
+    // 영어 화면에서 한국어가 남는지(uk NOTICES 12-10 11:35): 언어감각 한 회차 · 접사 사전 · 동사 활용 · 글자 설명 시트
+    await push(t, const SenseCourseScreen(), 'sense_course');
+    final ses = find.descendant(of: find.byType(SenseCourseScreen), matching: find.byType(InkWell));
+    if (ses.evaluate().isNotEmpty) {
+      await t.tap(ses.first);
+      await wait(t, 3000);
+      await shot(t, 'sense_session');
+    }
+    await back(t);
+    await push(t, const AffixDictionaryScreen(), 'only_affix');
+    await back(t);
+    await push(t, const VerbScreen(), 'only_verb');
+    await back(t);
+    await push(t, const AlphabetScreen(), 'alphabet');
+    final let = find.text('Әә');
+    if (let.evaluate().isNotEmpty) {
+      await t.tap(let.first);
+      await wait(t, 2000);
+      await shot(t, 'letter_sheet');
+    }
+    await back(t);
     await locked(t);
     await push(t, const LoginScreen(), 'login');
     await back(t);

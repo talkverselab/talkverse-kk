@@ -50,9 +50,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
         (true, _) => tr('종합 패키지 평생 — 모든 언어(서비스 운영 기간 동안)'),
       };
 
+  // 1개월·1년은 「매월·매년」(영어 every month / every year — 「every 1 months」 방지, uk 리뷰 12-10)
   String _terms(Plan p) => p.lifetime
       ? tr('한 번 결제 · 자동 갱신 없음')
-      : trf('{0}마다 자동 갱신 · 언제든 해지', [p.months == 12 ? tr('1년') : p.months == 1 ? tr('1개월') : trf('{0}개월', [p.months])]);
+      : p.months == 1
+          ? tr('매월 자동 갱신 · 언제든 해지')
+          : p.months == 12
+              ? tr('매년 자동 갱신 · 언제든 해지')
+              : trf('{0}마다 자동 갱신 · 언제든 해지', [trf('{0}개월', [p.months])]);
 
   @override
   Widget build(BuildContext context) {
