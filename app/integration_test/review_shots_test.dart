@@ -121,7 +121,6 @@ void main() {
     await back(t);
     await push(t, const SenseCourseScreen(), 'sense_course'); // ⑧
     await back(t);
-    await back(t);
     await push(t, const AffixDictionaryScreen(), 'only_affix'); // ⑩
     await back(t);
     await push(t, const VerbScreen(), 'only_verb');
@@ -143,6 +142,8 @@ void main() {
     await push(t, const WordFlashcardScreen(), 'word_card');
     await back(t);
     await locked(t);
+    await push(t, const LoginScreen(), 'login');
+    await back(t);
     await UiLang.set('ko');
   });
 }
