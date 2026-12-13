@@ -83,6 +83,8 @@ flutter:
     - assets/audio/
     - assets/audio/letters/
     - assets/images/ipa/
+    - assets/images/map/
+    - assets/data/map_places.json # L0 동네 지도 장소(2026-12-13)
 
 flutter_launcher_icons:
   android: true
