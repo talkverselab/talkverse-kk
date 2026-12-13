@@ -14,6 +14,7 @@ import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
 import '../services/tts_service.dart';
 import '../services/usage.dart';
+import '../widgets/l0_map.dart';
 
 /// L0 자주 쓰는 문장 — 200문장, 하루 20문장 × 10일(2026-12-02, 사용자 「L0는 리뷰없이 바로 게시, 음성도 바로 반영」 — 베트남어앱 L0 과정이 본보기).
 /// 2일차부터 맨 위에 **누적 복습(필수)**: 한국어 뜻을 보고 말해 본 뒤 카드를 뒤집고, 아는 문장만 체크한다. 달성률은 낮아도 그대로 보이고 칭찬만 한다.
@@ -40,15 +41,59 @@ class L0Data {
   static List<L0Item> day(List<L0Item> all, int d) => all.skip((d - 1) * perDay).take(perDay).toList();
   static List<L0Item> before(List<L0Item> all, int d) => all.take((d - 1) * perDay).toList();
 
+  /// 상황 묶음(2026-12-13 L0 상황 지도, uk L0_MAP_GUIDE) — `kk_l0_bundles.json`. 문장·음성은 그대로(음성 = 원래 날 묶음 id·차례).
+  static const bundleAsset = 'assets/data/sentences/kk_l0_bundles.json';
+  static Future<List<L0Bundle>>? _b;
+  static Future<List<L0Bundle>> bundles() => _b ??= Future.wait([load(), ScriptSync.instance.load(bundleAsset.substring('assets/data/'.length))])
+      .then((r) => parseBundles(r[1] as String, r[0] as List<L0Item>));
+
+  static List<L0Bundle> parseBundles(String raw, List<L0Item> all) {
+    final byId = {for (final s in all) s.id: s};
+    return [
+      for (final (i, b) in ((jsonDecode(raw) as Map<String, dynamic>)['sets'] as List).cast<Map<String, dynamic>>().indexed)
+        L0Bundle(i + 1, b['id'] as String, b['title'] as String, b['place'] as String,
+            [for (final id in (b['ids'] as List).cast<String>()) if (byId[id] != null) byId[id]!]),
+    ];
+  }
+
+  /// [n]번째 묶음 앞의 모든 문장(누적 복습).
+  static List<L0Item> beforeBundle(List<L0Bundle> bs, int n) => [for (final b in bs.take(n - 1)) ...b.items];
+
   static Future<void> speak(L0Item s) async {
     if (await DialogueAudio.instance.play(s.set, s.turn, script: s.kk)) return;
     await TtsService.instance.speak(s.kk);
   }
 }
 
-/// 진도 — 마친 날, 날마다 누적 복습 달성률(%).
+/// 상황 묶음 하나 — 차례(1부터)·id·제목·장소 id·문장.
+class L0Bundle {
+  final int n;
+  final String id, title, place;
+  final List<L0Item> items;
+  const L0Bundle(this.n, this.id, this.title, this.place, this.items);
+}
+
+/// 진도 — 마친 묶음(차례), 묶음마다 누적 복습 달성률(%).
+/// 2026-12-13 날(20문장) → 상황 묶음으로 바뀜: 옛 「마친 날」의 문장으로 다 채워지는 묶음은 마친 것으로 한 번 옮긴다([migrate]).
 class L0Progress {
-  static final _kDone = pk('l0_done_days'), _kRate = pk('l0_review_rate');
+  static final _kDone = pk('l0_done_sets'), _kRate = pk('l0_review_rate_sets');
+  static final _kOldDone = pk('l0_done_days'), _kMigrated = pk('l0_sets_migrated');
+
+  static Future<void> migrate(List<L0Item> all, List<L0Bundle> bs) async {
+    final p = await SharedPreferences.getInstance();
+    if (p.getBool(_kMigrated) ?? false) return;
+    final oldDays = {for (final s in p.getStringList(_kOldDone) ?? const <String>[]) int.tryParse(s) ?? 0};
+    if (oldDays.isNotEmpty) {
+      final known = {for (final d in oldDays) ...L0Data.day(all, d).map((x) => x.id)};
+      final done = (p.getStringList(_kDone) ?? <String>[]).toSet();
+      for (final b in bs) {
+        if (b.items.isNotEmpty && b.items.every((x) => known.contains(x.id))) done.add('${b.n}');
+      }
+      await p.setStringList(_kDone, done.toList());
+    }
+    await p.setBool(_kMigrated, true);
+  }
+
   final Set<int> done;
   final Map<int, int> rate;
   const L0Progress(this.done, this.rate);
@@ -98,6 +143,8 @@ class L0CourseScreen extends StatefulWidget {
 
 class _L0CourseScreenState extends State<L0CourseScreen> {
   List<L0Item>? _all;
+  List<L0Bundle> _bs = const [];
+  List<L0Place> _places = const [];
   L0Progress _pr = const L0Progress({}, {});
 
   @override
@@ -108,13 +155,48 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
 
   Future<void> _load() async {
     final all = await L0Data.load();
+    final bs = await L0Data.bundles();
+    await L0Progress.migrate(all, bs);
     final pr = await L0Progress.load();
+    final places = await L0Place.load();
     if (mounted) {
       setState(() {
         _all = all;
+        _bs = bs;
+        _places = places;
         _pr = pr;
       });
     }
+  }
+
+  Future<void> _open(L0Bundle b) async {
+    await openFull(context, (_) => L0DayScreen(day: b.n));
+    _load();
+  }
+
+  /// 핀을 누르면 그 장소의 묶음 — 하나면 바로 열고, 여럿이면 고르게.
+  Future<void> _openPlace(L0Place p) async {
+    final here = _bs.where((b) => b.place == p.id).toList();
+    if (here.isEmpty) return;
+    if (here.length == 1) return _open(here.first);
+    final pick = await showModalBottomSheet<L0Bundle>(
+      context: context,
+      backgroundColor: AppColors.washi,
+      builder: (c) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(padding: const EdgeInsets.fromLTRB(20, 16, 20, 4), child: Text('${p.emoji} ${tr(p.name)}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: AppColors.sumi))),
+          for (final b in here)
+            ListTile(
+              title: Text(tr(b.title), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(trf('{0}문장', [b.items.length])),
+              trailing: _pr.done.contains(b.n) ? const Icon(Icons.check_circle, color: AppColors.matcha) : const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pop(c, b),
+            ),
+          SizedBox(height: 8 + bottomInset(c)),
+        ]),
+      ),
+    );
+    if (pick != null) await _open(pick);
   }
 
   @override
@@ -128,21 +210,31 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
               children: [
-                Text(trf('카자흐어 화자가 정말 많이 쓰는 문장 {0}개예요. 하루 20문장씩, 2일차부터는 맨 위의 누적 복습을 먼저 해요.', [all.length]),
+                Text(trf('카자흐어 화자가 정말 많이 쓰는 문장 {0}개를 동네 장소별 상황으로 나눴어요. 지도의 장소를 누르거나 아래 차례대로 해요. 두 번째 묶음부터는 맨 위의 누적 복습을 먼저 해요.', [all.length]),
                     style: const TextStyle(fontSize: 13, color: AppColors.sumiLight, height: 1.5)),
-                const SizedBox(height: 4),
-                Text(trf('{0}/{1}일 마침', [_pr.done.length, L0Data.dayCount(all)]), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
-                const SizedBox(height: 12),
-                for (var d = 1; d <= L0Data.dayCount(all); d++) _dayTile(all, d),
+                const SizedBox(height: 10),
+                if (_places.isNotEmpty)
+                  L0PlaceMap(
+                    places: _places,
+                    done: {for (final p in _places) p.id: _bs.where((b) => b.place == p.id && _pr.done.contains(b.n)).length},
+                    total: {for (final p in _places) p.id: _bs.where((b) => b.place == p.id).length},
+                    onTap: _openPlace,
+                  ),
+                const SizedBox(height: 10),
+                Text(trf('상황 {0}/{1}개 마침', [_pr.done.length, _bs.length]), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                const SizedBox(height: 8),
+                for (final b in _bs) _dayTile(b),
               ],
             ),
     );
   }
 
-  Widget _dayTile(List<L0Item> all, int d) {
-    final isNext = d == _pr.next(L0Data.dayCount(all)) && !_pr.done.contains(d);
-    final items = L0Data.day(all, d);
+  Widget _dayTile(L0Bundle b) {
+    final d = b.n;
+    final isNext = d == _pr.next(_bs.length) && !_pr.done.contains(d);
+    final items = b.items;
     final rate = _pr.rate[d];
+    final place = _places.where((p) => p.id == b.place).firstOrNull;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -151,17 +243,16 @@ class _L0CourseScreenState extends State<L0CourseScreen> {
         child: InkWell(
           key: ValueKey('l0-day-$d'),
           borderRadius: BorderRadius.circular(12),
-          onTap: () async {
-            await openFull(context, (_) => L0DayScreen(day: d));
-            _load();
-          },
+          onTap: () => _open(b),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             child: Row(children: [
-              SizedBox(width: 52, child: Text(trf('{0}일차', [d]), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.ai))),
+              SizedBox(width: 36, child: Text(place?.emoji ?? '$d', textAlign: TextAlign.center, style: const TextStyle(fontSize: 20))),
+              const SizedBox(width: 6),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(items.first.kk, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.sumi)),
+                  Text(tr(b.title), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                  if (items.isNotEmpty) Text(items.first.kk, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: AppColors.sumiLight)),
                   Text(rate == null ? trf('{0}문장', [items.length]) : trf('{0}문장 · 누적 복습 달성률 {1}%', [items.length, rate]),
                       style: const TextStyle(fontSize: 11.5, color: AppColors.muted)),
                 ]),
@@ -187,7 +278,7 @@ class L0DayScreen extends StatefulWidget {
 }
 
 class _L0DayScreenState extends State<L0DayScreen> {
-  List<L0Item>? _all;
+  List<L0Bundle>? _all;
   int? _rate; // 이번에 한 누적 복습 달성률
   bool _reviewed = false;
 
@@ -195,7 +286,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
   void initState() {
     super.initState();
     Usage.l0(widget.day);
-    L0Data.load().then((all) async {
+    L0Data.bundles().then((all) async {
       final pr = await L0Progress.load();
       if (mounted) {
         setState(() {
@@ -215,7 +306,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
   }
 
   Future<void> _review() async {
-    final pct = await openFull<int>(context, (_) => L0ReviewScreen(items: L0Data.before(_all!, widget.day)));
+    final pct = await openFull<int>(context, (_) => L0ReviewScreen(items: L0Data.beforeBundle(_all!, widget.day)));
     if (pct == null || !mounted) return;
     await L0Progress.setRate(widget.day, pct);
     if (mounted) {
@@ -230,10 +321,12 @@ class _L0DayScreenState extends State<L0DayScreen> {
   Widget build(BuildContext context) {
     final all = _all;
     if (all == null) return const Scaffold(backgroundColor: AppColors.washi, body: Center(child: CircularProgressIndicator()));
-    final items = L0Data.day(all, widget.day);
+    final b = all[widget.day - 1];
+    final items = b.items;
+    final reviewN = L0Data.beforeBundle(all, widget.day).length;
     return Scaffold(
       backgroundColor: AppColors.washi,
-      appBar: AppBar(title: Text(trf('L0 · {0}일차', [widget.day])), actions: const [KoReadingToggleAction()]),
+      appBar: AppBar(title: Text(tr(b.title)), actions: const [KoReadingToggleAction()]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         children: [
@@ -243,11 +336,11 @@ class _L0DayScreenState extends State<L0DayScreen> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: AppColors.washiDeep, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.ai)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(trf('누적 복습 (필수) · {0}문장', [(widget.day - 1) * L0Data.perDay]), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                Text(trf('누적 복습 (필수) · {0}문장', [reviewN]), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 const SizedBox(height: 4),
                 Text(
                     _rate == null
-                        ? tr('어제까지 배운 문장을 한국어 뜻만 보고 말해 봐요. 아는 문장만 체크해요.')
+                        ? tr('앞 묶음에서 배운 문장을 한국어 뜻만 보고 말해 봐요. 아는 문장만 체크해요.')
                         : '${trf('달성률 {0}%', [_rate!])} · ${tr(l0Praise(_rate!))}',
                     style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight, height: 1.45)),
                 const SizedBox(height: 8),
@@ -259,7 +352,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
                 ),
               ]),
             ),
-          Text(trf('오늘의 문장 {0}개', [items.length]), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+          Text(trf('이 상황의 문장 {0}개', [items.length]), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.sumi)),
           const SizedBox(height: 6),
           for (final s in items) _L0Row(item: s),
         ],
@@ -275,7 +368,7 @@ class _L0DayScreenState extends State<L0DayScreen> {
                   await L0Progress.markDone(widget.day);
                   if (context.mounted) Navigator.of(context).pop();
                 },
-          child: Text(_reviewed ? tr('오늘 마침') : tr('누적 복습을 먼저 해요')),
+          child: Text(_reviewed ? tr('이 상황 마침') : tr('누적 복습을 먼저 해요')),
         ),
       ),
     );
@@ -447,12 +540,14 @@ class _L0HomeCardState extends State<L0HomeCard> {
   }
 
   Future<void> _load() async {
-    final pr = await L0Progress.load();
     final all = await L0Data.load();
+    final bs = await L0Data.bundles();
+    await L0Progress.migrate(all, bs);
+    final pr = await L0Progress.load();
     if (mounted) {
       setState(() {
         _done = pr.done.length;
-        _days = L0Data.dayCount(all);
+        _days = bs.length;
       });
     }
   }
@@ -476,7 +571,7 @@ class _L0HomeCardState extends State<L0HomeCard> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(tr('L0 자주 쓰는 문장'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
-                  Text(trf('하루 20문장 · 누적 복습 · {0}/{1}일', [_done, _days]), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                  Text(trf('동네 상황 지도 · 누적 복습 · {0}/{1}', [_done, _days]), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                 ]),
               ),
               const Icon(Icons.chevron_right, color: AppColors.muted),

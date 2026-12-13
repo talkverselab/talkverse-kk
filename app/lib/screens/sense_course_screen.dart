@@ -433,10 +433,13 @@ class LessonVideo extends StatefulWidget {
 class _LessonVideoState extends State<LessonVideo> {
   VideoPlayerController? _c;
   bool _failed = false;
+  // 앱이 뒤로 가면 영상도 멈춘다(외부 리뷰 12-13)
+  late final AppLifecycleListener _life = AppLifecycleListener(onPause: () => _c?.pause());
 
   @override
   void initState() {
     super.initState();
+    _life;
     if (widget.url.isEmpty) return;
     final c = VideoPlayerController.networkUrl(Uri.parse(widget.url));
     _c = c;
@@ -453,6 +456,7 @@ class _LessonVideoState extends State<LessonVideo> {
 
   @override
   void dispose() {
+    _life.dispose();
     _c?.dispose();
     super.dispose();
   }

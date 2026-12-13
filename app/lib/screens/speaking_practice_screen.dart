@@ -262,6 +262,13 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
       });
       return;
     }
+    if (!SpeechService.instance.langSupported) {
+      setState(() {
+        _phase = _Phase.error;
+        _error = tr('이 기기의 음성 인식은 카자흐어를 지원하지 않습니다.');
+      });
+      return;
+    }
     _startTurn();
   }
 

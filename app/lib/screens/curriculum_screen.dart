@@ -625,7 +625,24 @@ class _CurriculumQuizScreenState extends State<CurriculumQuizScreen> {
   @override
   Widget build(BuildContext context) {
     final done = _i >= qs.length;
-    return Scaffold(
+    // 푸는 중 뒤로 가기(안드로이드 뒤로·밀어 닫기)는 한 번 묻는다 — 실수로 시험이 날아가지 않게(외부 리뷰 12-13)
+    return PopScope(
+      canPop: done || _i == 0 && _chosen == null,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final leave = await showDialog<bool>(
+          context: context,
+          builder: (c) => AlertDialog(
+            content: Text(tr('그만 풀까요? 지금까지 푼 것은 기록되지 않아요.')),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('계속 풀기'))),
+              TextButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('그만두기'))),
+            ],
+          ),
+        );
+        if (leave == true && context.mounted) Navigator.of(context).pop();
+      },
+      child: Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(title: Text(widget.title, style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15))),
       body: Padding(
@@ -636,6 +653,7 @@ class _CurriculumQuizScreenState extends State<CurriculumQuizScreen> {
                 ? _end(trf('{0}문제 중 {1}개 맞힘 · {2}점', [qs.length, _correct, scorePercent(_correct, qs.length)]))
                 : _question(qs[_i]),
       ),
+    ),
     );
   }
 

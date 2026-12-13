@@ -96,6 +96,13 @@ def main():
             for k in ('title', 'desc'):
                 v = st.get(k)
                 if isinstance(v, str) and HAN.search(v): S.setdefault(v, Path(p).name)
+    # L0 지도 장소 이름·상황 묶음 제목(2026-12-13 uk 공지 — JSON 이라 위에서 안 잡혀 핀 이름표가 빈칸·한국어로 나왔다, hi a00368d)
+    for rel, key, field in (('assets/data/map_places.json', 'places', 'name'), ('assets/data/sentences/kk_l0_bundles.json', 'sets', 'title')):
+        f = ROOT / rel
+        if f.exists():
+            for it in json.loads(f.read_text(encoding='utf-8')).get(key, []):
+                v = it.get(field)
+                if isinstance(v, str) and HAN.search(v): S.setdefault(v, f.name)
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

@@ -29,9 +29,13 @@ class SpeechService {
   String? get lastError => _lastError;
   String get localeId => _localeId;
 
-  /// 1회 초기화 (마이크 권한 요청 포함). 실패 시 false.
+  /// 이 기기의 음성 인식이 카자흐어를 아는가(초기화 뒤 locales 로 확인). 아이폰은 카자흐어가 없을 수 있다(외부 리뷰 12-13).
+  bool langSupported = true;
+
+  /// 초기화 (마이크 권한 요청 포함). 실패 시 false.
+  /// 성공만 기억한다 — 실패를 기억하면 설정에서 권한을 켜고 돌아와도 앱을 껐다 켜기 전까지 계속 실패한다(외부 리뷰 12-13).
   Future<bool> init() async {
-    if (_available != null) return _available!;
+    if (_available == true) return true;
     try {
       final ok = await _stt.initialize(
         onError: (SpeechRecognitionError e) => _lastError = e.errorMsg,
@@ -41,17 +45,20 @@ class SpeechService {
         },
         finalTimeout: const Duration(milliseconds: 800),
       );
-      _available = ok;
+      _available = ok ? true : null;
       if (ok) await _pickLocale();
+      return ok;
     } catch (_) {
-      _available = false;
+      _available = null;
+      return false;
     }
-    return _available!;
   }
 
   Future<void> _pickLocale() async {
     try {
       final locales = await _stt.locales();
+      final lang0 = TtsService.locale.split('-').first.toLowerCase();
+      langSupported = locales.isEmpty || locales.any((l) => l.localeId.toLowerCase().startsWith(lang0));
       final want = TtsService.locale; // 'kk-KZ'
       final lang = want.split('-').first.toLowerCase(); // 'de'
       final prefer = [want.replaceAll('-', '_'), want];

@@ -80,11 +80,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + bottomInset(context)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.sumi)),
+                  Row(children: [
+                    Expanded(child: Text(tr('이용권 선택'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.sumi))),
+                    // 닫기 단추는 언제나 보이게(스토어 심사 · 외부 리뷰 12-13) — 끌어내리기만으로 닫히지 않게
+                    IconButton(tooltip: tr('닫기'), icon: const Icon(Icons.close, color: AppColors.sumi), onPressed: () => Navigator.maybePop(context)),
+                  ]),
                   const SizedBox(height: 10),
                   // 이용권이 여는 것(PAYWALL_SPEC §2) — 1단계·글자·발음·단어 기본·언어감각 S1~S5 는 무료
                   _row(Icons.check_circle, tr('토크버스 커리큘럼 2단계부터 끝까지')),
-                  _row(Icons.check_circle, tr('회화 2단계 이상 모든 편')),
+                  _row(Icons.check_circle, tr('회화 모든 편')), // 「2단계」는 회화 목록(왕초보·초보·중급)에 없는 말이라 쓰지 않는다(외부 리뷰 12-13)
                   _row(Icons.check_circle, tr('언어감각 익히기 S6부터')),
                   if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                   _row(Icons.check_circle, tr('앞으로 추가되는 회화도 추가 결제 없이')),
@@ -146,14 +150,17 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                 ? tr('스토어에 연결하는 중…')
                                 : '${tr('구매')} · $selPrice'),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    isIOS
-                        ? tr('구독 해지: 아이폰 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소')
-                        : tr('구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight, height: 1.4),
-                  ),
+                  // 해지 안내 — 아이패드에도 맞게 「설정」(외부 리뷰 12-13). 상품을 못 받았으면 숨긴다
+                  if (Purchase.products.value.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      isIOS
+                          ? tr('구독 해지: 설정 → 내 이름(Apple ID) → 구독 → Talkverse → 구독 취소')
+                          : tr('구독 해지: Google Play → 프로필 → 결제 및 정기 결제 → 정기 결제 → Talkverse → 해지'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 11.5, color: AppColors.sumiLight, height: 1.4),
+                    ),
+                  ],
                   const SizedBox(height: 6),
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(shape: const StadiumBorder(), side: const BorderSide(color: AppColors.line)),

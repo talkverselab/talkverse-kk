@@ -23,7 +23,7 @@ levels = [{**l, 'lessons': [x for x in l['lessons'] if has(x)]} for l in J('data
 for i, lv in enumerate(levels):
     for ls in lv['lessons']:
         add(f"sense/{ls['id']}", 'free' if i < fs else 'pro', f"S{lv['id'][1:]} {ls.get('title', '')}".strip())
-for i, st in enumerate(J('data/sentences/kk_l0_sentences.json')['sets'], 1):   # L0 자주 쓰는 문장 — 무료(Usage.l0)
+for i, st in enumerate(J('data/sentences/kk_l0_bundles.json')['sets'], 1):   # L0 상황 묶음(2026-12-13 지도) — 무료(Usage.l0, 묶음 차례)
     add(f'l0/d{i:02d}', 'free', f'L0 {st["title"]}')
 ok = re.compile(r'^[\w./:#-]{1,120}$', re.A)
 bad = [p['page'] for p in pages if not ok.match(p['page'])]

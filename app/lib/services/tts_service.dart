@@ -38,6 +38,16 @@ class TtsService {
 
   bool get _azureOn => _azureKey.isNotEmpty && !kIsWeb;
 
+  /// 소리가 없을 때(번들에 없고 온라인 합성도 못 함) 화면에 알리는 곳 — 앱 틀이 스낵바로 잇는다(외부 리뷰 12-13: 눌러도 아무 일 없던 것).
+  static void Function()? onSilent;
+  DateTime _lastSilent = DateTime(2000);
+  void _silent() {
+    final now = DateTime.now();
+    if (now.difference(_lastSilent) < const Duration(seconds: 4)) return; // 연속 탭에 여러 번 뜨지 않게
+    _lastSilent = now;
+    onSilent?.call();
+  }
+
   /// 학습용 마크업·강세 기호 제거.
   String _clean(String text) => text
       .replaceAll(RegExp(r'\((?:원형)?[^)]*\)'), '')
@@ -100,10 +110,12 @@ class TtsService {
         await _player.play(DeviceFileSource(path));
         if (playbackRate != 1.0) await _player.setPlaybackRate(playbackRate);
         if (done != null) await done;
+        return;
       } catch (_) {
-        // 오프라인 등 → 무음
+        // 오프라인 등 → 아래에서 알림
       }
     }
+    if (my == _seq) _silent();
   }
 
   Future<void> stop() async {

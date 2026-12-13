@@ -3,12 +3,11 @@ import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// 릴리스 서명: android/key.properties 가 있으면 사용, 없으면 debug 키 폴백.
+// 릴리스 서명: android/key.properties 가 있어야 한다(없으면 릴리스 빌드를 멈춘다).
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 val hasReleaseKey = keystorePropertiesFile.exists()
@@ -24,10 +23,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -54,12 +49,17 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (hasReleaseKey) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            // 키 파일이 없으면 디버그 키로 몰래 서명하지 않고 멈춘다(외부 리뷰 12-13) — 다른 키로 서명된 판은 덮어 설치가 안 된다
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    if (!hasReleaseKey && allTasks.any { it.name.contains("Release") && (it.name.startsWith("assemble") || it.name.startsWith("bundle")) }) {
+        throw GradleException("android/key.properties 가 없습니다 — 릴리스는 정해진 서명 키로만 만든다(Doppler SIGNKEY_* 에서 복원)")
     }
 }
 

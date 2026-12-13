@@ -20,6 +20,18 @@ void main() {
     expect(l0Praise(10), contains('괜찮아요')); // 낮아도 칭찬만
   });
 
+  test('L0 상황 묶음 — 200문장 한 번씩, 장소 10곳 모두 쓰임, 음성 묶음·차례는 그대로', () {
+    final bs = L0Data.parseBundles(File('assets/data/sentences/kk_l0_bundles.json').readAsStringSync(), all);
+    final ids = [for (final b in bs) ...b.items.map((x) => x.id)];
+    expect(ids.length, 200);
+    expect(ids.toSet().length, 200);
+    expect(bs.every((b) => b.items.length >= 8 && b.items.length <= 14), isTrue);
+    final places = RegExp(r'"id": "([a-z]+)"').allMatches(File('assets/data/map_places.json').readAsStringSync()).map((m) => m[1]).toSet();
+    expect(bs.map((b) => b.place).toSet(), places);
+    expect(bs.first.items.first.set, 'l0_d01'); // 음성 = 원래 날 묶음 id
+    expect(L0Data.beforeBundle(bs, 3).length, bs[0].items.length + bs[1].items.length);
+  });
+
   testWidgets('누적 복습 — 뒤집고 아는 문장만 체크 → 달성률', (t) async {
     SharedPreferences.setMockInitialValues({});
     t.view.devicePixelRatio = 1;

@@ -5,6 +5,10 @@ import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../data/account.dart';
+import 'audio_service.dart';
+import 'dialogue_audio.dart';
+import 'speech_service.dart';
+import 'tts_service.dart';
 import '../usage_log.dart';
 
 /// 화면 열람 기록(~/talkverse/_shared/talkverse_usage/USAGE_LOG.md, 2026-11-28 · 베트남어 기준 b333a09) — 학습 화면 한 단위를 열 때 한 줄.
@@ -70,6 +74,13 @@ class Usage {
 class _Flush with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) UsageLog.flush();
+    if (state == AppLifecycleState.paused) {
+      UsageLog.flush();
+      // 뒤로 가면 소리·말하기를 멈춘다(외부 리뷰 12-13) — 다른 앱으로 가도 회화·낱말 소리가 계속 나거나 마이크가 열려 있지 않게
+      TtsService.instance.stop().ignore();
+      AudioService.instance.stop().ignore();
+      DialogueAudio.instance.stop().ignore();
+      SpeechService.instance.cancel().ignore();
+    }
   }
 }

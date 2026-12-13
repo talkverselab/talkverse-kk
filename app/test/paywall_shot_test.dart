@@ -23,7 +23,9 @@ void main() {
       // 가격은 스토어 값만 — 스토어를 못 받은 테스트에서는 원화·할인 표시가 없어야 한다(PAYWALL_SPEC §3)
       expect(find.textContaining('₩'), findsNothing);
       expect(find.textContaining('할인'), findsNothing);
-      expect(find.textContaining('Talkverse → '), findsOneWidget); // 해지 안내는 Talkverse 이름
+      expect(find.textContaining('Talkverse → '), findsNothing); // 상품을 못 받았으면 해지 안내도 숨김(외부 리뷰 12-13)
+      expect(find.byIcon(Icons.close), findsOneWidget); // 닫기 단추는 언제나
+      expect(find.textContaining('2단계 이상'), findsNothing); // 회화 목록에 없는 「2단계」를 쓰지 않음
       expect(find.textContaining('커리큘럼 2단계부터'), findsOneWidget);
       expect(find.textContaining('S6부터'), findsOneWidget);
       expect(find.textContaining('이용 기록이 스토어에 제공'), findsOneWidget);

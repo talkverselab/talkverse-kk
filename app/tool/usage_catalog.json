@@ -308,52 +308,87 @@
   {
    "page": "l0/d01",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 1일"
+   "title": "L0 첫 인사"
   },
   {
    "page": "l0/d02",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 2일"
+   "title": "L0 안부 묻기"
   },
   {
    "page": "l0/d03",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 3일"
+   "title": "L0 이게 뭐예요?"
   },
   {
    "page": "l0/d04",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 4일"
+   "title": "L0 맞장구치기"
   },
   {
    "page": "l0/d05",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 5일"
+   "title": "L0 어디야?"
   },
   {
    "page": "l0/d06",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 6일"
+   "title": "L0 있어? 없어?"
   },
   {
    "page": "l0/d07",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 7일"
+   "title": "L0 자기소개"
   },
   {
    "page": "l0/d08",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 8일"
+   "title": "L0 지금 뭐 해?"
   },
   {
    "page": "l0/d09",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 9일"
+   "title": "L0 알아? 몰라?"
   },
   {
    "page": "l0/d10",
    "tier": "free",
-   "title": "L0 자주 쓰는 문장 10일"
+   "title": "L0 마음 전하기"
+  },
+  {
+   "page": "l0/d11",
+   "tier": "free",
+   "title": "L0 왔어?"
+  },
+  {
+   "page": "l0/d12",
+   "tier": "free",
+   "title": "L0 밥 먹었어?"
+  },
+  {
+   "page": "l0/d13",
+   "tier": "free",
+   "title": "L0 도와줄 수 있어?"
+  },
+  {
+   "page": "l0/d14",
+   "tier": "free",
+   "title": "L0 어디 가?"
+  },
+  {
+   "page": "l0/d15",
+   "tier": "free",
+   "title": "L0 할 일"
+  },
+  {
+   "page": "l0/d16",
+   "tier": "free",
+   "title": "L0 집에서"
+  },
+  {
+   "page": "l0/d17",
+   "tier": "free",
+   "title": "L0 준비됐어?"
   }
  ]
 }

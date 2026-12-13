@@ -60,12 +60,8 @@ adb -s R3CY20HDN2K install --user 0 -r <apk>
   앱은 자기 빌드 번호와 `latest.json`의 `build`를 견주어 새 빌드를 판단한다.
   로컬 `flutter build apk`로 만든 APK는 pubspec의 작은 번호를 써서 앱이 늘 "새 빌드 있음"으로 보인다 — 정상.
 - `**.md`만 고친 푸시는 빌드하지 않는다(`paths-ignore`). 헛된 업데이트 알림 방지.
-- **폰 업데이트**: 앱 → 설정(프로필) 화면 → **「앱 업데이트」** → 내려받아 설치. 케이블·adb 불필요.
-  첫 설치 때 「출처를 알 수 없는 앱 설치」 허용이 한 번 필요하다(안드로이드 강제).
-
-관련 파일: `lib/services/update_service.dart`, `lib/screens/update_screen.dart`,
-`android/app/src/main/kotlin/**/MainActivity.kt`(설치 메서드 채널),
-`android/app/src/main/res/xml/file_paths.xml`, `.github/workflows/release.yml`
+- **앱 안 업데이트는 2026-12-13 뺐다**(외부 리뷰 — Play 정책: `REQUEST_INSTALL_PACKAGES` 권한·설치 채널·FileProvider·update_service/update_screen 삭제). 폰 업데이트는 Zealot(apps.talkverse.uk)·스토어로만.
+- **릴리스 서명 키 필수**: `android/key.properties` 가 없으면 릴리스 빌드가 멈춘다(디버그 키로 몰래 서명하지 않음).
 
 구현 안내서: https://github.com/talkverselab/talkverse-th/blob/master/docs/in-app-update-via-github.md
 
@@ -125,7 +121,7 @@ adb -s R3CY20HDN2K install --user 0 -r <apk>
   새 화면을 만들 때도 같은 규칙.
 - 글자 확대 상한 1.2배(`main.dart` builder) — 아이폰 Dynamic Type 로 타일이 깨지는 것 방지.
 - iOS 오디오: `TtsService` 와 `AudioService` 가 iOS 에서 재생 카테고리(playback)를 잡는다 — 무음 스위치에서도 소리가 난다. 지우지 말 것.
-- 「앱 업데이트」 타일은 Android 전용(APK 설치 채널). iOS 는 TestFlight 안내 타일이 대신 나온다. `UpdateService.install` 은 Android 에서만 호출.
+- (옛 「앱 업데이트」 타일·APK 설치 채널은 2026-12-13 삭제.)
 
 ## 7. iOS 빌드 — 초안 (2026-09-12)
 
