@@ -28,6 +28,7 @@ class PaywallScreen extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
+      useSafeArea: true,
       backgroundColor: AppColors.washi,
       constraints: const BoxConstraints(maxWidth: 640),
       builder: (_) => const PaywallScreen(),
