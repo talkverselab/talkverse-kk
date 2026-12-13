@@ -11,7 +11,7 @@ import websocket
 PORT = os.environ.get('GEMINI_CDP_PORT', '9257'); g.PORT = PORT; g.BASE = 'http://127.0.0.1:' + PORT
 src, dst = sys.argv[1], sys.argv[2]
 WANT = os.environ.get('GEMINI_MODE', 'Neon')  # Neon 한도가 차면 GEMINI_MODE=카본
-ANS = "[...document.querySelectorAll('model-response')].map(e=>e.innerText)"
+ANS = "[...document.querySelectorAll('model-response')].map(e=>{const out=[];e.querySelectorAll('p,li,h1,h2,h3,h4,td,th,pre').forEach(x=>{if(!x.querySelector('p,li'))out.push(x.textContent.trim())});return out.length?out.join(String.fromCharCode(10)):e.textContent})"  # 2026-12-14 zh 제보: 백그라운드 탭에서 innerText 가 첫 단락만 줌 → 블록별 textContent
 BOX = "document.querySelector('rich-textarea .ql-editor, div[contenteditable=true]')"
 BUSY = "!!document.querySelector('button[aria-label*=\"중지\"], button[aria-label*=\"Stop\"]')"
 SEND = "(()=>{const b=document.querySelector('button.send-button, button[aria-label*=\"보내기\"], button[aria-label*=\"Send\"]');if(b)b.click()})()"

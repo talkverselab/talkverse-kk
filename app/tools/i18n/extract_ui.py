@@ -103,6 +103,12 @@ def main():
             for it in json.loads(f.read_text(encoding='utf-8')).get(key, []):
                 v = it.get(field)
                 if isinstance(v, str) and HAN.search(v): S.setdefault(v, f.name)
+    # 토크버스 필수 회화(uk 12-14) — 묶음 이름(series)·편 제목·장면은 편 파일에만 있다
+    for f in sorted(glob.glob(str(ROOT / 'assets/data/dialogues/R*/*/tv_*.json'))):
+        e = json.loads(Path(f).read_text(encoding='utf-8'))
+        for k in ('series', 'title', 'scene'):
+            v = e.get(k)
+            if isinstance(v, str) and HAN.search(v): S.setdefault(v, Path(f).name)
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

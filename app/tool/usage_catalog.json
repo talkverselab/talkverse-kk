@@ -46,6 +46,16 @@
    "title": "L1 생일 축하해"
   },
   {
+   "page": "conv/tv_02",
+   "tier": "free",
+   "title": "L1 시간 읽기 필수 다이얼로그 · 금방 갈게!"
+  },
+  {
+   "page": "conv/tv_03",
+   "tier": "free",
+   "title": "L1 요일 필수 다이얼로그 · 월요일부터 시작!"
+  },
+  {
    "page": "conv/l1_sh_16",
    "tier": "pro",
    "title": "L1 이거 얼마예요"
@@ -59,6 +69,21 @@
    "page": "conv/l1_sh_18",
    "tier": "pro",
    "title": "L1 이거 맛있어"
+  },
+  {
+   "page": "conv/tv_01",
+   "tier": "free",
+   "title": "L1 숫자 외우기 필수 다이얼로그 · 칠십칠이요, 칠십팔이요?"
+  },
+  {
+   "page": "conv/tv_04",
+   "tier": "free",
+   "title": "L1 돈 세기 필수 다이얼로그 · 오백 달러요?"
+  },
+  {
+   "page": "conv/tv_05",
+   "tier": "free",
+   "title": "L1 큰 숫자 필수 다이얼로그 · 사천만 텡게요?"
   },
   {
    "page": "conv/l1_sh_19",

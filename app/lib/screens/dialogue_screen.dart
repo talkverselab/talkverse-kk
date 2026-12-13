@@ -29,6 +29,8 @@ bool dialogueLevelLocked(String region) => !(region == 'R0' || region == 'R1') &
 /// 어느 단계에도 없는 편은 옛 규칙(구간)으로 본다.
 bool dialogueLocked(String id, String region) {
   if (Entitlement.premium) return false;
+  final d = DialogueService.instance.byId(id);
+  if (d != null && (d.free || d.essential)) return false; // 필수 회화·무료 표시 편
   final free = CurriculumService.instance.dialogueFree(id);
   return free == null ? dialogueLevelLocked(region) : !free;
 }
@@ -63,6 +65,14 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)),
               children: [
+                if (svc.essentials.isNotEmpty) ...[
+                  _EssentialRow(
+                    count: svc.essentials.length,
+                    series: svc.essentials.first.series,
+                    onTap: () => openPane(context, (_) => DialogueListScreen(region: '', island: '', items: svc.essentials, heading: tr(svc.essentials.first.series))),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 const _TodayCut(),
                 const SizedBox(height: 10),
                 for (final lv in svc.regions)
@@ -131,6 +141,40 @@ class _TodayCut extends StatelessWidget {
   }
 }
 
+/// 회화 목록 맨 위 줄 — 「★ 필수」 뱃지 + 묶음 이름(서버 원고의 series).
+class _EssentialRow extends StatelessWidget {
+  final int count;
+  final String series;
+  final VoidCallback onTap;
+  const _EssentialRow({required this.count, required this.series, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Container(
+        key: const ValueKey('dialogue-essential-row'),
+        decoration: BoxDecoration(color: AppColors.washi, border: Border.all(color: AppColors.beni, width: 1.5), borderRadius: BorderRadius.circular(14), boxShadow: kCardShadow),
+        child: Material(
+          color: Colors.transparent,
+          child: ListTile(
+            onTap: onTap,
+            leading: const EssentialBadge(),
+            title: Text(tr(series), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            subtitle: Text(trf('{0}편', [count]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.muted),
+          ),
+        ),
+      );
+}
+
+/// 「★ 필수」 뱃지.
+class EssentialBadge extends StatelessWidget {
+  const EssentialBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(color: AppColors.beni, borderRadius: BorderRadius.circular(10)),
+        child: Text(tr('★ 필수'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white)),
+      );
+}
+
 class _LevelHeader extends StatelessWidget {
   final String lv;
   final int count;
@@ -176,15 +220,18 @@ class _IslandRow extends StatelessWidget {
 class DialogueListScreen extends StatelessWidget {
   final String region;
   final String island;
-  const DialogueListScreen({super.key, required this.region, required this.island});
+  /// 주제 대신 따로 고른 편(필수 회화) — 있으면 이것과 [heading] 을 쓴다.
+  final List<Dialogue>? items;
+  final String? heading;
+  const DialogueListScreen({super.key, required this.region, required this.island, this.items, this.heading});
 
   @override
   Widget build(BuildContext context) {
-    final list = DialogueService.instance.list(region: region, island: island);
+    final list = items ?? DialogueService.instance.list(region: region, island: island);
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
-        title: Text('${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${tr(DialogueService.levelKo[region] ?? region)}',
+        title: Text(heading ?? '${DialogueService.islandEmoji[island] ?? ''} ${tr(DialogueService.islandKo[island] ?? island)} · ${tr(DialogueService.levelKo[region] ?? region)}',
             style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15)),
       ),
       body: ListView.separated(
@@ -207,7 +254,9 @@ class DialogueListScreen extends StatelessWidget {
                   openPane(context, (_) => DialogueScreen(dialogue: d));
                 },
                 leading: Text(d.emoji, style: const TextStyle(fontSize: 24)),
-                title: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+                title: d.essential && items == null
+                    ? Row(children: [const EssentialBadge(), const SizedBox(width: 6), Expanded(child: Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)))])
+                    : Text(d.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumi)),
                 subtitle: Text(d.sceneShown, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3)),
                 trailing: dialogueLocked(d.id, d.region)
                     ? const Icon(Icons.lock_outline, size: 18, color: AppColors.muted)

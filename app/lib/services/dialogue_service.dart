@@ -90,6 +90,12 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
+  /// 묶음 이름(편 파일의 `series`, 서버 원고) — 「토크버스 필수 회화」 편은 회화 목록 맨 위 줄에 「★ 필수」로 보인다(uk 2026-12-14, ko 68c3d3e).
+  /// 편 id 를 코드에 박지 않는다 — 서버 원고에서 편을 더하거나 series 를 빼면 빌드 없이 바뀐다.
+  final String series;
+  /// 이용권 없이 열리는 편(편 파일의 `free`).
+  final bool free;
+  bool get essential => series.isNotEmpty;
   const Dialogue({
     required this.id,
     required this.region,
@@ -104,6 +110,8 @@ class Dialogue {
     required this.expressions,
     required this.turns,
     this.art,
+    this.series = '',
+    this.free = false,
   });
 
   factory Dialogue.fromJson(Map<String, dynamic> j) => Dialogue(
@@ -120,6 +128,8 @@ class Dialogue {
         expressions: (j['expressions'] as List?)?.cast<String>() ?? const [],
         turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>)).toList(),
         art: j['art'] as String?,
+        series: j['series'] as String? ?? '',
+        free: j['free'] == true,
       );
 
   bool get isChat => kind == 'chat';
@@ -316,4 +326,7 @@ class DialogueService {
   }
 
   int count(String region) => _all.where((d) => d.region == region).length;
+
+  /// 필수 회화(series 가 있는 편) — 편 id 순.
+  List<Dialogue> get essentials => _all.where((d) => d.essential).toList()..sort((a, b) => a.id.compareTo(b.id));
 }
