@@ -10,7 +10,10 @@
 - 앱: `Dialogue.series`·`free`·`essential`, `DialogueService.essentials`, 회화 첫 화면 맨 위 줄 「★ 필수」 + 묶음 이름 → 필수 편 목록, 주제 목록에도 뱃지, 필수 편은 무료. 편 id 는 코드에 없음 — 서버 원고에서 series 를 빼거나 편을 더하면 빌드 없이 바뀜(시험 `test/essential_dialogue_test.dart`).
 - **검수 못 함**: PC 의 kk 크롬 작업(`Grok-Chrome-kk-9257`)이 없어졌다(th 것만 남음). 작업 스케줄러를 새로 만드는 것은 이 일 밖이라 하지 않음 — 사용자가 kk 크롬을 다시 띄우고 구글에 로그인하면 `tools/grok/gemini_send.py`(ANS 고친 판)로 1회.
 - **그림 요청서 안 씀**(검수 끝난 편만 — 규칙). **번역 남음**: 5편 제목·장면·대사 20개 언어(사용자 12-14 「말하기 전에는 번역하지 말 것」). 뱃지 두 문구는 vi 묶음 것(vi 화면은 ko 앱 것).
+- 빌드 18 = fda7c80, https://apps.talkverse.uk/ABjlY/1469 (12-15 18:30, PC 백업). 시뮬레이터 화면 `~/talkverse/READY/shots/kk/1214_tv/`(dialogue_home_ko·essential_list_ko).
 - 음성: 걸지 않음(GPU 차례 때).
+- **12-19 13:00 이후 할 일(uk 12-14)**: 원고 작성은 Fable 하위 에이전트만(Opus 로 대신 쓰지 않음). 12-14 Fable 한도로 실패 → Opus 판 5편은 서버에 그대로 두고, 풀리면 같은 Fable 에이전트를 이어 돌려(SendMessage, 안 되면 같은 지시로 model fable 새 에이전트) `data/newdlg/TV/` 를 다시 쓰고 → `python3 tools/tv_to_app.py` → `flutter test test/essential_dialogue_test.dart` → `cd app && python3 tools/script_publish.py --publish`(빌드 없음) → uk 에 「kk 필수 회화 Fable 재작성 끝」. 그 전에는 Opus 판 기준 그림 요청서를 보내지 않는다.
+- 제미나이 검수는 언제나 **Opus 하위 에이전트**로(보내기·답 읽기·반영, uk 12-14). 크롬이 없으면 「검수 못 함」.
 
 ## 2026-12-13 — 외부 리뷰 수정·L0 동네 지도 (uk 전달 RELAY_from_uk_20261213) · 빌드 17
 - 커밋 2f01c7f(+지도 그림 50f963f·pubspec 지도 자산) · 서버 원고 rev 20 · **빌드 17**(Zealot·PC 백업, BUILD_DONE.tsv 줄 — 빌드 15 는 지도 그림·장소가 자산에 빠짐, 16 은 이름표 겹침 고치기 전). iOS 업로드 안 함.
