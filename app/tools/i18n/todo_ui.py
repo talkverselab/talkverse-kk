@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / 'data/i18n'
-CODES = 'en ja zh-Hant vi th id ms fil my km lo hi uz mn es pt de fr it nl'.split()
+CODES = 'en ja zh-Hant vi th id ms fil my km lo hi uz mn es pt de fr it nl zh-Hans ru tr pl hu el ar fa'.split()
 HAN = re.compile('[가-힣]')
 PH = re.compile(r'\{\d+\}')
 
