@@ -9,14 +9,14 @@
 "dialogues/R1/friends/l1_sh_10.json": "3a0f97563c50",
 "dialogues/R1/friends/l1_sh_11.json": "99331ecd5154",
 "dialogues/R1/friends/l1_sh_12.json": "a4d0601df577",
-"dialogues/R1/friends/tv_02.json": "db2365d6f92a",
-"dialogues/R1/friends/tv_03.json": "ecd8ca569000",
+"dialogues/R1/friends/tv_02.json": "7e489ba87095",
+"dialogues/R1/friends/tv_03.json": "c285a26d0053",
 "dialogues/R1/life/l1_sh_16.json": "0076a29ee4a6",
 "dialogues/R1/life/l1_sh_17.json": "70cb3317c6c8",
 "dialogues/R1/life/l1_sh_18.json": "de7cb0e2025e",
-"dialogues/R1/life/tv_01.json": "abb09908dcd3",
-"dialogues/R1/life/tv_04.json": "b868f147905e",
-"dialogues/R1/life/tv_05.json": "e7f27a57791f",
+"dialogues/R1/life/tv_01.json": "16b9ebb545d5",
+"dialogues/R1/life/tv_04.json": "362a349912e3",
+"dialogues/R1/life/tv_05.json": "5c4bf66d103d",
 "dialogues/R1/love/l1_sh_19.json": "2ed4866bac26",
 "dialogues/R1/love/l1_sh_20.json": "0525e4f0c7c9",
 "dialogues/R1/survival/l1_sh_01.json": "7164fbb8e8fb",
@@ -72,5 +72,5 @@
 "vocab/travel_expressions.json": "3a63d2109bbc",
 "vocab/travel_words.json": "524d42abf6de"
 },
-"rev": 21
+"rev": 22
 }

@@ -12,7 +12,9 @@
 - **그림 요청서 안 씀**(검수 끝난 편만 — 규칙). **번역 남음**: 5편 제목·장면·대사 20개 언어(사용자 12-14 「말하기 전에는 번역하지 말 것」). 뱃지 두 문구는 vi 묶음 것(vi 화면은 ko 앱 것).
 - 빌드 18 = fda7c80, https://apps.talkverse.uk/ABjlY/1469 (12-15 18:30, PC 백업). 시뮬레이터 화면 `~/talkverse/READY/shots/kk/1214_tv/`(dialogue_home_ko·essential_list_ko).
 - 음성: 걸지 않음(GPU 차례 때).
-- **12-19 13:00 이후 할 일(uk 12-14)**: 원고 작성은 Fable 하위 에이전트만(Opus 로 대신 쓰지 않음). 12-14 Fable 한도로 실패 → Opus 판 5편은 서버에 그대로 두고, 풀리면 같은 Fable 에이전트를 이어 돌려(SendMessage, 안 되면 같은 지시로 model fable 새 에이전트) `data/newdlg/TV/` 를 다시 쓰고 → `python3 tools/tv_to_app.py` → `flutter test test/essential_dialogue_test.dart` → `cd app && python3 tools/script_publish.py --publish`(빌드 없음) → uk 에 「kk 필수 회화 Fable 재작성 끝」. 그 전에는 Opus 판 기준 그림 요청서를 보내지 않는다.
+- **12-21 필수 회화 5편 Fable 재작성 끝**(서버 rev 22, 빌드 없음 — 새 대사는 서버에서 읽힘, 앱에 든 사본은 다음 일괄 빌드 때). 제목: 구십이야, 구십삼이야? · 차 한 잔만! · 일요일엔 누가 요리해? · 맛보기만 천 텡게어치 · 미래의 백만장자. 제미나이 검수 못 함(kk 크롬 없음) → 그림 요청서 아직 안 씀. 제목·장면 20개 언어 번역 남음. 하위 에이전트는 전부 Fable(12-21 사용자).
+- 12-21 회화 41편 장면 그림 계획 = `~/talkverse/grammar-anim/anim/conv_new/plans_1221/kk.json`(그림은 문법 세션·uk, 나중에 대사 대조 검수 부탁 옴).
+- (끝남) **12-19 13:00 이후 할 일(uk 12-14)**: 원고 작성은 Fable 하위 에이전트만(Opus 로 대신 쓰지 않음). 12-14 Fable 한도로 실패 → Opus 판 5편은 서버에 그대로 두고, 풀리면 같은 Fable 에이전트를 이어 돌려(SendMessage, 안 되면 같은 지시로 model fable 새 에이전트) `data/newdlg/TV/` 를 다시 쓰고 → `python3 tools/tv_to_app.py` → `flutter test test/essential_dialogue_test.dart` → `cd app && python3 tools/script_publish.py --publish`(빌드 없음) → uk 에 「kk 필수 회화 Fable 재작성 끝」. 그 전에는 Opus 판 기준 그림 요청서를 보내지 않는다.
 - 제미나이 검수는 언제나 **Opus 하위 에이전트**로(보내기·답 읽기·반영, uk 12-14). 크롬이 없으면 「검수 못 함」.
 
 ## 2026-12-13 — 외부 리뷰 수정·L0 동네 지도 (uk 전달 RELAY_from_uk_20261213) · 빌드 17
