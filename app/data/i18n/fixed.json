@@ -19,7 +19,15 @@
 "de": "Mo",
 "fr": "Lun",
 "it": "Lun",
-"nl": "Ma"
+"nl": "Ma",
+"zh-Hans": "一",
+"ru": "Пн",
+"tr": "Pzt",
+"pl": "Pn",
+"hu": "H",
+"el": "Δευ",
+"ar": "الإثنين",
+"fa": "دوشنبه"
 },
 "화": {
 "en": "Tue",
@@ -41,7 +49,15 @@
 "de": "Di",
 "fr": "Mar",
 "it": "Mar",
-"nl": "Di"
+"nl": "Di",
+"zh-Hans": "二",
+"ru": "Вт",
+"tr": "Sal",
+"pl": "Wt",
+"hu": "K",
+"el": "Τρι",
+"ar": "الثلاثاء",
+"fa": "سه‌شنبه"
 },
 "수": {
 "en": "Wed",
@@ -63,7 +79,15 @@
 "de": "Mi",
 "fr": "Mer",
 "it": "Mer",
-"nl": "Wo"
+"nl": "Wo",
+"zh-Hans": "三",
+"ru": "Ср",
+"tr": "Çar",
+"pl": "Śr",
+"hu": "Sze",
+"el": "Τετ",
+"ar": "الأربعاء",
+"fa": "چهارشنبه"
 },
 "목": {
 "en": "Thu",
@@ -85,7 +109,15 @@
 "de": "Do",
 "fr": "Jeu",
 "it": "Gio",
-"nl": "Do"
+"nl": "Do",
+"zh-Hans": "四",
+"ru": "Чт",
+"tr": "Per",
+"pl": "Cz",
+"hu": "Cs",
+"el": "Πεμ",
+"ar": "الخميس",
+"fa": "پنجشنبه"
 },
 "금": {
 "en": "Fri",
@@ -107,7 +139,15 @@
 "de": "Fr",
 "fr": "Ven",
 "it": "Ven",
-"nl": "Vr"
+"nl": "Vr",
+"zh-Hans": "五",
+"ru": "Пт",
+"tr": "Cum",
+"pl": "Pt",
+"hu": "P",
+"el": "Παρ",
+"ar": "الجمعة",
+"fa": "جمعه"
 },
 "토": {
 "en": "Sat",
@@ -129,7 +169,15 @@
 "de": "Sa",
 "fr": "Sam",
 "it": "Sab",
-"nl": "Za"
+"nl": "Za",
+"zh-Hans": "六",
+"ru": "Сб",
+"tr": "Cmt",
+"pl": "So",
+"hu": "Szo",
+"el": "Σαβ",
+"ar": "السبت",
+"fa": "شنبه"
 },
 "일요일": {
 "en": "Sunday",
@@ -151,7 +199,15 @@
 "de": "Sonntag",
 "fr": "Dimanche",
 "it": "Domenica",
-"nl": "Zondag"
+"nl": "Zondag",
+"zh-Hans": "日",
+"ru": "Воскресенье",
+"tr": "Pazar",
+"pl": "Niedziela",
+"hu": "Vasárnap",
+"el": "Κυριακή",
+"ar": "الأحد",
+"fa": "یکشنبه"
 },
 "아": {
 "*": "a"
@@ -209,7 +265,15 @@
 "de": "mit",
 "fr": "avec",
 "it": "con",
-"nl": "met"
+"nl": "met",
+"zh-Hans": "和",
+"ru": "с",
+"tr": "ile",
+"pl": "z",
+"hu": "-val/-vel",
+"el": "με",
+"ar": "مع",
+"fa": "با"
 },
 "와": {
 "en": "with",
@@ -231,7 +295,15 @@
 "de": "mit",
 "fr": "avec",
 "it": "con",
-"nl": "met"
+"nl": "met",
+"zh-Hans": "和",
+"ru": "с",
+"tr": "ile",
+"pl": "z",
+"hu": "-val/-vel",
+"el": "με",
+"ar": "مع",
+"fa": "با"
 },
 "랑": {
 "en": "with",
@@ -253,7 +325,15 @@
 "de": "mit",
 "fr": "avec",
 "it": "con",
-"nl": "met"
+"nl": "met",
+"zh-Hans": "跟",
+"ru": "с",
+"tr": "ile",
+"pl": "z",
+"hu": "-val/-vel",
+"el": "με",
+"ar": "مع",
+"fa": "با"
 },
 "네": {
 "en": "your",
@@ -275,7 +355,15 @@
 "de": "dein",
 "fr": "ton",
 "it": "tuo",
-"nl": "jouw"
+"nl": "jouw",
+"zh-Hans": "你的",
+"ru": "твой",
+"tr": "senin",
+"pl": "twój",
+"hu": "a te ~d",
+"el": "σου",
+"ar": "لك",
+"fa": "~ِ تو"
 },
 "제": {
 "en": "my (humble)",
@@ -297,7 +385,15 @@
 "de": "mein (demütig)",
 "fr": "mon (humble)",
 "it": "mio (umile)",
-"nl": "mijn (nederig)"
+"nl": "mijn (nederig)",
+"zh-Hans": "我的（谦称）",
+"ru": "мой (скромно)",
+"tr": "benim (alçakgönüllü)",
+"pl": "mój (skromnie)",
+"hu": "az én ~m (szerény)",
+"el": "μου (ευγ.)",
+"ar": "لي (بتواضع)",
+"fa": "~ِ من (فروتنانه)"
 },
 "내": {
 "en": "my",
@@ -319,7 +415,15 @@
 "de": "mein",
 "fr": "mon",
 "it": "mio",
-"nl": "mijn"
+"nl": "mijn",
+"zh-Hans": "我的",
+"ru": "мой",
+"tr": "benim",
+"pl": "mój",
+"hu": "az én ~m",
+"el": "μου",
+"ar": "لي",
+"fa": "~ِ من"
 },
 "저": {
 "en": "Low",
@@ -341,7 +445,15 @@
 "de": "Tief",
 "fr": "Bas",
 "it": "Bassa",
-"nl": "Laag"
+"nl": "Laag",
+"zh-Hans": "低",
+"ru": "Низ.",
+"tr": "Alçak",
+"pl": "Niska",
+"hu": "Alsó",
+"el": "Χαμηλό",
+"ar": "منخفض",
+"fa": "پایین"
 },
 "고": {
 "en": "High",
@@ -363,7 +475,15 @@
 "de": "Hoch",
 "fr": "Haut",
 "it": "Alta",
-"nl": "Hoog"
+"nl": "Hoog",
+"zh-Hans": "高",
+"ru": "Верх.",
+"tr": "Yüksek",
+"pl": "Wysoka",
+"hu": "Felső",
+"el": "Υψηλό",
+"ar": "مرتفع",
+"fa": "بالا"
 },
 "중": {
 "en": "Mid",
@@ -385,7 +505,15 @@
 "de": "Mittel",
 "fr": "Moyen",
 "it": "Media",
-"nl": "Midden"
+"nl": "Midden",
+"zh-Hans": "中",
+"ru": "Сред.",
+"tr": "Orta",
+"pl": "Średnia",
+"hu": "Közép",
+"el": "Μέσο",
+"ar": "متوسط",
+"fa": "میانی"
 },
 "전설": {
 "en": "Front",
@@ -407,7 +535,15 @@
 "de": "Vordervokal",
 "fr": "Antérieure",
 "it": "Anteriore",
-"nl": "Voor"
+"nl": "Voor",
+"zh-Hans": "前",
+"ru": "Передний",
+"tr": "Ön",
+"pl": "Przednie",
+"hu": "Elöl",
+"el": "Πρόσθιο",
+"ar": "أمامي",
+"fa": "پیشین"
 },
 "중설": {
 "en": "Central",
@@ -429,7 +565,15 @@
 "de": "Zentralvokal",
 "fr": "Centrale",
 "it": "Centrale",
-"nl": "Centraal"
+"nl": "Centraal",
+"zh-Hans": "央",
+"ru": "Средний",
+"tr": "Merkez",
+"pl": "Środkowe",
+"hu": "Középen",
+"el": "Κεντρικό",
+"ar": "مركزي",
+"fa": "مرکزی"
 },
 "후설": {
 "en": "Back",
@@ -451,7 +595,15 @@
 "de": "Hintervokal",
 "fr": "Postérieure",
 "it": "Posteriore",
-"nl": "Achter"
+"nl": "Achter",
+"zh-Hans": "后",
+"ru": "Задний",
+"tr": "Arka",
+"pl": "Tylne",
+"hu": "Hátul",
+"el": "Οπίσθιο",
+"ar": "خلفي",
+"fa": "پسین"
 },
 "다": {
 "en": "(plain sentence ending)",
@@ -473,7 +625,15 @@
 "de": "(einfacher Satzschluss)",
 "fr": "(fin de phrase simple)",
 "it": "(fine frase semplice)",
-"nl": "(gewone zinseinde)"
+"nl": "(gewone zinseinde)",
+"zh-Hans": "（陈述句末）",
+"ru": "(нейтр. окончание)",
+"tr": "(düz cümle sonu)",
+"pl": "(zakończenie zdania)",
+"hu": "(egyszerű mondatvég)",
+"el": "(απλή κατάληξη πρότασης)",
+"ar": "(نهاية الجملة العادية)",
+"fa": "(پایانهٔ جملهٔ ساده)"
 },
 "일": {
 "en": "Work",
@@ -495,7 +655,15 @@
 "de": "Arbeit",
 "fr": "Travail",
 "it": "Lavoro",
-"nl": "Werk"
+"nl": "Werk",
+"zh-Hans": "工作",
+"ru": "Работа",
+"tr": "İş",
+"pl": "Praca",
+"hu": "Munka",
+"el": "Δουλειά",
+"ar": "العمل",
+"fa": "کار"
 },
 "못": {
 "en": "cannot",
@@ -517,7 +685,15 @@
 "de": "kann nicht",
 "fr": "ne peut pas",
 "it": "non posso",
-"nl": "kan niet"
+"nl": "kan niet",
+"zh-Hans": "不能",
+"ru": "не могу",
+"tr": "-amaz",
+"pl": "nie móc",
+"hu": "nem tud",
+"el": "δεν μπορώ",
+"ar": "لا يستطيع",
+"fa": "نمی‌توان"
 },
 "안": {
 "en": "not",
@@ -539,7 +715,15 @@
 "de": "nicht",
 "fr": "pas",
 "it": "non",
-"nl": "niet"
+"nl": "niet",
+"zh-Hans": "不",
+"ru": "не",
+"tr": "değil",
+"pl": "nie",
+"hu": "nem",
+"el": "δεν",
+"ar": "لا",
+"fa": "نه"
 },
 "않": {
 "en": "not",
@@ -561,7 +745,15 @@
 "de": "nicht",
 "fr": "pas",
 "it": "non",
-"nl": "niet"
+"nl": "niet",
+"zh-Hans": "不",
+"ru": "не",
+"tr": "değil",
+"pl": "nie",
+"hu": "nem",
+"el": "δεν",
+"ar": "لا",
+"fa": "نه"
 },
 "들": {
 "en": "(plural marker)",
@@ -583,7 +775,15 @@
 "de": "(Pluralmarker)",
 "fr": "(marqueur du pluriel)",
 "it": "(marcatore plurale)",
-"nl": "(meervoudsmarkering)"
+"nl": "(meervoudsmarkering)",
+"zh-Hans": "（复数标记）",
+"ru": "(мн. число)",
+"tr": "(çoğul eki)",
+"pl": "(liczba mnoga)",
+"hu": "(többesjel)",
+"el": "(δείκτης πληθυντικού)",
+"ar": "(علامة الجمع)",
+"fa": "(نشانهٔ جمع)"
 },
 "-들": {
 "en": "(plural)",
@@ -605,7 +805,15 @@
 "de": "(Plural)",
 "fr": "(pluriel)",
 "it": "(plurale)",
-"nl": "(meervoud)"
+"nl": "(meervoud)",
+"zh-Hans": "（复数）",
+"ru": "(мн. ч.)",
+"tr": "(çoğul)",
+"pl": "(l. mn.)",
+"hu": "(többes szám)",
+"el": "(πληθ.)",
+"ar": "(الجمع)",
+"fa": "(جمع)"
 },
 "보다": {
 "en": "than",
@@ -627,7 +835,15 @@
 "de": "als",
 "fr": "que",
 "it": "che",
-"nl": "dan"
+"nl": "dan",
+"zh-Hans": "比",
+"ru": "чем",
+"tr": "-den daha",
+"pl": "niż",
+"hu": "mint",
+"el": "παρά",
+"ar": "مِن (المقارنة)",
+"fa": "از (مقایسه)"
 },
 "로": {
 "en": "to / by",
@@ -649,7 +865,15 @@
 "de": "zu / durch",
 "fr": "à / par",
 "it": "a / con",
-"nl": "naar / door"
+"nl": "naar / door",
+"zh-Hans": "向 / 以",
+"ru": "в / с помощью",
+"tr": "-e / ile",
+"pl": "do / za pomocą",
+"hu": "-ba / -val",
+"el": "προς / με",
+"ar": "إلى / بـ",
+"fa": "به / با"
 },
 "을": {
 "en": "(object marker)",
@@ -671,7 +895,15 @@
 "de": "(Akkusativmarker)",
 "fr": "(marqueur d'objet)",
 "it": "(marcatore oggetto)",
-"nl": "(lijdend voorwerp)"
+"nl": "(lijdend voorwerp)",
+"zh-Hans": "（宾语标记）",
+"ru": "(вин. падеж)",
+"tr": "(nesne eki)",
+"pl": "(dopełnienie)",
+"hu": "(tárgyrag)",
+"el": "(δείκτης αντικειμένου)",
+"ar": "(علامة المفعول به)",
+"fa": "(نشانهٔ مفعول)"
 },
 "를": {
 "en": "(object marker)",
@@ -693,7 +925,15 @@
 "de": "(Akkusativmarker)",
 "fr": "(marqueur d'objet)",
 "it": "(marcatore oggetto)",
-"nl": "(lijdend voorwerp)"
+"nl": "(lijdend voorwerp)",
+"zh-Hans": "（宾语标记）",
+"ru": "(вин. падеж)",
+"tr": "(nesne eki)",
+"pl": "(dopełnienie)",
+"hu": "(tárgyrag)",
+"el": "(δείκτης αντικειμένου)",
+"ar": "(علامة المفعول به)",
+"fa": "(نشانهٔ مفعول)"
 },
 "의": {
 "en": "of / 's",
@@ -715,7 +955,15 @@
 "de": "von / 's",
 "fr": "de",
 "it": "di",
-"nl": "van / 's"
+"nl": "van / 's",
+"zh-Hans": "的",
+"ru": "кого / чей",
+"tr": "-in",
+"pl": "czyjś / -a",
+"hu": "-é / ~nak a",
+"el": "του / της",
+"ar": "الإضافة",
+"fa": "ِ (اضافه)"
 },
 "-의": {
 "en": "of / 's",
@@ -737,7 +985,15 @@
 "de": "von",
 "fr": "de",
 "it": "di",
-"nl": "van"
+"nl": "van",
+"zh-Hans": "的",
+"ru": "кого / чей",
+"tr": "-in",
+"pl": "czyjś / -a",
+"hu": "-é / ~nak a",
+"el": "του / της",
+"ar": "الإضافة",
+"fa": "ِ (اضافه)"
 },
 "에게": {
 "en": "to (a person)",
@@ -759,7 +1015,15 @@
 "de": "zu (Person)",
 "fr": "à (personne)",
 "it": "a (persona)",
-"nl": "aan (persoon)"
+"nl": "aan (persoon)",
+"zh-Hans": "给（人）",
+"ru": "кому (лицу)",
+"tr": "-e (kişiye)",
+"pl": "do (osoby)",
+"hu": "-nak/-nek (személy)",
+"el": "σε (πρόσωπο)",
+"ar": "إلى (شخص)",
+"fa": "به (شخص)"
 },
 "한테": {
 "en": "to (a person, colloquial)",
@@ -781,7 +1045,15 @@
 "de": "zu (Person, umgangssprachlich)",
 "fr": "à (personne, familier)",
 "it": "a (persona, colloquiale)",
-"nl": "naar (persoon, informeel)"
+"nl": "naar (persoon, informeel)",
+"zh-Hans": "给（人，口语）",
+"ru": "кому (разг.)",
+"tr": "-e (kişiye, konuşma dili)",
+"pl": "do (osoby, potocznie)",
+"hu": "-nak/-nek (személy, köznyelvi)",
+"el": "σε (πρόσωπο, προφορικά)",
+"ar": "إلى (شخص، عامية)",
+"fa": "به (شخص، محاوره‌ای)"
 },
 "에서": {
 "en": "at / from",
@@ -803,7 +1075,15 @@
 "de": "bei / von",
 "fr": "à / de",
 "it": "a / da",
-"nl": "bij / van"
+"nl": "bij / van",
+"zh-Hans": "在 / 从",
+"ru": "в / из",
+"tr": "-de / -den",
+"pl": "w / z",
+"hu": "-ban / -ból",
+"el": "σε / από",
+"ar": "في / من",
+"fa": "در / از"
 },
 "부터": {
 "en": "from, since",
@@ -825,7 +1105,15 @@
 "de": "ab, seit",
 "fr": "depuis",
 "it": "da",
-"nl": "vanaf, sinds"
+"nl": "vanaf, sinds",
+"zh-Hans": "从、自",
+"ru": "с, начиная с",
+"tr": "-den, -den beri",
+"pl": "od",
+"hu": "-tól, óta",
+"el": "από",
+"ar": "من، منذ",
+"fa": "از، از زمانِ"
 },
 "었": {
 "en": "(past tense)",
@@ -847,7 +1135,15 @@
 "de": "(Vergangenheit)",
 "fr": "(passé)",
 "it": "(passato)",
-"nl": "(verleden tijd)"
+"nl": "(verleden tijd)",
+"zh-Hans": "（过去时）",
+"ru": "(прош. время)",
+"tr": "(geçmiş zaman)",
+"pl": "(czas przeszły)",
+"hu": "(múlt idő)",
+"el": "(παρελθοντικός)",
+"ar": "(الماضي)",
+"fa": "(زمان گذشته)"
 },
 "았": {
 "en": "(past tense)",
@@ -869,7 +1165,15 @@
 "de": "(Vergangenheit)",
 "fr": "(passé)",
 "it": "(passato)",
-"nl": "(verleden tijd)"
+"nl": "(verleden tijd)",
+"zh-Hans": "（过去时）",
+"ru": "(прош. время)",
+"tr": "(geçmiş zaman)",
+"pl": "(czas przeszły)",
+"hu": "(múlt idő)",
+"el": "(παρελθοντικός)",
+"ar": "(الماضي)",
+"fa": "(زمان گذشته)"
 },
 "했": {
 "en": "did",
@@ -891,7 +1195,15 @@
 "de": "tat",
 "fr": "a fait",
 "it": "ha fatto",
-"nl": "deed"
+"nl": "deed",
+"zh-Hans": "做了",
+"ru": "сделал",
+"tr": "yaptı",
+"pl": "zrobił",
+"hu": "csinálta",
+"el": "έκανε",
+"ar": "فعلَ",
+"fa": "کرد"
 },
 "세요": {
 "en": "(polite request ending)",
@@ -913,7 +1225,15 @@
 "de": "(höfliche Bitte)",
 "fr": "(terminaison de demande polie)",
 "it": "(finale di richiesta cortese)",
-"nl": "(beleefd verzoek)"
+"nl": "(beleefd verzoek)",
+"zh-Hans": "（请求语尾）",
+"ru": "(вежл. просьба)",
+"tr": "(kibar rica eki)",
+"pl": "(grzeczna prośba)",
+"hu": "(udvarias kérés végződése)",
+"el": "(ευγενική κατάληξη αιτήματος)",
+"ar": "(نهاية الطلب المهذّب)",
+"fa": "(پایانهٔ درخواست مؤدبانه)"
 },
 "당신": {
 "en": "You",
@@ -935,7 +1255,15 @@
 "de": "Sie",
 "fr": "vous",
 "it": "Lei",
-"nl": "u"
+"nl": "u",
+"zh-Hans": "您",
+"ru": "Вы",
+"tr": "Siz",
+"pl": "Pan/Pani",
+"hu": "Ön",
+"el": "Εσείς",
+"ar": "حضرتك",
+"fa": "شما"
 },
 "그의": {
 "en": "his",
@@ -957,7 +1285,15 @@
 "de": "sein",
 "fr": "son",
 "it": "suo",
-"nl": "zijn"
+"nl": "zijn",
+"zh-Hans": "他的",
+"ru": "его",
+"tr": "onun",
+"pl": "jego",
+"hu": "az övé",
+"el": "του",
+"ar": "له",
+"fa": "~ِ او"
 },
 "우리": {
 "en": "We",
@@ -979,7 +1315,15 @@
 "de": "wir",
 "fr": "nous",
 "it": "noi",
-"nl": "wij"
+"nl": "wij",
+"zh-Hans": "我们",
+"ru": "Мы",
+"tr": "Biz",
+"pl": "My",
+"hu": "Mi",
+"el": "Εμείς",
+"ar": "نحن",
+"fa": "ما"
 },
 "남": {
 "en": "M",
@@ -1001,7 +1345,15 @@
 "de": "M",
 "fr": "H",
 "it": "M",
-"nl": "M"
+"nl": "M",
+"zh-Hans": "男",
+"ru": "М",
+"tr": "E",
+"pl": "M",
+"hu": "F",
+"el": "Α",
+"ar": "ذ",
+"fa": "مرد"
 },
 "여": {
 "en": "F",
@@ -1023,7 +1375,15 @@
 "de": "W",
 "fr": "F",
 "it": "F",
-"nl": "V"
+"nl": "V",
+"zh-Hans": "女",
+"ru": "Ж",
+"tr": "K",
+"pl": "K",
+"hu": "N",
+"el": "Γ",
+"ar": "أ",
+"fa": "زن"
 },
 "마침": {
 "en": "Finish",
@@ -1045,7 +1405,15 @@
 "de": "Fertig",
 "fr": "Terminer",
 "it": "Fine",
-"nl": "Klaar"
+"nl": "Klaar",
+"zh-Hans": "结束",
+"ru": "Готово",
+"tr": "Bitir",
+"pl": "Koniec",
+"hu": "Kész",
+"el": "Τέλος",
+"ar": "إنهاء",
+"fa": "پایان"
 },
 "완성": {
 "en": "Ready",
@@ -1067,7 +1435,15 @@
 "de": "Fertig",
 "fr": "Prêt",
 "it": "Pronto",
-"nl": "Klaar"
+"nl": "Klaar",
+"zh-Hans": "完成",
+"ru": "Готов",
+"tr": "Hazır",
+"pl": "Gotowe",
+"hu": "Elkészült",
+"el": "Έτοιμο",
+"ar": "جاهز",
+"fa": "آماده"
 },
 "진행": {
 "en": "Progress",
@@ -1089,7 +1465,15 @@
 "de": "Stand",
 "fr": "Avancement",
 "it": "Avanzamento",
-"nl": "Voortgang"
+"nl": "Voortgang",
+"zh-Hans": "进度",
+"ru": "Прогресс",
+"tr": "İlerleme",
+"pl": "Postęp",
+"hu": "Haladás",
+"el": "Πρόοδος",
+"ar": "التقدّم",
+"fa": "پیشرفت"
 },
 "참고": {
 "en": "Reference",
@@ -1111,7 +1495,15 @@
 "de": "Nachschlagen",
 "fr": "Référence",
 "it": "Riferimento",
-"nl": "Referentie"
+"nl": "Referentie",
+"zh-Hans": "参考",
+"ru": "Справка",
+"tr": "Başvuru",
+"pl": "Materiały",
+"hu": "Jegyzetek",
+"el": "Αναφορά",
+"ar": "مرجع",
+"fa": "مرجع"
 },
 "통과": {
 "en": "Passed",
@@ -1133,7 +1525,15 @@
 "de": "Bestanden",
 "fr": "Réussi",
 "it": "Superato",
-"nl": "Gehaald"
+"nl": "Gehaald",
+"zh-Hans": "通过",
+"ru": "Пройдено",
+"tr": "Geçti",
+"pl": "Zaliczone",
+"hu": "Teljesítve",
+"el": "Πέρασε",
+"ar": "ناجح",
+"fa": "قبول"
 },
 "집중": {
 "en": "Focus",
@@ -1155,7 +1555,15 @@
 "de": "Intensiv",
 "fr": "Intensif",
 "it": "Intensivo",
-"nl": "Intensief"
+"nl": "Intensief",
+"zh-Hans": "专注",
+"ru": "Фокус",
+"tr": "Odak",
+"pl": "Skupienie",
+"hu": "Fókusz",
+"el": "Συγκέντρωση",
+"ar": "تركيز",
+"fa": "تمرکز"
 },
 "보통": {
 "en": "Normal",
@@ -1177,7 +1585,15 @@
 "de": "Normal",
 "fr": "Normal",
 "it": "Normale",
-"nl": "Normaal"
+"nl": "Normaal",
+"zh-Hans": "普通",
+"ru": "Обычно",
+"tr": "Normal",
+"pl": "Normalnie",
+"hu": "Normál",
+"el": "Κανονικό",
+"ar": "عادي",
+"fa": "عادی"
 },
 "추천": {
 "en": "Recommended",
@@ -1199,7 +1615,15 @@
 "de": "Empfohlen",
 "fr": "Recommandé",
 "it": "Consigliato",
-"nl": "Aanbevolen"
+"nl": "Aanbevolen",
+"zh-Hans": "推荐",
+"ru": "Советуем",
+"tr": "Önerilen",
+"pl": "Polecane",
+"hu": "Ajánlott",
+"el": "Προτεινόμενο",
+"ar": "مقترح",
+"fa": "پیشنهادی"
 },
 "기록": {
 "en": "Records",
@@ -1221,7 +1645,15 @@
 "de": "Verlauf",
 "fr": "Historique",
 "it": "Cronologia",
-"nl": "Geschiedenis"
+"nl": "Geschiedenis",
+"zh-Hans": "记录",
+"ru": "Записи",
+"tr": "Kayıtlar",
+"pl": "Historia",
+"hu": "Előzmények",
+"el": "Ιστορικό",
+"ar": "السجلات",
+"fa": "سوابق"
 },
 "전체": {
 "en": "All",
@@ -1243,7 +1675,15 @@
 "de": "Alle",
 "fr": "Tout",
 "it": "Tutto",
-"nl": "Alles"
+"nl": "Alles",
+"zh-Hans": "全部",
+"ru": "Все",
+"tr": "Tümü",
+"pl": "Wszystko",
+"hu": "Összes",
+"el": "Όλα",
+"ar": "الكل",
+"fa": "همه"
 },
 "표현": {
 "en": "Expressions",
@@ -1265,7 +1705,15 @@
 "de": "Ausdrücke",
 "fr": "Expressions",
 "it": "Espressioni",
-"nl": "Uitdrukkingen"
+"nl": "Uitdrukkingen",
+"zh-Hans": "表达",
+"ru": "Выражения",
+"tr": "İfadeler",
+"pl": "Wyrażenia",
+"hu": "Kifejezések",
+"el": "Εκφράσεις",
+"ar": "التعابير",
+"fa": "عبارت‌ها"
 },
 "사랑": {
 "en": "Love",
@@ -1287,7 +1735,15 @@
 "de": "Liebe",
 "fr": "amour",
 "it": "amore",
-"nl": "liefde"
+"nl": "liefde",
+"zh-Hans": "爱",
+"ru": "Любовь",
+"tr": "Aşk",
+"pl": "Miłość",
+"hu": "Szerelem",
+"el": "Αγάπη",
+"ar": "الحب",
+"fa": "عشق"
 },
 "생활": {
 "en": "Daily life",
@@ -1309,7 +1765,15 @@
 "de": "Alltag",
 "fr": "Vie quotidienne",
 "it": "Vita quotidiana",
-"nl": "Dagelijks leven"
+"nl": "Dagelijks leven",
+"zh-Hans": "生活",
+"ru": "Быт",
+"tr": "Gündelik hayat",
+"pl": "Codzienność",
+"hu": "Hétköznapok",
+"el": "Καθημερινότητα",
+"ar": "الحياة اليومية",
+"fa": "زندگی روزمره"
 },
 "학업": {
 "en": "Studies",
@@ -1331,7 +1795,15 @@
 "de": "Studium",
 "fr": "Études",
 "it": "Studi",
-"nl": "Studie"
+"nl": "Studie",
+"zh-Hans": "学业",
+"ru": "Учёба",
+"tr": "Okul hayatı",
+"pl": "Nauka",
+"hu": "Tanulmányok",
+"el": "Σπουδές",
+"ar": "الدراسة",
+"fa": "تحصیل"
 },
 "한국": {
 "en": "Korea",
@@ -1353,7 +1825,15 @@
 "de": "Korea",
 "fr": "Corée",
 "it": "Corea",
-"nl": "Korea"
+"nl": "Korea",
+"zh-Hans": "韩国",
+"ru": "Корея",
+"tr": "Kore",
+"pl": "Korea",
+"hu": "Korea",
+"el": "Κορέα",
+"ar": "كوريا",
+"fa": "کره"
 },
 "서울": {
 "en": "Seoul",
@@ -1375,7 +1855,15 @@
 "de": "Seoul",
 "fr": "Séoul",
 "it": "Seul",
-"nl": "Seoel"
+"nl": "Seoel",
+"zh-Hans": "首尔",
+"ru": "Сеул",
+"tr": "Seul",
+"pl": "Seul",
+"hu": "Szöul",
+"el": "Σεούλ",
+"ar": "سيول",
+"fa": "سئول"
 },
 "친구": {
 "en": "Friends",
@@ -1397,7 +1885,15 @@
 "de": "Freunde",
 "fr": "Amis",
 "it": "Amici",
-"nl": "Vrienden"
+"nl": "Vrienden",
+"zh-Hans": "朋友",
+"ru": "Друзья",
+"tr": "Arkadaşlar",
+"pl": "Przyjaciele",
+"hu": "Barátok",
+"el": "Φίλοι",
+"ar": "الأصدقاء",
+"fa": "دوستان"
 },
 "여행": {
 "en": "Travel",
@@ -1419,7 +1915,15 @@
 "de": "Reisen",
 "fr": "Voyage",
 "it": "Viaggi",
-"nl": "Reizen"
+"nl": "Reizen",
+"zh-Hans": "旅行",
+"ru": "Путешествия",
+"tr": "Seyahat",
+"pl": "Podróże",
+"hu": "Utazás",
+"el": "Ταξίδι",
+"ar": "السفر",
+"fa": "سفر"
 },
 "문화": {
 "en": "Culture",
@@ -1441,7 +1945,15 @@
 "de": "Kultur",
 "fr": "Culture",
 "it": "Cultura",
-"nl": "Cultuur"
+"nl": "Cultuur",
+"zh-Hans": "文化",
+"ru": "Культура",
+"tr": "Kültür",
+"pl": "Kultura",
+"hu": "Kultúra",
+"el": "Πολιτισμός",
+"ar": "الثقافة",
+"fa": "فرهنگ"
 },
 "초보": {
 "en": "Beginner",
@@ -1463,7 +1975,15 @@
 "de": "Anfänger",
 "fr": "Débutant",
 "it": "Principiante",
-"nl": "Beginner"
+"nl": "Beginner",
+"zh-Hans": "初学",
+"ru": "Начальный",
+"tr": "Başlangıç",
+"pl": "Początkujący",
+"hu": "Kezdő",
+"el": "Αρχάριος",
+"ar": "مبتدئ",
+"fa": "مبتدی"
 },
 "중급": {
 "en": "Intermediate",
@@ -1485,7 +2005,15 @@
 "de": "Mittelstufe",
 "fr": "Intermédiaire",
 "it": "Intermedio",
-"nl": "Gemiddeld"
+"nl": "Gemiddeld",
+"zh-Hans": "中级",
+"ru": "Средний",
+"tr": "Orta",
+"pl": "Średni",
+"hu": "Középhaladó",
+"el": "Μέσος",
+"ar": "متوسط",
+"fa": "متوسط"
 },
 "고급": {
 "en": "Advanced",
@@ -1507,7 +2035,15 @@
 "de": "Fortgeschritten",
 "fr": "Avancé",
 "it": "Avanzato",
-"nl": "Gevorderd"
+"nl": "Gevorderd",
+"zh-Hans": "高级",
+"ru": "Продвинутый",
+"tr": "İleri",
+"pl": "Zaawansowany",
+"hu": "Haladó",
+"el": "Προχωρημένος",
+"ar": "متقدّم",
+"fa": "پیشرفته"
 },
 "단계": {
 "en": "Stage",
@@ -1529,7 +2065,15 @@
 "de": "Schritt",
 "fr": "Étape",
 "it": "Fase",
-"nl": "Stap"
+"nl": "Stap",
+"zh-Hans": "阶段",
+"ru": "Этап",
+"tr": "Aşama",
+"pl": "Etap",
+"hu": "Szakasz",
+"el": "Στάδιο",
+"ar": "المرحلة",
+"fa": "مرحله"
 },
 "계속": {
 "en": "Continue",
@@ -1551,7 +2095,15 @@
 "de": "Weiter",
 "fr": "Continuer",
 "it": "Continua",
-"nl": "Doorgaan"
+"nl": "Doorgaan",
+"zh-Hans": "继续",
+"ru": "Далее",
+"tr": "Devam",
+"pl": "Dalej",
+"hu": "Folytatás",
+"el": "Συνέχεια",
+"ar": "متابعة",
+"fa": "ادامه"
 },
 "듣기": {
 "en": "Listen",
@@ -1573,7 +2125,15 @@
 "de": "Anhören",
 "fr": "Écouter",
 "it": "Ascolta",
-"nl": "Luisteren"
+"nl": "Luisteren",
+"zh-Hans": "听力",
+"ru": "Слушать",
+"tr": "Dinle",
+"pl": "Słuchaj",
+"hu": "Hallgatás",
+"el": "Ακρόαση",
+"ar": "استماع",
+"fa": "گوش دادن"
 },
 "정답": {
 "en": "Correct answer",
@@ -1595,7 +2155,15 @@
 "de": "Richtig",
 "fr": "Bonne réponse",
 "it": "Risposta giusta",
-"nl": "Goed antwoord"
+"nl": "Goed antwoord",
+"zh-Hans": "正确答案",
+"ru": "Ответ",
+"tr": "Doğru cevap",
+"pl": "Odpowiedź",
+"hu": "Helyes válasz",
+"el": "Σωστή απάντηση",
+"ar": "الإجابة الصحيحة",
+"fa": "پاسخ درست"
 },
 "다음": {
 "en": "Next",
@@ -1617,7 +2185,15 @@
 "de": "Weiter",
 "fr": "Suivant",
 "it": "Avanti",
-"nl": "Volgende"
+"nl": "Volgende",
+"zh-Hans": "下一步",
+"ru": "Далее",
+"tr": "Sonraki",
+"pl": "Dalej",
+"hu": "Tovább",
+"el": "Επόμενο",
+"ar": "التالي",
+"fa": "بعدی"
 },
 "확인": {
 "en": "OK",
@@ -1639,7 +2215,15 @@
 "de": "OK",
 "fr": "OK",
 "it": "OK",
-"nl": "OK"
+"nl": "OK",
+"zh-Hans": "确认",
+"ru": "OK",
+"tr": "Tamam",
+"pl": "OK",
+"hu": "OK",
+"el": "OK",
+"ar": "موافق",
+"fa": "تأیید"
 },
 "닫기": {
 "en": "Close",
@@ -1661,7 +2245,15 @@
 "de": "Schließen",
 "fr": "Fermer",
 "it": "Chiudi",
-"nl": "Sluiten"
+"nl": "Sluiten",
+"zh-Hans": "关闭",
+"ru": "Закрыть",
+"tr": "Kapat",
+"pl": "Zamknij",
+"hu": "Bezárás",
+"el": "Κλείσιμο",
+"ar": "إغلاق",
+"fa": "بستن"
 },
 "한국 학습자, 오늘도 시작해요": {
 "en": "Let's start again today",
@@ -1683,7 +2275,15 @@
 "de": "Los geht's, auch heute wird gelernt",
 "fr": "C'est parti pour une nouvelle journée d'étude",
 "it": "Si comincia anche oggi!",
-"nl": "Vandaag gaan we weer van start!"
+"nl": "Vandaag gaan we weer van start!",
+"zh-Hans": "今天也开始吧",
+"ru": "Начнём и сегодня",
+"tr": "Bugün de başlayalım",
+"pl": "Zaczynajmy i dziś",
+"hu": "Kezdjük ma is",
+"el": "Ας ξεκινήσουμε και σήμερα",
+"ar": "لنبدأ اليوم أيضًا",
+"fa": "امروز هم شروع کنیم"
 },
 "회화 2단계 이상 모든 편(음성·장면 그림 포함)": {
 "en": "All dialogue episodes from stage 2 up",
@@ -1705,7 +2305,15 @@
 "de": "Alle Dialogfolgen ab Stufe 2",
 "fr": "Tous les épisodes de dialogue à partir du niveau 2",
 "it": "Tutti gli episodi di dialogo dal livello 2 in su",
-"nl": "Alle dialoogafleveringen vanaf niveau 2"
+"nl": "Alle dialoogafleveringen vanaf niveau 2",
+"zh-Hans": "会话第 2 阶段及以上的所有集",
+"ru": "Все эпизоды диалогов с этапа 2",
+"tr": "2. aşamadan itibaren tüm diyalog bölümleri (ses · sahne resimleri dahil)",
+"pl": "Wszystkie odcinki dialogów od etapu 2 w górę",
+"hu": "Az összes párbeszéd-epizód a 2. szakasztól (hanggal és jelenetképekkel)",
+"el": "Όλα τα επεισόδια διαλόγων από το στάδιο 2 και πάνω",
+"ar": "كل حلقات الحوارات من المرحلة 2 فما فوق",
+"fa": "همهٔ قسمت‌های گفت‌وگو از مرحلهٔ 2 به بالا"
 },
 "앞으로 추가되는 회화·장면 그림·음성도 추가 결제 없이": {
 "en": "Dialogues added in the future too, at no extra charge",
@@ -1727,6 +2335,14 @@
 "de": "Auch künftig hinzukommende Dialoge ohne Aufpreis",
 "fr": "Les dialogues ajoutés à l'avenir aussi, sans frais supplémentaires",
 "it": "Anche i dialoghi aggiunti in futuro, senza costi aggiuntivi",
-"nl": "Ook dialogen die later worden toegevoegd, zonder extra kosten"
+"nl": "Ook dialogen die later worden toegevoegd, zonder extra kosten",
+"zh-Hans": "以后新增的会话也无需额外付费",
+"ru": "И новые диалоги — без доплаты",
+"tr": "İleride eklenecek diyaloglar · sahne resimleri · sesler de ek ücret olmadan",
+"pl": "Także dialogi dodane w przyszłości, bez dodatkowych opłat",
+"hu": "A jövőben érkező párbeszédek, jelenetképek és hangok is, felár nélkül",
+"el": "Και οι διάλογοι που θα προστεθούν, χωρίς επιπλέον χρέωση",
+"ar": "والحوارات التي ستُضاف مستقبلًا أيضًا، دون دفع إضافي",
+"fa": "گفت‌وگوهایی که بعداً اضافه می‌شوند هم بدون پرداخت اضافه"
 }
 }
