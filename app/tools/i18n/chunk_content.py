@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / 'data/i18n'
-CODES = 'en ja zh-Hant vi th id ms fil my km lo hi uz mn es pt de fr it nl'.split()
+CODES = 'en ja zh-Hant vi th id ms fil my km lo hi uz mn es pt de fr it nl zh-Hans ru tr pl hu el ar fa'.split()
 AREAS = ['sentences', 'grammar', 'vocab', 'dialogues', 'words']
 HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{[^{}|]*\}')

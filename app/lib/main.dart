@@ -80,7 +80,8 @@ class GermanUniverseApp extends StatelessWidget {
               ),
             );
           }
-          return body;
+          // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(12-21) — 대화상자·메뉴도 이 아래라 함께 바뀐다
+          return Directionality(textDirection: UiLang.isRtl(lang) ? TextDirection.rtl : TextDirection.ltr, child: body);
         },
         // 화면 언어를 아직 안 골랐으면 먼저 고른다(처음 한 번, 그 뒤에는 프로필 설정에서).
         home: !UiLang.chosen ? const _FirstLang() : (syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()),
