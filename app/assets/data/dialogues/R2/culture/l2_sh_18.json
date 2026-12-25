@@ -13,6 +13,9 @@
   "A": "{name}",
   "B": "Арай"
  },
+ "genders": {
+  "B": "female"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

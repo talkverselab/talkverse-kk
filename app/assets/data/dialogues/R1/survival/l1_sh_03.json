@@ -13,6 +13,9 @@
   "A": "{name}",
   "B": "Асхат"
  },
+ "genders": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

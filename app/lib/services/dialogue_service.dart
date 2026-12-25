@@ -87,6 +87,9 @@ class Dialogue {
   final String scene;
   final Map<String, String> speakers;
   final Map<String, String> genders;
+  /// 여자 학습자일 때만 바뀌는 상대 이름·성별(편 파일의 `speakers_f`·`genders_f`) — 연애 회화의 상대를 남자로(사용자 2026-12-25). 없으면 [speakers]·[genders].
+  final Map<String, String> speakersF;
+  final Map<String, String> gendersF;
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
@@ -107,6 +110,8 @@ class Dialogue {
     required this.scene,
     required this.speakers,
     required this.genders,
+    this.speakersF = const {},
+    this.gendersF = const {},
     required this.expressions,
     required this.turns,
     this.art,
@@ -125,6 +130,8 @@ class Dialogue {
         scene: j['scene'] as String? ?? '',
         speakers: ((j['speakers'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v.toString())),
         genders: ((j['genders'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v.toString())),
+        speakersF: ((j['speakers_f'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v.toString())),
+        gendersF: ((j['genders_f'] as Map?) ?? const {}).map((k, v) => MapEntry(k.toString(), v.toString())),
         expressions: (j['expressions'] as List?)?.cast<String>() ?? const [],
         turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>)).toList(),
         art: j['art'] as String?,
@@ -173,7 +180,7 @@ class Dialogue {
 
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 알렉스·스텔라).
   String speakerName(String sp) {
-    final raw = speakers[sp] ?? sp;
+    final raw = (LearnerPrefs.isFemale ? speakersF[sp] : null) ?? speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.shownName;
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
@@ -224,12 +231,25 @@ class Dialogue {
     'Ұлжан': ('울잔', 'Ulzhan'),
     'Әлия': ('알리야', 'Aliya'),
     'Әсел': ('아셀', 'Asel'),
+    'Азамат': ('아자마트', 'Azamat'),
+    'Айбек': ('아이베크', 'Aibek'),
+    'Дархан': ('다르한', 'Darkhan'),
+    'Диас': ('디아스', 'Dias'),
+    'Ерасыл': ('예라슬', 'Yerassyl'),
+    'Ернар': ('예르나르', 'Yernar'),
+    'Мирас': ('미라스', 'Miras'),
+    'Нұржан': ('누르잔', 'Nurzhan'),
+    'Олжас': ('올자스', 'Olzhas'),
+    'Рустем': ('루스템', 'Rustem'),
+    'Қайрат': ('카이라트', 'Kairat'),
+    'Әділ': ('아딜', 'Adil'),
+    'Әлихан': ('알리한', 'Alikhan'),
     'Алекс': ('알렉스', 'Alex'),
     'Стелла': ('스텔라', 'Stella'),
   };
 
   /// 목소리 성별 — 지금 회화는 화자 이름·성별이 정해진 이야기(A 민 남 · B 사라 여)라 데이터의 성별을 따른다.
-  String voiceGender(String sp) => genders[sp] ?? LearnerPrefs.voiceGender(sp);
+  String voiceGender(String sp) => (LearnerPrefs.isFemale ? gendersF[sp] : null) ?? genders[sp] ?? LearnerPrefs.voiceGender(sp);
 }
 
 class DialogueService {

@@ -13,6 +13,15 @@
   "A": "{name}",
   "B": "Мадина"
  },
+ "genders": {
+  "B": "female"
+ },
+ "speakers_f": {
+  "B": "Мирас"
+ },
+ "genders_f": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

@@ -13,6 +13,15 @@
   "A": "{name}",
   "B": "Камила"
  },
+ "genders": {
+  "B": "female"
+ },
+ "speakers_f": {
+  "B": "Әлихан"
+ },
+ "genders_f": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

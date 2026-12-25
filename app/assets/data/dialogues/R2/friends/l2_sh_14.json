@@ -13,6 +13,9 @@
   "A": "{name}",
   "B": "Данияр"
  },
+ "genders": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

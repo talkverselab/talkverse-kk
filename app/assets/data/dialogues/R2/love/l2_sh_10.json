@@ -13,6 +13,15 @@
   "A": "{name}",
   "B": "Томирис"
  },
+ "genders": {
+  "B": "female"
+ },
+ "speakers_f": {
+  "B": "Рустем"
+ },
+ "genders_f": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

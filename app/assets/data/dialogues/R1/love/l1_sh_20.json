@@ -13,6 +13,15 @@
   "A": "{name}",
   "B": "Аяулым"
  },
+ "genders": {
+  "B": "female"
+ },
+ "speakers_f": {
+  "B": "Дархан"
+ },
+ "genders_f": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

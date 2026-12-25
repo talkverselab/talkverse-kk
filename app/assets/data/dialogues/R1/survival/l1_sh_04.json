@@ -13,6 +13,9 @@
   "A": "{name}",
   "B": "Ұлжан"
  },
+ "genders": {
+  "B": "female"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [

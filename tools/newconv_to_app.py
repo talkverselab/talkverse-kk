@@ -13,6 +13,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = f'{R}/app'
 ISLAND = {'인사·만남': 'survival', '맛집·쇼핑': 'life', '취미': 'culture', '친구': 'friends', '연애·썸': 'love'}
 EMOJI = {'survival': '👋', 'life': '🛍️', 'culture': '🎨', 'friends': '🧑‍🤝‍🧑', 'love': '💕'}
+MALE = {'Арман', 'Асхат', 'Бауыржан', 'Данияр', 'Дәурен', 'Ерлан', 'Нұрлан', 'Санжар', 'Тимур'}      # 상대가 남자인 이름(나머지는 여자)
 FREE = {'R1': 10, 'R2': 5}          # 무료 편 수(베트남어 기준: L1 절반 · L2~L3 다섯 편씩) — 순서의 앞에서부터
 
 
@@ -36,7 +37,9 @@ def main():
         isl = ISLAND.get(part.get(e['id'], ''), 'friends')
         ex = [x for x in e.get('exprs', []) if re.search('[а-яәғқңөұүһі]', x.get('kk', ''), re.I)]      # 표 머리줄이 표현으로 읽힌 것은 뺀다
         d = {'id': e['id'], 'region': region, 'island': isl, 'kind': 'chat' if region == 'R1' else 'short', 'domain': [isl], 'title': e['title'], 'emoji': EMOJI[isl],
-             'scene': e['scene'], 'speakers': {'A': '{name}', 'B': e['b']}, 'register': 'mixed', 'flags': [],
+             'scene': e['scene'], 'speakers': {'A': '{name}', 'B': e['b']}, 'genders': {'B': 'male' if e['b'] in MALE else 'female'},
+             **({'speakers_f': {'B': e['b_f']}, 'genders_f': {'B': 'male'}} if e.get('b_f') else {}),      # 여자 학습자판 연애 상대(사용자 12-25)
+             'register': 'mixed', 'flags': [],
              'expressions': [x['kk'] for x in ex], 'exprs': ex,
              'turns': [{'num': n, 'speaker': t.get('s', 'A'), 'tl': t['kk'], 'rd': t.get('rd', ''), 'ko': t['ko'], 'note': '', 'tags': [], 'new': [], 'emotion': emotion(t['kk'])}
                        for n, t in enumerate(e['turns'], 1)]}

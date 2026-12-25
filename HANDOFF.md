@@ -12,6 +12,12 @@
 - **그림 요청서 안 씀**(검수 끝난 편만 — 규칙). **번역 남음**: 5편 제목·장면·대사 20개 언어(사용자 12-14 「말하기 전에는 번역하지 말 것」). 뱃지 두 문구는 vi 묶음 것(vi 화면은 ko 앱 것).
 - 빌드 18 = fda7c80, https://apps.talkverse.uk/ABjlY/1469 (12-15 18:30, PC 백업). 시뮬레이터 화면 `~/talkverse/READY/shots/kk/1214_tv/`(dialogue_home_ko·essential_list_ko).
 - 음성: 걸지 않음(GPU 차례 때).
+- **12-25 문화 점검과 고치기(사용자가 고르는 창에서 결정) — 서버 rev 25**: 목록 `~/talkverse/READY/culture/kk.md`.
+  - 연애 회화 14편: 여자 학습자에게는 상대가 남자(편 파일의 `speakers_f`·`genders_f`, 원본은 `data/newconv/final` 의 `b_f`). **앱 코드가 있어야 하므로 다음 빌드부터.** 목소리는 다시 녹음할 때까지 지금(여자) 녹음 — 목록 `~/talkverse/READY/rerecord/kk.tsv` 96줄(다시 60·새로 36).
+  - l2_sh_02·l2_sh_08 은 조르는 흐름을 고침(제미나이 검수 `data/newconv/review/l2_sh_02_08.gemini_20261225.md`). l1_sh_19 1줄은 이름을 뺌. 되돌릴 사본 `data/backup/server_script_rev24_20261225/`.
+  - 알라·신·넘다/고개 그림은 uk 가 숨김. 새로 그릴 20장 `~/talkverse/READY/kk_culture_word_art_request_20261225.md`.
+  - 확인 안 한 것: 연애 회화 14편의 예전 번역이 상대를 여자로 옮긴 곳(성별이 드러나는 언어) — 아직 안 봄.
+- **12-25 앱 고침(다음 빌드부터)**: 첫 실행 = 내려받기 → 화면 언어 → 홈(같은 언어를 고르면 내려받기를 건너뛰던 것) · 안드로이드 구독 바꾸기는 사기 직전 스토어에 물음(실구매 시험은 안 함).
 - **12-25 조연 이름(사용자 지시) — 서버 rev 24**: 역할로만 적힌 조연 2명에 이름(tv_04 아주머니 = Бақыт, tv_08 할머니 = Сәуле, 대사 속 호칭은 그대로). 「대우렌」→「다우렌」으로 표기 통일, 필수 편에 `genders` 넣음(폰 음성이 남녀 거꾸로 나오던 것). 예르잔 이름표는 앱 이름 표에 더함 — **다음 빌드부터**(그 전 빌드 18 은 키릴로 보임). 사본 `data/backup/server_script_rev23_20261225/`.
 - **12-25 필수 회화 10편 검수·번역·서버 올림 끝 (서버 rev 23)**: 제미나이 검수(답 `data/newdlg/TV/gemini_review_20261225_{a,b}.txt`, 반영·물린 것 `gemini_applied_…json`) → Opus 5.6 이 20줄 고침 → 20개 언어 번역(Opus 5.6) → tv_01·02·04·05 교체, tv_06~10 새로 올림(사용자 승인, uk 전달). 되돌릴 사본 = `data/backup/server_script_rev22_20261225/`. 빌드는 사용자가 「빌드」라고 할 때. 남은 것: 음성·그림 없음, NOTES_vs_ko.md 의 tv_02(7:30 앞뒤)·tv_03(어제·내일)·tv_05(급수).
 - (끝남 — 위 줄이 우선) **12-21 밤 필수 회화 6~10편 초안(Fable)**: `data/newdlg/TV/tv_06~10.json`(가족·호칭·나이·현재 보조동사 넷·시제 셋, draft) — **서버 올림·태그·빌드·번역·음성·그림 요청은 사용자가 말할 때까지 안 함**(앱 자산에도 안 넣음: `tools/tv_to_app.py` 를 돌리면 10편이 다 들어가니 그때까지 돌리지 말 것). 1~5편에서 고칠 곳은 `data/newdlg/TV/NOTES_vs_ko.md`(tv_01 전화번호가 실제 번호대 707, tv_02 시간 앞뒤 안 맞음 등 — 아직 안 고침). 한 장 보기 = `python3 tools/tv_artifact.py` → `data/review/tv_artifact/index.html`, 아티팩트 https://claude.ai/artifact/Cc8sEw2NGyHBugTicpueub (다시 올릴 때 slug 5dfc67a9-c4c4-4b37-b8c1-bac6fefa254e). 검수 못 함.

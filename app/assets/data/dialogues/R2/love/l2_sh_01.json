@@ -13,6 +13,15 @@
   "A": "{name}",
   "B": "Аружан"
  },
+ "genders": {
+  "B": "female"
+ },
+ "speakers_f": {
+  "B": "Нұржан"
+ },
+ "genders_f": {
+  "B": "male"
+ },
  "register": "mixed",
  "flags": [],
  "expressions": [
