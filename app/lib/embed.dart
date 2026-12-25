@@ -68,7 +68,9 @@ Future<bool> _startupWork() async {
   // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록·번역 묶음을 다시 읽는다).
   Future<void> script() async {
     final all = ScriptSync.instance.refresh().then((changed) async {
-      if (changed) await UiLang.reload();
+      if (!changed) return;
+      await UiLang.reload();
+      ScriptSync.arrived.value++;
     });
     try {
       await all.timeout(ScriptSync.startupWait);

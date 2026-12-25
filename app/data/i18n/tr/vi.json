@@ -901,7 +901,15 @@
 "🇰🇷 한국어와 비교": "🇰🇷 So với tiếng Việt",
 "👄 소리 나는 곳 · 입 모양": "👄 Nơi phát ra âm · Khẩu hình",
 "📍 모음 위치 — 카자흐어 vs 한국어": "📍 Vị trí nguyên âm — tiếng Kazakh vs tiếng Hàn",
-"🔥 {0}일 연속": "🔥 {0} ngày liên tiếp"
+"🔥 {0}일 연속": "🔥 {0} ngày liên tiếp",
+"앱 열기": "Mở ứng dụng",
+"그만 받고 앱 열기": "Dừng tải và mở ứng dụng",
+"다시 받기": "Tải lại",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Bạn có thể tải tiếp sau trong mục “Tải hình ảnh” ở tab Hồ sơ.",
+"그만 받기": "Dừng tải",
+"모두 받았어요": "Đã tải xong tất cả",
+"그림 {0}장을 받지 못했어요.": "Không tải được {0} hình.",
+"남은 그림 {0}장 · 약 {1}MB": "Còn {0} hình · khoảng {1} MB"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

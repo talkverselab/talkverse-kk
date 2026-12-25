@@ -27,7 +27,12 @@ class L0Place {
   ];
 
   static Future<List<L0Place>>? _f;
-  static Future<List<L0Place>> load() => _f ??= ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]);
+  static int _rev = 0;
+  static Future<List<L0Place>> load() {
+    if (_rev != ScriptSync.instance.rev) _f = null;
+    _rev = ScriptSync.instance.rev;
+    return _f ??= ScriptSync.instance.load('map_places.json').then(parse).catchError((Object _) => const <L0Place>[]);
+  }
 }
 
 /// L0 상황 지도 — 카자흐 동네 그림(assets/images/map/l0_town.jpg, 서버 art/map/kk) 위에 장소 핀. 핀을 누르면 [onTap].

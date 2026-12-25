@@ -9,6 +9,7 @@ import '../core/embed_env.dart';
 import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
+import '../core/script_reload.dart';
 import '../core/theme.dart';
 import '../services/dialogue_audio.dart';
 import '../services/ko_reading.dart';
@@ -29,7 +30,18 @@ class L0Data {
   static const perDay = 20;
   static const asset = 'assets/data/sentences/kk_l0_sentences.json';
   static Future<List<L0Item>>? _f;
-  static Future<List<L0Item>> load() => _f ??= ScriptSync.instance.load(asset.substring('assets/data/'.length)).then(parse); // 서버 원고가 있으면 그것(빌드 없이 고침)
+  static int _rev = 0; // 읽어 둔 원고의 번호 — 서버 원고가 새로 들어오면 다시 읽는다
+  static void _fresh() {
+    if (_rev == ScriptSync.instance.rev) return;
+    _rev = ScriptSync.instance.rev;
+    _f = null;
+    _b = null;
+  }
+
+  static Future<List<L0Item>> load() {
+    _fresh();
+    return _f ??= ScriptSync.instance.load(asset.substring('assets/data/'.length)).then(parse); // 서버 원고가 있으면 그것(빌드 없이 고침)
+  }
 
   static List<L0Item> parse(String raw) => [
         for (final s in ((jsonDecode(raw) as Map<String, dynamic>)['sets'] as List).cast<Map<String, dynamic>>())
@@ -44,8 +56,11 @@ class L0Data {
   /// 상황 묶음(2026-12-13 L0 상황 지도, uk L0_MAP_GUIDE) — `kk_l0_bundles.json`. 문장·음성은 그대로(음성 = 원래 날 묶음 id·차례).
   static const bundleAsset = 'assets/data/sentences/kk_l0_bundles.json';
   static Future<List<L0Bundle>>? _b;
-  static Future<List<L0Bundle>> bundles() => _b ??= Future.wait([load(), ScriptSync.instance.load(bundleAsset.substring('assets/data/'.length))])
+  static Future<List<L0Bundle>> bundles() {
+    _fresh();
+    return _b ??= Future.wait([load(), ScriptSync.instance.load(bundleAsset.substring('assets/data/'.length))])
       .then((r) => parseBundles(r[1] as String, r[0] as List<L0Item>));
+  }
 
   static List<L0Bundle> parseBundles(String raw, List<L0Item> all) {
     final byId = {for (final s in all) s.id: s};
@@ -141,7 +156,10 @@ class L0CourseScreen extends StatefulWidget {
   State<L0CourseScreen> createState() => _L0CourseScreenState();
 }
 
-class _L0CourseScreenState extends State<L0CourseScreen> {
+class _L0CourseScreenState extends State<L0CourseScreen> with ScriptReload {
+  @override
+  void onScript() => _load();
+
   List<L0Item>? _all;
   List<L0Bundle> _bs = const [];
   List<L0Place> _places = const [];
@@ -530,7 +548,10 @@ class L0HomeCard extends StatefulWidget {
   State<L0HomeCard> createState() => _L0HomeCardState();
 }
 
-class _L0HomeCardState extends State<L0HomeCard> {
+class _L0HomeCardState extends State<L0HomeCard> with ScriptReload {
+  @override
+  void onScript() => _load();
+
   int _done = 0, _days = 10;
 
   @override

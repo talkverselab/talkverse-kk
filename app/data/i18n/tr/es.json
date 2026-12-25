@@ -901,7 +901,15 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Comparación de sonidos",
 "👄 소리 나는 곳 · 입 모양": "👄 Dónde se produce el sonido · forma de la boca",
 "📍 모음 위치 — 카자흐어 vs 한국어": "📍 Posición de las vocales: kazajo vs. coreano",
-"🔥 {0}일 연속": "🔥 {0} días seguidos"
+"🔥 {0}일 연속": "🔥 {0} días seguidos",
+"앱 열기": "Abrir la app",
+"그만 받고 앱 열기": "Dejar de descargar y abrir la app",
+"다시 받기": "Volver a descargar",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Puedes continuar más tarde desde «Descargar imágenes» en la pestaña Perfil.",
+"그만 받기": "Dejar de descargar",
+"모두 받았어요": "Todo descargado",
+"그림 {0}장을 받지 못했어요.": "No se pudieron descargar {0} imágenes.",
+"남은 그림 {0}장 · 약 {1}MB": "Faltan {0} imágenes · aprox. {1} MB"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

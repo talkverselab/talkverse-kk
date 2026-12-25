@@ -43,7 +43,12 @@ void main() {
     await t.pumpWidget(const GermanUniverseApp(syncFirst: true));
     expect(find.byType(SyncScreen), findsOneWidget);
     expect(find.byType(UiLangSelectScreen), findsNothing);
-    await t.tap(find.byType(OutlinedButton)); // 나중에
+    // 시험에는 그림 목록이 없으니 「앱 열기」가 나온다(목록이 있을 때의 「나중에」는 sync_consent_test)
+    for (var i = 0; i < 30 && find.byType(OutlinedButton).evaluate().isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump();
+    }
+    await t.tap(find.byType(OutlinedButton));
     await t.pumpAndSettle();
     expect(find.byType(UiLangSelectScreen), findsOneWidget);
     expect(t.takeException(), isNull);

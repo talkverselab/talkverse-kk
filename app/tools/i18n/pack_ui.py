@@ -21,6 +21,8 @@ def main():
     FIXED = json.loads((ROOT / 'data/i18n/fixed.json').read_text(encoding='utf-8'))
     src = json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))
     S, T = set(src['s']), set(src['t'])
+    # 새 앱에서는 빠졌지만 이미 깔린 앱이 서버 묶음에서 찾는 문구 — 빼면 그 앱에서 한국어로 나온다
+    S |= set(json.loads((ROOT / 'data/i18n/keep.json').read_text(encoding='utf-8')))
     out_dir = ROOT / 'assets/data/i18n'
     out_dir.mkdir(parents=True, exist_ok=True)
     for p in sorted(glob.glob(str(ROOT / 'data/i18n/tr/*.json'))):

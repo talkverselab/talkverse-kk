@@ -306,6 +306,7 @@ class DialogueService {
       if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 받기가 끝났을 수도 있다
       await _readAll();
       revision.value++;
+      ScriptSync.arrived.value++; // 열려 있는 목록도 새 편으로
     });
   }
 

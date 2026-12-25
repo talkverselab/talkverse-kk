@@ -5,6 +5,7 @@ import '../core/tr_text.dart';
 import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/pane.dart';
+import '../core/script_reload.dart';
 import '../core/theme.dart';
 import '../services/ko_reading.dart';
 import '../widgets/selectable_kk_text.dart';
@@ -41,7 +42,10 @@ class DialogueHomeScreen extends StatefulWidget {
   State<DialogueHomeScreen> createState() => _DialogueHomeScreenState();
 }
 
-class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
+class _DialogueHomeScreenState extends State<DialogueHomeScreen> with ScriptReload {
+  @override
+  void onScript() => setState(() {});
+
   bool _loading = true;
 
   @override

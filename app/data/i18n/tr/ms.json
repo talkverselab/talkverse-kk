@@ -901,7 +901,15 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Bandingkan dengan bunyi yang anda kenal",
 "👄 소리 나는 곳 · 입 모양": "👄 Tempat bunyi dihasilkan · bentuk mulut",
 "📍 모음 위치 — 카자흐어 vs 한국어": "📍 Kedudukan vokal — Kazakh vs Korea",
-"🔥 {0}일 연속": "🔥 {0} hari berturut-turut"
+"🔥 {0}일 연속": "🔥 {0} hari berturut-turut",
+"앱 열기": "Buka apl",
+"그만 받고 앱 열기": "Henti dan buka aplikasi",
+"다시 받기": "Muat turun semula",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Anda boleh sambung kemudian melalui “Muat turun gambar” di tab Profil.",
+"그만 받기": "Henti muat turun",
+"모두 받았어요": "Semua sudah dimuat turun",
+"그림 {0}장을 받지 못했어요.": "{0} gambar tidak berjaya dimuat turun.",
+"남은 그림 {0}장 · 약 {1}MB": "Baki {0} gambar · kira-kira {1} MB"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

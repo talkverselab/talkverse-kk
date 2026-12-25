@@ -901,7 +901,15 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Klanken vergelijken",
 "👄 소리 나는 곳 · 입 모양": "👄 Waar de klank ontstaat · Mondstand",
 "📍 모음 위치 — 카자흐어 vs 한국어": "📍 Klinkerpositie — Kazachs vs Koreaans",
-"🔥 {0}일 연속": "🔥 {0} dagen op rij"
+"🔥 {0}일 연속": "🔥 {0} dagen op rij",
+"앱 열기": "App openen",
+"그만 받고 앱 열기": "Stoppen en app openen",
+"다시 받기": "Opnieuw downloaden",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Je kunt later verdergaan via ‘Afbeeldingen downloaden’ op het tabblad Profiel.",
+"그만 받기": "Stoppen met downloaden",
+"모두 받았어요": "Alles gedownload",
+"그림 {0}장을 받지 못했어요.": "{0} afbeeldingen konden niet worden gedownload.",
+"남은 그림 {0}장 · 약 {1}MB": "Nog {0} afbeeldingen · ongeveer {1} MB"
 },
 "t": {
 "Achievement: load 실패 {0}": "",

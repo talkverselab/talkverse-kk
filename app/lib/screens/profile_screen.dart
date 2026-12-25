@@ -4,12 +4,14 @@ import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
 import 'about_screen.dart';
+import 'sync_screen.dart';
 
 import '../core/pane.dart';
 import '../core/theme.dart';
 import '../widgets/legal_links.dart';
 import '../main.dart';
 import '../services/achievement_service.dart';
+import '../services/content_sync.dart';
 import '../services/ko_reading.dart';
 import '../widgets/account_section.dart';
 import '../widgets/learner_section.dart';
@@ -41,6 +43,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await appDb.delete(appDb.verbProgress).go();
     await AchievementService.instance.reset();
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('초기화 완료'))));
+  }
+
+  static String _picturesLeft() {
+    if (!ContentSync.instance.listed) return '…';
+    final (n, mb) = ContentSync.instance.estimate;
+    return n == 0 ? tr('모두 받았어요') : trf('남은 그림 {0}장 · 약 {1}MB', [n, mb]);
   }
 
   @override
@@ -107,9 +115,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 18),
           _SectionTitle(tr('설정')),
           const SizedBox(height: 8),
-          ValueListenableBuilder<bool>(
-            valueListenable: KoReadingPrefs.show,
-            builder: (context, on, _) => _SettingsGroup(items: [
+          ListenableBuilder(
+            listenable: Listenable.merge([KoReadingPrefs.show, ContentSync.instance.progress]),
+            builder: (context, _) => _SettingsGroup(items: [
               _SettingItem(
                   icon: Icons.language,
                   title: tr('언어 / Language'),
@@ -118,8 +126,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               _SettingItem(
                   icon: Icons.text_fields,
                   title: tr('한글 독음'),
-                  subtitle: on ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
+                  subtitle: KoReadingPrefs.show.value ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
                   onTap: () => KoReadingPrefs.toggle(context)),
+              // 첫 화면에서 「나중에」를 골랐거나 받다 멈춘 그림을 이어 받는 곳(12-25)
+              _SettingItem(
+                  icon: Icons.download_outlined,
+                  title: tr('그림 내려받기'),
+                  subtitle: _picturesLeft(),
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const SyncScreen()))),
             ]),
           ),
           const SizedBox(height: 16),

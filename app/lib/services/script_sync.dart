@@ -32,6 +32,9 @@ class ScriptSync {
         _fetch = fetch,
         _testBaseline = baseline;
 
+  /// 서버 원고가 들어와 회화 목록·번역 묶음까지 다시 읽으면 올라간다 — 열려 있는 목록이 듣는다(`core/script_reload.dart`).
+  static final ValueNotifier<int> arrived = ValueNotifier<int>(0);
+
   static const root = 'https://auth.talkverse.uk/art/script/kk';
   static const _kBaseline = 'assets/data/script_rev.json';
   static const startupWait = Duration(seconds: 3); // 15초였음 — 느린 망에서 첫 화면이 그만큼 늦었다(12-25)

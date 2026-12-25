@@ -12,6 +12,7 @@ import '../core/l10n.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../core/script_reload.dart';
 import '../core/theme.dart';
 import '../services/ko_reading.dart';
 import '../services/tts_service.dart';
@@ -29,9 +30,13 @@ String senseLabel(String id) => id.replaceFirst(RegExp(r'^L'), 'S');
 
 class SenseCourse {
   static Map<String, dynamic>? _cache;
-  static Future<Map<String, dynamic>> load() async =>
-      // loadString 은 큰 파일을 다른 isolate 에서 풀어 위젯 테스트가 멈춘다 — 바이트로 읽어 여기서 푼다.
-      _cache ??= json.decode(await ScriptSync.instance.load(_kAsset.substring('assets/data/'.length))) as Map<String, dynamic>;
+  static int _rev = 0; // 읽어 둔 원고의 번호 — 서버 원고가 새로 들어오면 다시 읽는다
+  static Future<Map<String, dynamic>> load() async {
+    if (_rev != ScriptSync.instance.rev) _cache = null;
+    _rev = ScriptSync.instance.rev;
+    // loadString 은 큰 파일을 다른 isolate 에서 풀어 위젯 테스트가 멈춘다 — 바이트로 읽어 여기서 푼다.
+    return _cache ??= json.decode(await ScriptSync.instance.load(_kAsset.substring('assets/data/'.length))) as Map<String, dynamic>;
+  }
 
   static Future<Set<String>> done() async => ((await SharedPreferences.getInstance()).getStringList(_kDoneKey) ?? const []).toSet();
 
@@ -76,7 +81,10 @@ class SenseCourseScreen extends StatefulWidget {
   State<SenseCourseScreen> createState() => _SenseCourseScreenState();
 }
 
-class _SenseCourseScreenState extends State<SenseCourseScreen> {
+class _SenseCourseScreenState extends State<SenseCourseScreen> with ScriptReload {
+  @override
+  void onScript() => _load();
+
   Map<String, dynamic>? _data;
   Set<String> _done = {};
 

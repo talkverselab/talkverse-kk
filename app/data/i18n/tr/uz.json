@@ -901,7 +901,15 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Koreyscha bilan solishtirish",
 "👄 소리 나는 곳 · 입 모양": "👄 Tovush hosil bo‘ladigan joy · og‘iz shakli",
 "📍 모음 위치 — 카자흐어 vs 한국어": "📍 Unli joyi — qozoq va koreys",
-"🔥 {0}일 연속": "🔥 Ketma-ket {0} kun"
+"🔥 {0}일 연속": "🔥 Ketma-ket {0} kun",
+"앱 열기": "Ilovani ochish",
+"그만 받고 앱 열기": "Yuklashni to‘xtatib, ilovani ochish",
+"다시 받기": "Qayta yuklab olish",
+"나중에 프로필의 「그림 내려받기」에서 이어 받을 수 있어요.": "Keyinroq Profil bo‘limidagi “Rasmlarni yuklab olish” orqali davom ettirishingiz mumkin.",
+"그만 받기": "Yuklashni to‘xtatish",
+"모두 받았어요": "Hammasi yuklab olindi",
+"그림 {0}장을 받지 못했어요.": "{0} ta rasm yuklab olinmadi.",
+"남은 그림 {0}장 · 약 {1}MB": "{0} ta rasm qoldi · taxminan {1} MB"
 },
 "t": {
 "Achievement: load 실패 {0}": "",
