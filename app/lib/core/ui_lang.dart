@@ -130,6 +130,7 @@ class UiLang {
       texts.add(await ScriptSync.instance.load('i18n/$code.json'));
     } catch (_) {}
     for (final text in texts) {
+      final ts = <(RegExp, String)>[];
       try {
         final j = json.decode(text) as Map<String, dynamic>;
         (j['s'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
@@ -149,9 +150,12 @@ class UiLang {
           for (var i = 0; i < order.length; i++) {
             out = out.replaceAll('{${order[i]}}', '\u0001$i\u0002');
           }
-          t.add((re, out));
+          ts.add((re, out));
         }
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
+      // 문장(s)은 나중 것이 이기지만 틀은 먼저 맞는 것을 쓴다 — 뒤에 읽은 묶음을 앞에 놓아
+      // 화면 문구 → 고른 언어 뜻풀이 → 영어 뜻풀이 차례로(이름이 든 문장이 영어로 나오던 것, uk 12-26)
+      t.insertAll(0, ts);
     }
     if (code != UiLang.code) return;
     _memo.clear();

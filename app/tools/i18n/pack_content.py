@@ -37,12 +37,25 @@ def word_pairs():
     return out
 
 
+def name_templates(code):
+    """이름이 든 문장 틀 [[한국어 틀, 번역 틀]] — 영어 것은 pack_ui.py 가 영어 화면 문구 묶음에 싣는다."""
+    ui = set(json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))['s'])
+    out = []
+    for p in sorted((ROOT / f'data/i18n/content_tr/{code}').glob('*.json')):
+        for ko, tr in json.loads(p.read_text(encoding='utf-8')).items():
+            if '{name}' not in ko or ko in ui or not tr or HAN.search(PH.sub('', tr)): continue
+            if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): continue
+            out.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])
+    return out
+
+
 def main():
     ui = set(json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))['s'])
     fix = {k: v for k, v in json.loads((ROOT / 'data/i18n/word_fix.json').read_text(encoding='utf-8')).items() if k != '_'}
     pairs = word_pairs()
     out_dir = ROOT / 'build/i18n_content'
     out_dir.mkdir(parents=True, exist_ok=True)
+    en_t = name_templates('en')
     for d in sorted((ROOT / 'data/i18n/content_tr').iterdir()):
         if not d.is_dir(): continue
         s, t, empty, han, ph = {}, [], 0, 0, 0
@@ -56,6 +69,10 @@ def main():
                     t.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])
                 else:
                     s[ko] = tr
+        # 빌드 19 까지의 앱은 영어 뜻풀이의 틀을 고른 언어보다 먼저 쓴다 → 영어 틀은 여기 싣지 않고 영어 화면 문구 묶음에 싣는다.
+        # 그 언어에 없는 틀만 영어로 채운다.
+        if d.name == 'en': t = []
+        else: t += [x for x in en_t if x[0] not in {y[0] for y in t}]
         allm = {}
         for p in sorted(d.glob('*.json')):
             allm.update(json.loads(p.read_text(encoding='utf-8')))

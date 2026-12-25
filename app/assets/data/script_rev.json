@@ -53,7 +53,7 @@
 "dialogues/R2/love/l2_sh_12.json": "245ecef748cc",
 "grammar/sense_course.json": "ad8bb059a9a6",
 "i18n/de.json": "4067bb58de9c",
-"i18n/en.json": "c1a8ad5a6527",
+"i18n/en.json": "882d6d57be0e",
 "i18n/es.json": "4283d95d9630",
 "i18n/fil.json": "40455051cc53",
 "i18n/fr.json": "c7c6184c481f",
@@ -77,5 +77,5 @@
 "vocab/travel_expressions.json": "3a63d2109bbc",
 "vocab/travel_words.json": "465f7c1d5e32"
 },
-"rev": 31
+"rev": 32
 }
