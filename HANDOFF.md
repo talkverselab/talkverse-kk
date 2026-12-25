@@ -1,5 +1,10 @@
 # HANDOFF — talkverse-kk (카자흐어) — 2026-11-09
 
+## 2026-12-25 — 빌드 19 (안드로이드, Zealot)
+- 빌드 19 = 5ded808, https://apps.talkverse.uk/ABjlY/1540 (12-25 17:10). 담긴 것: 필수 회화 10편(원고 rev 25), 여자 학습자판 연애 상대, 첫 실행 순서, 안드로이드 구독 바꾸기. 기기에서 확인·실구매 시험은 안 함.
+- 남은 것: 아이폰 TestFlight(uk 가 알리면 같은 커밋으로, build_turn.sh 로 줄 서기) · PC 백업(PC 재개 뒤).
+- 기다리는 것(uk 가 차례를 알림): 녹음 `~/talkverse/READY/rerecord/kk.tsv` 96줄 · 새 그림 20장 `~/talkverse/READY/kk_culture_word_art_request_20261225.md`.
+
 > 공통 지침 `~/talkverse/LANG_APP_REPLICATE_PROMPT.md`. 이름·서명·배포 규칙은 `app/CLAUDE.md`.
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
 > **출시 = Talkverse 통합 앱 하나(com.talkverse.app)** — 이 저장소는 통합 앱이 패키지(`app/`, 이름 `kk_app`)로 가져간다. 단독 앱 빌드(Zealot·TestFlight)는 개발·시험용으로 그대로 유지.
