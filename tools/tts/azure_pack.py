@@ -16,14 +16,19 @@ NAME = {'m': ('Алекс', '알렉스', '알렉스'), 'f': ('Стелла', '�
 FIX = {'Айгерім': ('F', '+6%', '+6%'), 'Мадина': ('F', '-3%', '0%'), 'Дәурен': ('M', '-5%', '-3%'), 'Ержан': ('M', '+3%', '+2%')}
 OLD_F = ('할머니', '아주머니', '이모', '어머니'); OLD_M = ('아저씨', '할아버지', '삼촌', '아버지')
 FEM = set('Камила Аяулым Гүлнар Дана Айдана Әсел Ұлжан Айгүл Ерке Сәуле Әлия Алуа Томирис Жанель Аружан Асель Дина Сабина Гүлім Жанар Ботагөз Айсұлу Ләйла Арай'.split())
+OLD_NAMES_M = set()   # genders 없는 옛 편의 남자 이름을 여기에
 YOUNG_F = ('점원', '접수원', '약사', '계산원', '매표원', '선생님', '직원')
 EMO = {'excited': ('+6%', '+8%'), 'surprised': ('+8%', '+5%'), 'happy': ('+4%', '+4%'), 'teasing': ('+3%', '+3%'), 'angry': ('+2%', '+6%'),
        'sad': ('-5%', '-8%'), 'worried': ('-3%', '-4%'), 'tired': ('-6%', '-10%'), 'shy': ('+2%', '-5%')}
 W = ['npx', '-y', 'wrangler@4']; MF = f'{R}/data/tts/audio_kk.json'
 
 
-def voice(name, g):
-    """(azure 목소리, 높낮이, 빠르기, 이름표)"""
+def voice(name, g, sex=None):
+    """(azure 목소리, 높낮이, 빠르기, 이름표). sex = 편 파일의 genders 값(male·female) — 있으면 이름 표보다 먼저 따른다(12-25: 표에 없는 여자 이름이 남자 목소리로 나가던 것)."""
+    if sex in ('male', 'female') and name != '{name}' and name not in FIX:
+        old = any(k in name for k in OLD_F + OLD_M)
+        s, p, r = ('F', '-9%', '-8%') if sex == 'female' and old else ('M', '-10%', '-6%') if old else ('F', '+2%', '0%') if sex == 'female' else ('M', '-2%', '0%')
+        return ('kk-KZ-AigulNeural' if s == 'F' else 'kk-KZ-DauletNeural', p, r, name)
     if name == '{name}':   # 학습자(A) — 남성판 Алекс · 여성판 Стелла
         return ('kk-KZ-DauletNeural', '0%', '0%', 'am') if g == 'm' else ('kk-KZ-AigulNeural', '0%', '0%', 'af')
     if name in FIX:
@@ -36,8 +41,10 @@ def voice(name, g):
         s, p, r = 'F', '+2%', '0%'
     elif any(k in name for k in YOUNG_F):
         s, p, r = 'F', '+2%', '0%'
-    else:
+    elif sex == 'male' or name in OLD_NAMES_M:
         s, p, r = 'M', '-2%', '0%'
+    else:   # 12-25 uk: 성별을 모르는 이름을 남자로 넘기지 않고 멈춘다 — 편 파일에 genders 를 넣거나 아래 표에 더할 것
+        sys.exit(f'성별을 모르는 이름: {name} — 편 파일 genders 또는 azure_pack.py 표에 넣을 것')
     return ('kk-KZ-AigulNeural' if s == 'F' else 'kk-KZ-DauletNeural', p, r, name)
 
 
@@ -72,12 +79,15 @@ def synth(text, v, emo, out):
 def rows(ep, tmp):
     d = L0[ep] if ep in L0 else json.load(open(EP[ep], encoding='utf-8')); out = []
     for t in d['turns']:
-        nm = d['speakers'].get(t['speaker'], '')
         for g in 'mf':
+            # 여자 학습자판은 상대가 다를 수 있다(speakers_f·genders_f) — 없으면 남자 학습자판과 같다
+            sp = {**d['speakers'], **(d.get('speakers_f') or {})} if g == 'f' else d['speakers']
+            gd = {**(d.get('genders') or {}), **(d.get('genders_f') or {})} if g == 'f' else (d.get('genders') or {})
+            nm = sp.get(t['speaker'], '')
             n = NAME[g]; text = t['tl'].replace('{name}', n[0])
             if not ''.join(c for c in text if c.isalpha()):
                 continue
-            v = voice(nm, g); f = f"{tmp}/{ep}_{t['num']:02d}_{g}.mp4"
+            v = voice(nm, g, gd.get(t['speaker'])); f = f"{tmp}/{ep}_{t['num']:02d}_{g}.mp4"
             out.append(dict(turn=t['num'], voice=g, speaker=v[3], emotion=t.get('emotion', ''), key=f"audio/kk/{ep}/{t['num']:02d}_{g}.mp4",
                             text=text, reading='', rd=t.get('rd', '').replace('{name}', n[1]), ko=t['ko'].replace('{name}', n[2]), f=f, v=v))
     return out
