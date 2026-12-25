@@ -243,3 +243,5 @@
 - 전 앱 공용 화면 문구 번역표 반영 끝(`app/tools/i18n/apply_menu.py`, 서버 원고 rev 14, `~/talkverse/MENU_DONE.tsv` ff0ca5f).
 - 뜻풀이(원문 2,481건) 번역 끝: en ja zh-Hant vi th id ms fil my km hi lo → `app/data/i18n/content_tr/<코드>/`. 원어민 검수 없음.
 - **남은 것(사용자 uk 창 「지금 에이전트만 마무리하고 추가 작업은 중지」 — 사용자가 다시 말할 때)**: uz mn es pt de fr it nl 번역(조각은 `python3 tools/i18n/chunk_content.py make <코드>`, 지침 `data/i18n/TRANSLATE_CONTENT_BRIEF.md`, 끝나면 `merge <코드>`) → `tools/i18n/pack_content.py --upload`(뜻풀이는 아직 서버에 올리지 않음 — 앱에는 예전 영어 묶음만) → 빌드·Zealot → `~/talkverse/TR_DONE.tsv` 한 줄 + uk 알림.
+- 12-25 kk 문법 세션(Azure, 사용자 「무료 요금제 맞음, 돌려」): 회화 음성 33편 올림(없던 l2_sh_08~21·tv_01~10 + 재녹음 목록의 편 통째로), 서버 목록 121편 2,748줄. 도구가 genders·speakers_f 를 따르고 모르는 이름이면 멈춤. 귀로 듣지 않음.
+- 12-25 확인(카자흐어 세션): 서버 음성 목록과 서버 원고 rev 26 대조 — 지금 원고 1,508줄(회화 51편 1,108 + 자주 쓰는 문장 400) 모두 녹음 있음·글 같음, 빠진 줄 0. 여자 학습자판에서 상대가 바뀌는 14편 80줄은 음높이로도 남자 목소리. 어긋난 것은 l1_sh_16 가게 주인 Бақыт(여자)이 남자 목소리로 녹음된 4줄(두 판 8파일) → `~/talkverse/READY/rerecord/kk.tsv`. 나머지 1,240줄은 앱에서 뺀 옛 60편 녹음(앱이 쓰지 않음). 귀로 듣지 않음.
