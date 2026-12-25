@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../data/db/app_database.dart';
 import '../data/kk_affixes.dart';
+import '../data/word_renames.dart';
 import '../main.dart';
 import 'dialogue_service.dart';
 
@@ -32,7 +33,8 @@ List<String> lemmaCandidates(String w) {
     final st = s.substring(0, s.length - f.length);
     out.addAll([st, '$stу']); // 카자흐어 사전형 = 어간 + у(бар → бару)
   }
-  return out;
+  // 어간+у 로 만든 옛 꼴(тапу)·카드에서 뺀 꼴(көр)은 사전 꼴(табу·көру)로 찾는다.
+  return [for (final c in out) currentWord(c)];
 }
 
 Future<List<LemmaHit>> lemmasForTurn(DialogueTurn t) async {
@@ -42,7 +44,7 @@ Future<List<LemmaHit>> lemmasForTurn(DialogueTurn t) async {
   for (var i = 0; i < surfaces.length; i++) {
     final s = surfaces[i];
     if (s.length < 2) continue;
-    cands[s] = given.isNotEmpty ? [given[i].$2.toLowerCase(), s.toLowerCase()] : lemmaCandidates(s);
+    cands[s] = given.isNotEmpty ? [currentWord(given[i].$2.toLowerCase()), currentWord(s.toLowerCase())] : lemmaCandidates(s);
   }
   if (cands.isEmpty) return const [];
   final all = {for (final l in cands.values) ...l}.toList();
@@ -71,7 +73,7 @@ Future<List<LemmaHit>> lemmasForTurn(DialogueTurn t) async {
 
 /// 문장의 낱말 → 단어장 항목(기능어 포함) — 회화 문장 탭(`SelectableKkText`)용.
 Future<Map<String, WordRow>> wordsInText(String text, {List<(String, String, String)> lemmas = const []}) async {
-  final given = {for (final l in lemmas) l.$1: l.$2.toLowerCase()};
+  final given = {for (final l in lemmas) l.$1: currentWord(l.$2.toLowerCase())};
   final cands = <String, List<String>>{
     for (final s in splitWords(text))
       if (s.length >= 2) s: [if (given[s] != null) given[s]!, ...lemmaCandidates(s)],

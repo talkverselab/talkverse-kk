@@ -20,7 +20,7 @@ void main() {
     await SeedLoader(appDb).seedWordsOnly();
   });
 
-  test('word list is seeded (2026-11-22: 1,190 words)', () async {
+  test('word list is seeded (2026-12-26: 1,182 words)', () async {
     final rows = await appDb.select(appDb.words).get();
     expect(rows.length, greaterThan(1000));
   });

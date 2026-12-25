@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../word_renames.dart';
 import 'app_database.dart';
 
 class SeedLoader {
@@ -27,6 +28,11 @@ class SeedLoader {
       await db.delete(db.verbs).go();
       await _seedWords();
       await _seedVerbs();
+      // 동사 기록은 원형 글자로 적혀 있다 — 철자를 고친 동사는 새 글자로 잇는다.
+      for (final MapEntry(key: from, value: to) in kWordRespelled.entries) {
+        await db.customUpdate('UPDATE OR IGNORE verb_progress SET infinitive = ? WHERE infinitive = ?',
+            variables: [Variable(to), Variable(from)], updates: {db.verbProgress});
+      }
       await _seedTurns();
     });
     await prefs.setInt(_kDbVersion, bundled);

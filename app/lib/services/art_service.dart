@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/word_renames.dart';
 import 'content_sync.dart';
 import 'learner_prefs.dart';
 
@@ -161,7 +162,8 @@ class ArtService {
         final key = m['key_512'] as String? ?? m['key_1024'] as String?;
         if (key == null) continue;
         final w = m['word'] as String?;
-        if (w != null && w.isNotEmpty) _byWord[w] = key;
+        if (kWordMerged.containsKey(w)) continue; // 카드에서 뺀 낱말(көр = 무덤 그림)이 문장에 걸리지 않게
+        if (w != null && w.isNotEmpty) _byWord[kWordRespelled[w] ?? w] = key; // 서버 목록은 옛 철자
         final r = m['rank'];
         final rank = r is int ? r : (r is String ? int.tryParse(r) : null);
         if (rank != null) {

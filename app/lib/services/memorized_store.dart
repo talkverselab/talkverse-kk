@@ -2,6 +2,8 @@ import '../core/embed_env.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/word_renames.dart';
+
 /// 외우기 모드: 전체 보기 / 카자흐어·독음 가림 / 뜻 가림.
 enum StudyMode { all, hideTx, hideKo }
 
@@ -16,7 +18,7 @@ class MemorizedStore {
   static Future<void> load() async {
     if (_loaded) return;
     final p = await SharedPreferences.getInstance();
-    _set.addAll(p.getStringList(_key) ?? const []);
+    _set.addAll((p.getStringList(_key) ?? const <String>[]).map(currentWord)); // 철자를 고친 낱말도 외운 표시가 남게
     _loaded = true;
     version.value++;
   }
