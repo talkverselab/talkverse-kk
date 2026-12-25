@@ -106,7 +106,7 @@ rank,word,reading,ko,en,pos,level,picturable
 130,салу,살루,넣다/짓다,put,verb,R3,N
 131,ең,옝,가장,most,adv,R3,N
 132,жіберу,지베루,보내다,send,verb,R3,N
-133,қарау,카라우,보다,look,verb,R3,Y
+133,қарау,카라우,바라보다,look,verb,R3,Y
 134,міне,미네,"자, 여기",here,interj,R3,N
 135,сендер,센데르,너희,you,pron,R3,N
 136,әлем,앨렘,세계,world,noun,R3,Y
@@ -161,7 +161,7 @@ rank,word,reading,ko,en,pos,level,picturable
 185,ойнау,오이나우,놀다,play,verb,R4,Y
 186,сыну,스누,부러지다,break,verb,R4,N
 187,өлу,욀루,죽다,die,verb,R4,N
-188,ат,아트,말/이름,horse,noun,R4,Y
+188,ат,아트,말(동물)/이름,horse,noun,R4,Y
 189,жігіт,지기트,청년,young man,noun,R4,Y
 190,қашу,카슈,도망치다,flee,verb,R4,Y
 191,құтқару,쿠트카루,구하다,save,verb,R4,N
@@ -241,7 +241,7 @@ rank,word,reading,ko,en,pos,level,picturable
 272,эй,에이,이봐,hey,interj,R4,N
 273,айдаһар,아이다하르,용,dragon,noun,R4,Y
 274,қап,캅,자루,sack,noun,R4,Y
-275,ара,아라,사이/벌,between,noun,R4,N
+275,ара,아라,사이/벌(곤충),between,noun,R4,N
 276,сонымен,소느멘,그래서,so,adv,R4,N
 277,қайта,카이타,다시,again,adv,R4,N
 278,арт,아르트,뒤,back,noun,R4,N
@@ -290,7 +290,7 @@ rank,word,reading,ko,en,pos,level,picturable
 326,апару,아파루,데려가다,take,verb,R4,N
 327,оқу,오쿠,읽다/공부하다,read,verb,R4,Y
 328,байқау,바이카우,알아차리다,notice,verb,R4,N
-329,көлік,쾰릭,차,car,noun,R4,Y
+329,көлік,쾰릭,차(탈것),car,noun,R4,Y
 330,еш,예시,아무,any,det,R4,N
 331,өйткені,외이트케니,왜냐하면,because,conj,R4,N
 332,түсіру,튀시루,내리다/찍다,lower,verb,R4,N
@@ -538,7 +538,7 @@ rank,word,reading,ko,en,pos,level,picturable
 625,белбеу,벨베우,허리띠,belt,noun,R5,Y
 626,киім,키임,옷,clothes,noun,R5,Y
 627,жаттығу,자트트구,연습/운동,exercise,noun,R5,Y
-629,шай,샤이,차,tea,noun,R5,Y
+629,шай,샤이,차(마시는),tea,noun,R5,Y
 630,арқа,아르카,등,back,noun,R5,Y
 631,ағаш,아가시,나무,tree,noun,R5,Y
 632,кейде,케이데,가끔,sometimes,adv,R5,N
@@ -762,10 +762,10 @@ rank,word,reading,ko,en,pos,level,picturable
 895,тездету,테즈데투,서두르게 하다,speed up,verb,R5,N
 896,күмән,퀴맨,의심,doubt,noun,R5,N
 897,дым,듬,전혀/아무것도,nothing,adv,R5,N
-899,шалу,샬루,걸다/치다,trip,verb,R5,N
+899,шалу,샬루,발을 걸다/치다,trip,verb,R5,N
 900,тигізу,티기주,닿게 하다/때리다,touch,verb,R5,N
 902,басқаша,바스카샤,다르게,differently,adv,R5,N
-903,алтын,알튼,금,gold,noun,R5,Y
+903,алтын,알튼,금(귀금속),gold,noun,R5,Y
 904,қонақ,코낙,손님,guest,noun,R5,Y
 905,аттану,아트타누,출발하다,set off,verb,R5,N
 906,әбден,앱덴,완전히,completely,adv,R5,N
