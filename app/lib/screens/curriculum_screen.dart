@@ -329,7 +329,7 @@ class _CurriculumScreenState extends State<CurriculumScreen> with ScriptReload {
         const SizedBox(height: 12),
         _card(
           onTap: () => _setLevel(_svc.nextLevel(lv)!),
-          child: Text(trf('{0} 편을 모두 통과했어요 → {1} 로', [_svc.title(lv), _svc.title(_svc.nextLevel(lv)!)]), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.matcha)),
+          child: Text(trf('{0} 편을 모두 통과했어요 → {1} 로', [tr(_svc.title(lv)), tr(_svc.title(_svc.nextLevel(lv)!))]), style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.matcha)),
         ),
       ],
     ];

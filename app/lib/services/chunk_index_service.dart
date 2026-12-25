@@ -3,6 +3,7 @@ import '../screens/episode_screen.dart';
 import '../screens/grammar_lesson_screen.dart';
 import 'speak_match.dart';
 import '../core/l10n.dart';
+import '../core/ui_lang.dart';
 
 /// 검색 대상 문장 — 회화 턴 + 문법 예문.
 class IndexedSentence {
@@ -45,7 +46,7 @@ class ChunkIndexService {
         t.es,
         t.rd ?? '',
         t.ko ?? '',
-        trf('회화 · {0}', [titles['${t.level}/${t.episodeId}'] ?? t.level]),
+        trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
       ));
     }
@@ -55,7 +56,7 @@ class ChunkIndexService {
           final tl = '${ex['tl'] ?? ''}';
           if (tl.isEmpty) continue;
           _add(IndexedSentence(tl, '${ex['rd'] ?? ''}', '${ex['ko'] ?? ''}',
-              trf('문법 · {0}', [l.title]), 'female'));
+              trf('문법 · {0}', [tr(l.title)]), 'female'));
         }
       }
     }
@@ -108,8 +109,10 @@ class ChunkIndexService {
       ];
       return hits.isEmpty ? const [] : [ChunkHit(q, hits)];
     }
+    // 한국어가 아닌 화면 언어 — 화면에 보이는 뜻에서도 찾는다(uk 12-26). 대상어 청크 뒤에 붙인다.
+    final byMeaning = meaningHits(_all, q);
     final nq = _norm(q);
-    if (nq.isEmpty) return const [];
+    if (nq.isEmpty) return byMeaning;
     final keys = _index.keys.where((k) => k.contains(nq)).toList()
       ..sort((a, b) {
         final ea = a == nq ? 0 : (a.startsWith(nq) ? 1 : 2);
@@ -121,6 +124,15 @@ class ChunkIndexService {
     return [
       for (final k in keys.take(40))
         ChunkHit(_display(k), [for (final i in _index[k]!) _all[i]]),
+      ...byMeaning,
     ];
+  }
+
+  /// 고른 화면 언어로 옮긴 뜻에 [query] 가 든 문장(한국어 화면은 위에서 한글로 찾으므로 비어 있다).
+  static List<ChunkHit> meaningHits(List<IndexedSentence> all, String query) {
+    if (UiLang.code == 'ko') return const [];
+    final q = query.trim().toLowerCase();
+    final hits = [for (final s in all) if (UiLang.tr(s.ko).toLowerCase().contains(q)) s];
+    return hits.isEmpty ? const [] : [ChunkHit(query.trim(), hits)];
   }
 }

@@ -45,7 +45,7 @@ class AffixBlock extends StatelessWidget {
             margin: const EdgeInsets.only(top: 3),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
             decoration: BoxDecoration(border: Border.all(color: c, width: 1.2), borderRadius: BorderRadius.circular(8)),
-            child: Text(hit.affix.ko.split(' / ').first, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c)),
+            child: Text(tr(hit.affix.ko).split(' / ').first, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c)),
           ),
       ]),
     );
@@ -90,7 +90,7 @@ class AffixSheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(border: Border.all(color: c, width: 1.4), borderRadius: BorderRadius.circular(10)),
-              child: Text(trf('한국어로는 {0}', [affix.ko]), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c)),
+              child: Text(trf('한국어로는 {0}', [tr(affix.ko)]), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c)),
             ),
             const SizedBox(height: 8),
             Text(affix.rule, style: const TextStyle(fontSize: 13.5, color: AppColors.sumiLight, height: 1.45)),

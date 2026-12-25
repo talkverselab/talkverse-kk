@@ -99,7 +99,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   Widget build(BuildContext context) {
     final q = _query.trim().toLowerCase();
     final filtered = [..._words, if (_withConv) ..._conv]
-        .where((w) => (_filter == 'ALL' || w.region == _filter || (_filter == 'L0' && (w.region == 'R1' || w.region == 'R2'))) && (q.isEmpty || w.word.toLowerCase().contains(q) || w.ko.contains(q)))
+        .where((w) => (_filter == 'ALL' || w.region == _filter || (_filter == 'L0' && (w.region == 'R1' || w.region == 'R2'))) && (q.isEmpty || w.word.toLowerCase().contains(q) || w.ko.contains(q) || UiLang.trWord(w.word, w.ko).toLowerCase().contains(q)))
         .toList();
     final units = <List<_Entry>>[
       for (var i = 0; i < filtered.length; i += kUnit) filtered.sublist(i, (i + kUnit).clamp(0, filtered.length)),

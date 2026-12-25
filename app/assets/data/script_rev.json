@@ -26,7 +26,7 @@
 "dialogues/R1/love/l1_sh_20.json": "05a4feae9aa1",
 "dialogues/R1/survival/l1_sh_01.json": "b7a48b1b9e7b",
 "dialogues/R1/survival/l1_sh_02.json": "ec1b93842c4c",
-"dialogues/R1/survival/l1_sh_03.json": "bd9cc2b18131",
+"dialogues/R1/survival/l1_sh_03.json": "3b1e2ce35e23",
 "dialogues/R1/survival/l1_sh_04.json": "9541427203e5",
 "dialogues/R1/survival/l1_sh_05.json": "7773c2808695",
 "dialogues/R1/survival/l1_sh_06.json": "dd17075f7594",
@@ -38,11 +38,11 @@
 "dialogues/R2/friends/l2_sh_15.json": "0cdaa78b4783",
 "dialogues/R2/friends/l2_sh_16.json": "b0c575c4c12f",
 "dialogues/R2/life/l2_sh_20.json": "27bce0c545db",
-"dialogues/R2/life/l2_sh_21.json": "f7c61faf6c12",
+"dialogues/R2/life/l2_sh_21.json": "5e60995646fb",
 "dialogues/R2/love/l2_sh_01.json": "20d42bd22f1d",
 "dialogues/R2/love/l2_sh_02.json": "0e4e8a87c505",
 "dialogues/R2/love/l2_sh_03.json": "a7f823816b74",
-"dialogues/R2/love/l2_sh_04.json": "afa0974f17b2",
+"dialogues/R2/love/l2_sh_04.json": "388d7dcb1618",
 "dialogues/R2/love/l2_sh_05.json": "6fa2495ace60",
 "dialogues/R2/love/l2_sh_06.json": "3d011daaf45a",
 "dialogues/R2/love/l2_sh_07.json": "d782c21e1055",
@@ -77,5 +77,5 @@
 "vocab/travel_expressions.json": "3a63d2109bbc",
 "vocab/travel_words.json": "ddfa807b68c4"
 },
-"rev": 33
+"rev": 34
 }

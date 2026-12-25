@@ -168,7 +168,7 @@ class _CardText extends StatelessWidget {
                 Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.4)),
                 const SizedBox(height: 12),
                 LemmaChips(turn: t),
-                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${t.note}', style: const TextStyle(fontSize: 12, color: AppColors.beniDeep, height: 1.4))],
+                if (t.note.isNotEmpty) ...[const SizedBox(height: 10), Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 12, color: AppColors.beniDeep, height: 1.4))],
               ]),
             )
           : Center(
