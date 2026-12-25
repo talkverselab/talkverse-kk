@@ -78,8 +78,7 @@ class ContentSync {
 
   Future<bool> _fetchManifests(SharedPreferences prefs) async {
     try {
-      final w = await _get(wordsManifestUrl);
-      final s = await _get(sceneManifestUrl);
+      final (w, s) = await (_get(wordsManifestUrl), _get(sceneManifestUrl)).wait; // 함께 받는다(차례로 받으면 그만큼 시작이 늦다)
       if (w == null || s == null) return false;
       _wanted.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
@@ -219,7 +218,7 @@ class ContentSync {
       req.headers.set(HttpHeaders.userAgentHeader, 'talkverse-kk/0.1');
       final res = await req.close().timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
-      return await res.transform(utf8.decoder).join();
+      return await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 20));
     } finally {
       client.close(force: true);
     }

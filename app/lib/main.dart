@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart' hide Text;
 import 'core/tr_text.dart';
 import 'package:flutter/services.dart';
@@ -41,7 +42,12 @@ final appMessenger = GlobalKey<ScaffoldMessengerState>();
 
 class GermanUniverseApp extends StatelessWidget {
   final bool syncFirst;
-  const GermanUniverseApp({super.key, this.syncFirst = false});
+
+  /// 켤 때 할 일의 결과(null = 하는 중 → 시작 화면). 없으면 [syncFirst] 를 그대로 쓴다.
+  final ValueListenable<bool?>? startup;
+  const GermanUniverseApp({super.key, this.syncFirst = false, this.startup});
+
+  static Widget _open(bool sync) => sync && !SyncScreen.passed ? const SyncScreen(next: FirstLangGate()) : const FirstLangGate();
 
   @override
   Widget build(BuildContext context) {
@@ -83,10 +89,28 @@ class GermanUniverseApp extends StatelessWidget {
           return body;
         },
         // 첫 실행 = 그림 내려받기 → 화면 언어 → 홈(전 언어 공통 12-08). 언어를 먼저 고르면 내려받기를 건너뛰는 일이 있었다(12-25).
-        home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: FirstLangGate()) : const FirstLangGate(),
+        home: startup == null
+            ? _open(syncFirst)
+            : ValueListenableBuilder<bool?>(valueListenable: startup!, builder: (_, sync, _) => sync == null ? const StartingScreen() : _open(sync)),
       ),
     );
   }
+}
+
+/// 켤 때 할 일을 하는 동안 바로 보이는 시작 화면 — 언어 이름과 도는 표시만.
+class StartingScreen extends StatelessWidget {
+  const StartingScreen({super.key});
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+        backgroundColor: AppColors.washi,
+        body: Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text('Қазақша', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+            SizedBox(height: 24),
+            SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.muted)),
+          ]),
+        ),
+      );
 }
 
 /// 화면 언어를 아직 안 골랐으면 고르기(처음 한 번), 골랐으면 홈.

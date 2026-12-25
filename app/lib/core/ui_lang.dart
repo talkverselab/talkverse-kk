@@ -98,11 +98,17 @@ class UiLang {
 
   static Future<void> _load() => _load0();
 
+  /// 서버 원고를 새로 받은 뒤 화면 문구 묶음을 다시 읽는다.
+  static Future<void> reload() => _load0(fetch: false);
+
   static Future<void> _load0({bool fetch = true}) async {
-    _memo.clear();
-    _s = const {};
-    _t = const [];
-    if (code == 'ko') return;
+    final code = UiLang.code; // 읽는 사이에 언어를 바꾸면 아래에서 버린다
+    if (code == 'ko') {
+      _memo.clear();
+      _s = const {};
+      _t = const [];
+      return;
+    }
     final s = <String, String>{};
     final w = <String, String>{};
     final t = <(RegExp, String)>[];
@@ -119,7 +125,6 @@ class UiLang {
         }
       } catch (_) {}
     }
-    _content = content;
     // 화면 문구 묶음은 맨 마지막 — 같은 말(학교·공원 등 지도 이름표)이 뜻풀이와 겹치면 화면 문구가 이긴다(uk 12-13, es 3c0ef01)
     try {
       texts.add(await ScriptSync.instance.load('i18n/$code.json'));
@@ -148,6 +153,9 @@ class UiLang {
         }
       } catch (_) {/* 묶음이 없으면 한국어 그대로 */}
     }
+    if (code != UiLang.code) return;
+    _memo.clear();
+    _content = content;
     _s = s;
     _w = w;
     _t = t;

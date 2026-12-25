@@ -21,7 +21,9 @@ import 'services/learner_prefs.dart';
 
 /// 임베드 약속(~/talkverse/talkverse-app/EMBED_GUIDE.md, 2026-11-09) — 단독 앱 main() 과 통합 앱이 같은 두 함수를 쓴다.
 /// 통합 앱: `await embedInit(embedded: true); … embedApp(onSwitchLanguage: …)`. 단독: main.dart.
-bool _syncFirst = false;
+
+/// 켤 때 할 일(낱말 채우기·서버 원고·그림 목록)의 결과 — null 이면 아직 하는 중(시작 화면), 끝나면 내려받기 화면을 띄울지.
+final ValueNotifier<bool?> _startup = ValueNotifier(null);
 Future<void>? _init;
 
 /// 가격표 = ~/talkverse/PRICING.md(사용자 확정 2026-11-09) — 앱 할인가(출시 기념 30%)·앱 정가(취소선). 스토어 등록 목록 docs/STORE_PRODUCTS.md
@@ -42,7 +44,6 @@ Future<void> _embedInit(bool embedded) async {
   Embed.embedded = embedded;
   if (!embedded) await migrateStorage(); // 단독 앱만 옛 저장 이름에서 한 번 옮긴다
   appDb = AppDatabase();
-  await SeedLoader(appDb).seedIfNeeded();
   Usage.init().ignore(); // 화면 열람 기록(환불 규정의 열람률) — 실패해도 앱에는 영향 없음
   await KoReadingPrefs.load();
   await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다(ScriptSync 를 먼저 읽을 필요는 없음: 없으면 앱 안 묶음)
@@ -50,23 +51,50 @@ Future<void> _embedInit(bool embedded) async {
   await AchievementService.instance.load(); // 성과(편 완주·그림 카드)
   Account.load(); // Talkverse ID — 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)
   Purchase.configure(Embed.code, plans);
+  _startupWork().then((v) => _startup.value = v); // 기다리지 않는다 — 첫 화면을 먼저 그린다(12-25, 전에는 25초까지 로고에 멈춤)
+}
+
+/// 시간이 걸리는 시작 일 — 화면을 그린 뒤 셋을 함께 한다. 하나가 실패해도 앱은 열린다.
+Future<bool> _startupWork() async {
+  Future<void> seed() async {
+    try {
+      await SeedLoader(appDb).seedIfNeeded();
+    } catch (e) {
+      debugPrint('SeedLoader: $e');
+    }
+  }
+
   // 회화 원고는 켤 때마다 무조건 서버 판을 확인해 받는다 — 그림·음성 내려받기와 따로(일본어앱 빌드 114, 사용자 지시 2026-11-17).
-  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록을 다시 읽는다).
-  try {
-    await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
-  } catch (_) {}
-  // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(사용자 지시 2026-11-04)
-  final view = WidgetsBinding.instance.platformDispatcher.views.first;
-  final shortest = view.physicalSize.shortestSide / view.devicePixelRatio;
-  try {
-    _syncFirst = await ContentSync.instance.init(large: shortest >= 600).timeout(const Duration(seconds: 10));
-  } catch (_) {}
+  // 느린 망에서는 startupWait 까지만 기다리고 앱을 연다(받기는 뒤에서 이어지고, 끝나면 회화 목록·번역 묶음을 다시 읽는다).
+  Future<void> script() async {
+    final all = ScriptSync.instance.refresh().then((changed) async {
+      if (changed) await UiLang.reload();
+    });
+    try {
+      await all.timeout(ScriptSync.startupWait);
+    } catch (_) {}
+  }
+
+  // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(사용자 지시 2026-11-04).
+  // 처음 켤 때는 내려받기 화면을 띄울지 알아야 하므로 10초까지, 쓰던 사람은 3초까지만 기다린다.
+  Future<bool> art() async {
+    try {
+      final view = WidgetsBinding.instance.platformDispatcher.views.first;
+      final shortest = view.physicalSize.shortestSide / view.devicePixelRatio;
+      return await ContentSync.instance.init(large: shortest >= 600).timeout(Duration(seconds: UiLang.chosen ? 3 : 10));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  final (_, _, syncFirst) = await (seed(), script(), art()).wait;
+  return syncFirst;
 }
 
 /// runApp 에 넘기는 위젯(MaterialApp). onSwitchLanguage 가 있으면 프로필 설정 맨 위에 「다른 언어 배우기」.
 Widget embedApp({VoidCallback? onSwitchLanguage}) {
   Embed.onSwitchLanguage = onSwitchLanguage;
-  return GermanUniverseApp(syncFirst: _syncFirst);
+  return GermanUniverseApp(startup: _startup);
 }
 
 /// 설계 문서 이름(init/app)으로도 부를 수 있게.
