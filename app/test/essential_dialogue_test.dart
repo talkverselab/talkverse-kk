@@ -8,8 +8,8 @@ import 'package:kk_app/services/dialogue_service.dart';
 void main() {
   final files = Directory('assets/data/dialogues/R1').listSync(recursive: true).whereType<File>().where((f) => f.path.contains('/tv_')).toList();
 
-  test('필수 5편 — series·무료·14줄 안팎·대사와 독음', () {
-    expect(files.length, 5);
+  test('필수 편(10) — series·무료·14줄 안팎·대사와 독음', () {
+    expect(files.length, 10);
     for (final f in files) {
       final d = Dialogue.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
       expect(d.series, '토크버스 필수 회화');

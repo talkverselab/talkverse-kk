@@ -21,7 +21,7 @@ for f in sorted(glob.glob(f'{R}/data/newdlg/TV/tv_*.json')):
     e = json.load(open(f, encoding='utf-8'))
     rd = lambda s: re.sub(r'\s+', ' ', transliterate(s.replace('{name}', '@'))).replace('@', '{name}').strip()
     d = {'id': e['id'], 'region': 'R1', 'island': e['island'], 'kind': 'chat', 'domain': [e['island']], 'title': e['title'], 'emoji': e['emoji'],
-         'scene': e['scene'], 'speakers': {'A': '{name}', 'B': e['b']}, 'register': 'mixed', 'flags': [], 'series': e.get('series', ''), 'free': True,
+         'scene': e['scene'], 'speakers': e.get('speakers') or {'A': '{name}', 'B': e['b']}, 'register': 'mixed', 'flags': [], 'series': e.get('series', ''), 'free': True,
          'expressions': [], 'exprs': [],
          'turns': [{'num': n, 'speaker': t['s'], 'tl': t['kk'], 'rd': rd(t['kk']), 'ko': t['ko'], 'note': '', 'tags': [], 'new': [], 'emotion': emotion(t['kk'])}
                    for n, t in enumerate(e['turns'], 1)]}

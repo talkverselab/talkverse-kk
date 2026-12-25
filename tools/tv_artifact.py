@@ -56,7 +56,7 @@ h2{{font-family:var(--display);font-size:1.6rem;margin:2px 0 0;text-wrap:balance
 .bar{{display:flex;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);background:var(--card)}}
 button{{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer}}
 </style></head><body>
-<div class="top"><h1>카자흐어 필수 회화<small>{len(eps)}편 · 원고 검토용 · 제미나이 검수 전</small></h1><nav>{"".join(nav)}</nav></div>
+<div class="top"><h1>카자흐어 필수 회화<small>{len(eps)}편 · 원고 검토용 · 제미나이 검수 끝(12-25)</small></h1><nav>{"".join(nav)}</nav></div>
 <main class="deck" id="deck">{"".join(secs)}</main>
 <div class="bar"><button id="prev" type="button">← 앞 편</button><button id="next" type="button">다음 편 →</button></div>
 <script>

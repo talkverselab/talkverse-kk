@@ -16,6 +16,16 @@
    "title": "L1 오늘 날씨 진짜 좋다"
   },
   {
+   "page": "conv/tv_08",
+   "tier": "free",
+   "title": "L1 나이 필수 다이얼로그 · 마음은 열여덟"
+  },
+  {
+   "page": "conv/tv_10",
+   "tier": "free",
+   "title": "L1 시제 필수 다이얼로그 2 · 말 타 봤어?"
+  },
+  {
    "page": "conv/l1_sh_07",
    "tier": "free",
    "title": "L1 지금 뭐 해"
@@ -48,12 +58,22 @@
   {
    "page": "conv/tv_02",
    "tier": "free",
-   "title": "L1 시간 읽기 필수 다이얼로그 · 금방 갈게!"
+   "title": "L1 시간 읽기 필수 다이얼로그 · 차 한 잔만!"
   },
   {
    "page": "conv/tv_03",
    "tier": "free",
-   "title": "L1 요일 필수 다이얼로그 · 월요일부터 시작!"
+   "title": "L1 요일 필수 다이얼로그 · 일요일엔 누가 요리해?"
+  },
+  {
+   "page": "conv/tv_06",
+   "tier": "free",
+   "title": "L1 가족 필수 다이얼로그 · 울고 있는 아이는 누구?"
+  },
+  {
+   "page": "conv/tv_09",
+   "tier": "free",
+   "title": "L1 시제 필수 다이얼로그 · 가고 있어!"
   },
   {
    "page": "conv/l1_sh_16",
@@ -73,17 +93,22 @@
   {
    "page": "conv/tv_01",
    "tier": "free",
-   "title": "L1 숫자 외우기 필수 다이얼로그 · 칠십칠이요, 칠십팔이요?"
+   "title": "L1 숫자 외우기 필수 다이얼로그 · 구십이야, 구십삼이야?"
   },
   {
    "page": "conv/tv_04",
    "tier": "free",
-   "title": "L1 돈 세기 필수 다이얼로그 · 오백 달러요?"
+   "title": "L1 돈 세기 필수 다이얼로그 · 맛보기만 천 텡게어치"
   },
   {
    "page": "conv/tv_05",
    "tier": "free",
-   "title": "L1 큰 숫자 필수 다이얼로그 · 사천만 텡게요?"
+   "title": "L1 큰 숫자 필수 다이얼로그 · 미래의 백만장자"
+  },
+  {
+   "page": "conv/tv_07",
+   "tier": "free",
+   "title": "L1 호칭 필수 다이얼로그 · 아주머니라니?!"
   },
   {
    "page": "conv/l1_sh_19",
