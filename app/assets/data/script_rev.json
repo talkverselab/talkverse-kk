@@ -68,7 +68,7 @@
 "i18n/my.json": "fda34a478f5c",
 "i18n/nl.json": "1aa8df7dbb93",
 "i18n/pt.json": "5e0d92596010",
-"i18n/th.json": "aae79caf6496",
+"i18n/th.json": "996670810333",
 "i18n/uz.json": "e7a6f29677dd",
 "i18n/vi.json": "53fbc3854b30",
 "i18n/zh-Hant.json": "265880517ad2",
@@ -77,5 +77,5 @@
 "vocab/travel_expressions.json": "3a63d2109bbc",
 "vocab/travel_words.json": "524d42abf6de"
 },
-"rev": 26
+"rev": 27
 }
