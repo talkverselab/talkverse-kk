@@ -2,8 +2,9 @@
 
 ## 2026-12-25 — 빌드 19 (안드로이드, Zealot)
 - 빌드 19 = 5ded808, https://apps.talkverse.uk/ABjlY/1540 (12-25 17:10). 담긴 것: 필수 회화 10편(원고 rev 25), 여자 학습자판 연애 상대, 첫 실행 순서, 안드로이드 구독 바꾸기. 기기에서 확인·실구매 시험은 안 함.
-- 남은 것: 아이폰 TestFlight(uk 가 알리면 같은 커밋으로, build_turn.sh 로 줄 서기) · PC 백업(PC 재개 뒤).
-- 기다리는 것(uk 가 차례를 알림): 녹음 `~/talkverse/READY/rerecord/kk.tsv` 96줄 · 새 그림 20장 `~/talkverse/READY/kk_culture_word_art_request_20261225.md`.
+- 아이폰 TestFlight 2612251820 올림(12-25 18:23, 앱 내용은 안드로이드 19 와 같음, 원고 rev 25). PC 백업은 PC 재개 뒤 — ipa 는 지웠으니 그때 필요하면 다시 만든다. `tools/ios_release.sh --no-backup` 더함.
+- **필수 회화 1편 전화번호(사용자 결정 「끝자리를 말하지 않게」) — 서버 rev 26**: 5·6·9·11·12줄과 제목(「육십일이야, 칠십일이야?」)·장면을 고침(Fable 초안, 제미나이 검수 `data/newdlg/TV/gemini_review_20261225_tv01_phone.txt` 에서 5줄 жіберейін 반영, 11줄 마침표 제안은 안 받음). 20개 언어 번역도 바꿈(원어민 확인 없음). 빌드 19·TestFlight 에 든 사본은 옛 대사지만 서버에서 새 대사를 받는다. 되돌릴 사본 `data/backup/server_script_rev25_20261225/`.
+- 기다리는 것(uk 가 차례를 알림): 녹음 `~/talkverse/READY/rerecord/kk.tsv` 101줄(tv_01 5줄 더함) · 새 그림 20장 `~/talkverse/READY/kk_culture_word_art_request_20261225.md`.
 
 > 공통 지침 `~/talkverse/LANG_APP_REPLICATE_PROMPT.md`. 이름·서명·배포 규칙은 `app/CLAUDE.md`.
 > **범위 = 소수언어(2026-11-08 사용자 결정, 몽골어와 같음)**: 절벽 단어 약 1,500, 회화 150편(R3 까지), 회화 흐름 Claude 초안 → Grok → Gemini 검수 → DB.
