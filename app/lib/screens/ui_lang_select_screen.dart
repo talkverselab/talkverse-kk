@@ -43,7 +43,8 @@ class _UiLangSelectScreenState extends State<UiLangSelectScreen> {
             // 아직 언어를 모르므로 두 말로 적는다
             const Text('언어를 골라 주세요', style: TextStyle(color: AppColors.tinta, fontSize: 22, fontWeight: FontWeight.w900)),
             const SizedBox(height: 4),
-            const Text('Choose your language', style: TextStyle(color: Colors.black54, fontSize: 15)),
+            // 기기 언어가 영어면 윗줄이 이미 영어라 겹친다(12-25)
+            if (UiLang.code != 'en') const Text('Choose your language', style: TextStyle(color: Colors.black54, fontSize: 15)),
             const SizedBox(height: 12),
             Expanded(
               child: ListView(
