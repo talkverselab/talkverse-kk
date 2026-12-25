@@ -128,7 +128,7 @@
 "같은": "igual",
 "갚을 때까지 매일 나한테 점심을 갖다 줘.": "Até devolver, você me traz o almoço todo dia.",
 "개": "cachorro",
-"개구리": "sapo",
+"개구리": "rã",
 "개인의/혼자": "pessoal · sozinho",
 "걔네 가 버렸어.": "Eles foram embora.",
 "걔네는 내 친구들이야.": "Eles são meus amigos.",
@@ -577,7 +577,7 @@
 "넌 그다음에 집에 어떻게 가려고?": "E depois como você vai para a sua casa?",
 "넌 뭐라고 대답했어?": "O que você respondeu?",
 "넌 편히 쉬어.": "Você descanse à vontade.",
-"넘기다/실현하다": "cumprir · realizar",
+"넘기다/실현하다": "ultrapassar · realizar",
 "넘다/고개": "ultrapassar · passo (de montanha)",
 "넘어뜨리다": "derrubar",
 "넣다/짓다": "pôr dentro / construir",
@@ -2697,5 +2697,9 @@
 "차(탈것)": "veículo",
 "금(귀금속)": "ouro",
 "발을 걸다/치다": "passar uma rasteira · bater",
-"바라보다": "olhar"
+"바라보다": "olhar",
+"~할 수 있다(보조)": "poder (auxiliar)",
+"기대어 놓다/받치다": "apoiar · escorar",
+"한낮/꿈": "meio-dia · sonho",
+"잘-자야(말 목살·엉덩이 고기)": "zhal-zhaya (carne do pescoço e da garupa do cavalo)"
 }

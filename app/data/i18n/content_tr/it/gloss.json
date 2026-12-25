@@ -2105,7 +2105,7 @@
 "작은 거라도 말해 봐.": "Dimmi almeno una cosa piccola.",
 "작은/어린": "piccolo / minore",
 "잔치/결혼식": "festa / matrimonio",
-"잘 가": "Ciao (a chi resta)",
+"잘 가": "Ciao (congedandosi)",
 "잘 가!": "Ciao! (a chi resta)",
 "잘 다녀와": "Buon viaggio",
 "잘 다녀와!": "Buon viaggio!",
@@ -2697,5 +2697,9 @@
 "차(탈것)": "auto",
 "금(귀금속)": "oro",
 "발을 걸다/치다": "fare lo sgambetto / colpire",
-"바라보다": "guardare"
+"바라보다": "guardare",
+"~할 수 있다(보조)": "potere ~ (ausiliare)",
+"기대어 놓다/받치다": "appoggiare / sostenere",
+"한낮/꿈": "mezzogiorno / sogno",
+"잘-자야(말 목살·엉덩이 고기)": "zhal-zhaya (carne del collo e della groppa di cavallo)"
 }

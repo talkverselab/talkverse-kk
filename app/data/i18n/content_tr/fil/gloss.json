@@ -1146,7 +1146,7 @@
 "봐 봐, 오늘 날씨 끝내준다!": "Tingnan mo, ang ganda ng panahon ngayon!",
 "봐/보라": "tingnan mo",
 "부러지다": "mabali",
-"부르다": "tumawag/umawit",
+"부르다": "tumawag",
 "부모": "magulang",
 "부모님께 인사 가는 날": "Araw ng pagharap sa mga magulang",
 "부분": "bahagi",
@@ -2176,7 +2176,7 @@
 "적": "kaaway",
 "적다": "kaunti",
 "전과 달리 이번 말은 진심이라고 강조할 때": "Kapag idinidiin na, di tulad dati, seryoso na ang sinasabi ngayon",
-"전달하다": "maghatid ng mensahe",
+"전달하다": "maghatid",
 "전설": "alamat",
 "전에": "dati",
 "전쟁": "digmaan",
@@ -2697,5 +2697,9 @@
 "차(탈것)": "sasakyan",
 "금(귀금속)": "ginto",
 "발을 걸다/치다": "mamatid/tumama",
-"바라보다": "tumingin"
+"바라보다": "tumingin",
+"~할 수 있다(보조)": "makaya (pantulong)",
+"기대어 놓다/받치다": "isandal/umalalay",
+"한낮/꿈": "tanghali/panaginip",
+"잘-자야(말 목살·엉덩이 고기)": "zhal-zhaya (karne ng leeg at pigi ng kabayo)"
 }

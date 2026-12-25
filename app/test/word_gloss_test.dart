@@ -20,7 +20,8 @@ void main() {
       final miss = [for (final r in rows) if ('${tr[r[3]] ?? ''}'.isEmpty || RegExp('[가-힣]').hasMatch('${tr[r[3]]}')) r[1]];
       expect(miss, isEmpty, reason: d.path);
       for (final e in fix.entries.where((e) => e.key != '_')) {
-        expect((e.value as Map)[d.path.split('/').last], isNotEmpty, reason: '${e.key} ${d.path}');
+        final v = (e.value as Map)[d.path.split('/').last]; // 그 언어만 다르게 쓰는 낱말은 일부 언어만 있다
+        expect(v == null || '$v'.trim().isNotEmpty, isTrue, reason: '${e.key} ${d.path}');
       }
     }
   });

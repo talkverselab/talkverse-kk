@@ -6,7 +6,7 @@ rank,word,reading,ko,en,pos,level,picturable
 19,бұл,불,이것,this,pron,R1,N
 20,е,예,이다(보조),be,aux,R1,N
 21,сен,센,너,you,pron,R1,N
-24,ал,알,해 보다(보조),try,aux,R1,N
+24,ал,알,~할 수 있다(보조),can,aux,R1,N
 25,не,네,무엇,what,pron,R1,N
 26,да,다,도/그리고,also,conj,R1,N
 28,деу,데우,말하다,say,verb,R1,N
@@ -419,7 +419,7 @@ rank,word,reading,ko,en,pos,level,picturable
 478,тезірек,테지렉,더 빨리,faster,adv,R5,N
 479,қайырлы,카이르르,좋은(인사),good,adj,R5,N
 480,сәл,샐,조금,a little,adv,R5,N
-481,түс,튀스,낮/꿈,noon/dream,noun,R5,N
+481,түс,튀스,한낮/꿈,noon/dream,noun,R5,N
 482,орта,오르타,가운데,middle,noun,R5,N
 483,жел,젤,바람,wind,noun,R5,Y
 484,сүру,쉬루,살다,live,verb,R5,N
@@ -1014,7 +1014,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1246,байлау,바일라우,묶다,tie,verb,R5,Y
 1248,өшу,외슈,꺼지다,go out,verb,R5,N
 1249,меніңше,메닝셰,내 생각에는,I think,adv,R5,N
-1251,сүйеу,쉬예우,기대다/받치다,lean,verb,R5,Y
+1251,сүйеу,쉬예우,기대어 놓다/받치다,lean,verb,R5,Y
 1252,мақтау,막타우,칭찬,praise,noun,R5,N
 1254,сақшы,삭시,경비원,guard,noun,R5,Y
 1256,айналым,아이날름,순환/유통,circulation,noun,R5,N

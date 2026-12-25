@@ -1104,7 +1104,7 @@
 "버스 타고 왔어.": "Aku datang naik bus.",
 "버스가 곧 와요.": "Busnya segera datang.",
 "버스에 앉아 있다고? 왜 그렇게 조용해?": "Kamu duduk di bus? Kok sepi sekali?",
-"번/차례": "kali/giliran",
+"번/차례": "kali",
 "번개": "petir",
 "번역": "terjemahan",
 "번역하다/뒤집다": "menerjemahkan/membalik",
@@ -1133,7 +1133,7 @@
 "보고 싶었어": "kangen",
 "보고 싶었어.": "Aku kangen kamu.",
 "보내다": "mengirim",
-"보내다/열다": "mengantarkan/menyelenggarakan",
+"보내다/열다": "menghabiskan (waktu)/menyelenggarakan",
 "보다": "melihat",
 "보여 주다": "memperlihatkan",
 "보이다": "terlihat",
@@ -2697,5 +2697,9 @@
 "차(탈것)": "kendaraan",
 "금(귀금속)": "emas",
 "발을 걸다/치다": "menjegal/memukul",
-"바라보다": "memandang"
+"바라보다": "memandang",
+"~할 수 있다(보조)": "bisa ~ (kata bantu)",
+"기대어 놓다/받치다": "menyandarkan/menopang",
+"한낮/꿈": "tengah hari/mimpi",
+"잘-자야(말 목살·엉덩이 고기)": "zhal-zhaya (daging tengkuk dan pantat kuda)"
 }
