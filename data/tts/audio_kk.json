@@ -17097,7 +17097,7 @@
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/01_m.mp4",
 "ms": 3900,
-"sha1": "59a98688c010641e6be5002a574e340d337f0dbb"
+"sha1": "55d3d76e7f8a8a95514ae4becb750eac143f9325"
 },
 {
 "turn": 1,
@@ -17106,7 +17106,7 @@
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/01_f.mp4",
 "ms": 4100,
-"sha1": "c2fe3366ba3de2603b82ab4a05b843d96f2cb437"
+"sha1": "13b6bd4a6023c84c79962f71c223f1d554233e49"
 },
 {
 "turn": 2,
@@ -17114,8 +17114,8 @@
 "speaker": "Бақыт",
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/02_m.mp4",
-"ms": 4900,
-"sha1": "b49571655d256a64e7669db5b8f1ab9c9d560546"
+"ms": 5100,
+"sha1": "3290d770fbbe8524ffe3b0bde6e18ab6fdb95cc4"
 },
 {
 "turn": 2,
@@ -17123,8 +17123,8 @@
 "speaker": "Бақыт",
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/02_f.mp4",
-"ms": 4900,
-"sha1": "53ec0f5fb88f08511132d11b7bbb6938316adbb6"
+"ms": 5100,
+"sha1": "c827095239acf049e093045d4ade2034df6203c0"
 },
 {
 "turn": 3,
@@ -17133,7 +17133,7 @@
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/03_m.mp4",
 "ms": 4600,
-"sha1": "f691f062fea456718e220e64734c5ca53a667750"
+"sha1": "1d1ec8ef9c96fafbc5fb80f726850bbcef9510b9"
 },
 {
 "turn": 3,
@@ -17142,7 +17142,7 @@
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/03_f.mp4",
 "ms": 4600,
-"sha1": "3d44f472a8b56f552b7cbcccf8b2ecad29f72de0"
+"sha1": "e4a0f6700c22cf4bcecba0cbd59241c991dedfb8"
 },
 {
 "turn": 4,
@@ -17150,8 +17150,8 @@
 "speaker": "Бақыт",
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/04_m.mp4",
-"ms": 3200,
-"sha1": "dc9625c50242b2956f1f709b99c61d0c7b76106e"
+"ms": 2907,
+"sha1": "a8209bfb49125506f098742fddbfe05a632cbdf2"
 },
 {
 "turn": 4,
@@ -17159,8 +17159,8 @@
 "speaker": "Бақыт",
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/04_f.mp4",
-"ms": 3200,
-"sha1": "2ac0eba686525132b95d9d4e994258fea3ea5f10"
+"ms": 2907,
+"sha1": "b3c6edafff2d28cbfc23218ffcf2a49a7f579d78"
 },
 {
 "turn": 5,
@@ -17169,7 +17169,7 @@
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/05_m.mp4",
 "ms": 4100,
-"sha1": "92c21e6459bf81f7dd1ede694d0091cd7568a49c"
+"sha1": "6397334db4c233235a8d4ad4fb917913bb0fefcf"
 },
 {
 "turn": 5,
@@ -17178,7 +17178,7 @@
 "emotion": "neutral",
 "key": "audio/kk/l1_sh_16/05_f.mp4",
 "ms": 10000,
-"sha1": "440de11eff2cebc4eb846b38c48c4905196bb02a"
+"sha1": "271ae386b71568a0445f37b4875a5579639422d0"
 },
 {
 "turn": 6,
@@ -17186,8 +17186,8 @@
 "speaker": "Бақыт",
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/06_m.mp4",
-"ms": 3800,
-"sha1": "5a84169e5ea5672fc96caa7ff4140e8d98d4d999"
+"ms": 3700,
+"sha1": "75cf0950470dd1b094c7337c841991586ed2b626"
 },
 {
 "turn": 6,
@@ -17195,8 +17195,8 @@
 "speaker": "Бақыт",
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/06_f.mp4",
-"ms": 3800,
-"sha1": "ca118b397cf105347b6deb79033ae3e62501de14"
+"ms": 3700,
+"sha1": "5c143b986928d6e6e08549aa4c91b68d087f0c84"
 },
 {
 "turn": 7,
@@ -17205,7 +17205,7 @@
 "emotion": "surprised",
 "key": "audio/kk/l1_sh_16/07_m.mp4",
 "ms": 3500,
-"sha1": "af06972cb209c52d7369113974ca759f9ecd18ef"
+"sha1": "821f394062b3ceacf7478ed60df09f8b84efdb38"
 },
 {
 "turn": 7,
@@ -17214,7 +17214,7 @@
 "emotion": "surprised",
 "key": "audio/kk/l1_sh_16/07_f.mp4",
 "ms": 3700,
-"sha1": "21f16b6d25a1838aa66d41b4f8ffff53c7c06ab3"
+"sha1": "ad67421e1cc5c440315197a0635cb0fe6a82ea3d"
 },
 {
 "turn": 8,
@@ -17222,8 +17222,8 @@
 "speaker": "Бақыт",
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/08_m.mp4",
-"ms": 4200,
-"sha1": "a334e348dba8860e481b3ad69caefa3e10391986"
+"ms": 4100,
+"sha1": "b776efa8406b1510f6992d882ae5aae7bc5f7e5c"
 },
 {
 "turn": 8,
@@ -17231,8 +17231,8 @@
 "speaker": "Бақыт",
 "emotion": "cheerful",
 "key": "audio/kk/l1_sh_16/08_f.mp4",
-"ms": 4200,
-"sha1": "2a4d9ff8a67f7484adc71455e163b596301c1a8f"
+"ms": 4100,
+"sha1": "59da0f18207cc3f5728bbafff24dd5012995f39e"
 }
 ],
 "l1_sh_17": [
