@@ -70,8 +70,10 @@ class UiLang {
       if (old != null && old != 'ko') c = old == 'zh' ? 'zh-Hant' : old;
     }
     chosen = c != null;
-    if (c != null && langs.any((l) => l.$1 == c)) {
-      code = c;
+    // 아직 안 골랐으면 기기 언어로 짐작해 둔다 — 첫 실행의 내려받기 화면이 언어 고르기보다 먼저 나오므로(12-25)
+    final use = c ?? guess();
+    if (langs.any((l) => l.$1 == use)) {
+      code = use;
       await _load();
     }
     notifier.value = code;

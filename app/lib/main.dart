@@ -82,17 +82,21 @@ class GermanUniverseApp extends StatelessWidget {
           }
           return body;
         },
-        // 화면 언어를 아직 안 골랐으면 먼저 고른다(처음 한 번, 그 뒤에는 프로필 설정에서).
-        home: !UiLang.chosen ? const _FirstLang() : (syncFirst && !SyncScreen.passed ? const SyncScreen(next: MainScreen()) : const MainScreen()),
+        // 첫 실행 = 그림 내려받기 → 화면 언어 → 홈(전 언어 공통 12-08). 언어를 먼저 고르면 내려받기를 건너뛰는 일이 있었다(12-25).
+        home: syncFirst && !SyncScreen.passed ? const SyncScreen(next: FirstLangGate()) : const FirstLangGate(),
       ),
     );
   }
 }
 
-/// 처음 켰을 때 화면 언어 고르기 → 홈.
-class _FirstLang extends StatelessWidget {
-  const _FirstLang();
+/// 화면 언어를 아직 안 골랐으면 고르기(처음 한 번), 골랐으면 홈.
+class FirstLangGate extends StatefulWidget {
+  const FirstLangGate({super.key});
   @override
-  Widget build(BuildContext context) => UiLangSelectScreen(
-      onDone: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const MainScreen())));
+  State<FirstLangGate> createState() => _FirstLangGateState();
+}
+
+class _FirstLangGateState extends State<FirstLangGate> {
+  @override
+  Widget build(BuildContext context) => UiLang.chosen ? const MainScreen() : UiLangSelectScreen(onDone: () => setState(() {}));
 }
