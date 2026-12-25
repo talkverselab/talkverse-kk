@@ -24,4 +24,14 @@ void main() {
     final j = jsonDecode(files.first.readAsStringSync()) as Map<String, dynamic>..remove('series');
     expect(Dialogue.fromJson(j).essential, isFalse);
   });
+
+  test('이름표 — 모든 회화의 상대 이름이 이름 표에 있어 키릴 글자로 남지 않는다', () {
+    final all = Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R\d/.*\.json$').hasMatch(f.path));
+    for (final f in all) {
+      final d = Dialogue.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
+      for (final sp in d.speakers.keys.where((k) => k != 'A')) {
+        expect(RegExp(r'[\u0400-\u04FF]').hasMatch(d.speakerLabel(sp)), isFalse, reason: '${d.id} $sp ${d.speakers[sp]}');
+      }
+    }
+  });
 }

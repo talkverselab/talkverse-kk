@@ -11,7 +11,10 @@
  "scene": "알마티의 시장, 말린 과일 가게. 값을 묻는 {name}에게 아주머니가 자꾸 맛을 보라고 권한다.",
  "speakers": {
   "A": "{name}",
-  "B": "Апай"
+  "B": "Бақыт"
+ },
+ "genders": {
+  "B": "female"
  },
  "register": "mixed",
  "flags": [],

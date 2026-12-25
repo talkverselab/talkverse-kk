@@ -14,6 +14,10 @@
   "B": "Мадина",
   "C": "Айгерім"
  },
+ "genders": {
+  "B": "female",
+  "C": "female"
+ },
  "register": "mixed",
  "flags": [],
  "series": "토크버스 필수 회화",
