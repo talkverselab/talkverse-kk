@@ -18,13 +18,17 @@ class SeedLoader {
 
   Future<void> seedIfNeeded() async {
     final prefs = await SharedPreferences.getInstance();
+    await _moveSpeakKeys(prefs); // 턴을 다시 넣기 전에(옛 턴 id 를 알 때) 옮긴다
     final bundled = await bundledVersion();
     if (prefs.getInt(_kDbVersion) == bundled) return;
-    await db.delete(db.words).go();
-    await db.delete(db.verbs).go();
-    await _seedWords();
-    await _seedVerbs();
-    await _seedTurns();
+    // 한 트랜잭션 — 채우는 도중에 앱이 꺼지면 통째로 되돌아가 학습 기록이 남는다(다음에 켤 때 다시 채운다).
+    await db.transaction(() async {
+      await db.delete(db.words).go();
+      await db.delete(db.verbs).go();
+      await _seedWords();
+      await _seedVerbs();
+      await _seedTurns();
+    });
     await prefs.setInt(_kDbVersion, bundled);
   }
 
@@ -129,10 +133,54 @@ class SeedLoader {
       }
     }
     if (batch.isNotEmpty) {
-      // 재시딩: 이전 버전 턴·진행 기록 제거 후 삽입 (turnId 재발급)
+      // 재시딩: turnId 가 새로 발급되므로 학습 기록은 (단계·편·턴 번호)로 빼 두었다가 새 turnId 에 되붙인다(사용자 결정 2026-12-26).
+      final saved = await _snapshotProgress();
       await db.delete(db.userProgress).go();
       await db.delete(db.turns).go();
       await db.batch((b) => b.insertAll(db.turns, batch));
+      await _restoreProgress(saved);
+    }
+  }
+
+  static String _turnKey(TurnRow t) => '${t.level}/${t.episodeId}/${t.num}';
+
+  Future<Map<String, UserProgressRow>> _snapshotProgress() async {
+    final keys = {for (final t in await db.select(db.turns).get()) t.id: _turnKey(t)};
+    return {
+      for (final p in await db.select(db.userProgress).get())
+        if (keys[p.turnId] != null) keys[p.turnId]!: p,
+    };
+  }
+
+  Future<void> _restoreProgress(Map<String, UserProgressRow> saved) async {
+    if (saved.isEmpty) return;
+    final rows = [
+      for (final t in await db.select(db.turns).get())
+        if (saved[_turnKey(t)] case final p?) p.copyWith(turnId: t.id), // 없어진 턴의 기록은 버린다
+    ];
+    await db.batch((b) => b.insertAll(db.userProgress, rows));
+  }
+
+  /// 말하기 연습에서 통과한 단계의 저장 이름 — 턴 id 는 자료를 다시 채우면 바뀌므로 (단계·편·턴 번호)로 적는다.
+  static String speakKey(TurnRow t) => pk('speak_best_${_turnKey(t)}');
+
+  /// 2026-12-26 전에 턴 id 로 적힌 말하기 기록을 새 이름으로 옮긴다. 옮길 것이 없으면 아무 일도 안 한다.
+  Future<void> _moveSpeakKeys(SharedPreferences prefs) async {
+    final prefix = pk('speak_best_');
+    final old = {
+      for (final k in prefs.getKeys())
+        if (k.startsWith(prefix)) k: int.tryParse(k.substring(prefix.length)),
+    }..removeWhere((_, id) => id == null);
+    if (old.isEmpty) return;
+    final byId = {for (final t in await db.select(db.turns).get()) t.id: t};
+    if (byId.isEmpty) return;
+    for (final MapEntry(key: k, value: id) in old.entries) {
+      final t = byId[id];
+      if (t != null) {
+        final v = prefs.getInt(k) ?? 0, nk = speakKey(t);
+        if (v > (prefs.getInt(nk) ?? 0)) await prefs.setInt(nk, v);
+      }
+      await prefs.remove(k); // 이미 없어진 턴의 기록은 붙일 곳이 없다
     }
   }
 
