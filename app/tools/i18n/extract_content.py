@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'assets/data'
 HAN = re.compile('[가-힣]')
 VI = re.compile('[а-яА-ЯәғқңөұүһіӘҒҚҢӨҰҮҺІ]')   # 카자흐어(키릴)
-SKIP = {'rd', 'rd_n', 'rd_f', 'read', 'reading', '_meta', 'lemmas', 'lemmas_f', 'x', 'south', 'north'}
+SKIP = {'rd', 'rd_n', 'rd_f', 'read', 'reading', '_meta', 'lemmas', 'lemmas_f', 'nolink', 'x', 'south', 'north'}
 CTX = ('kk', 'tl', 'es', 'tx', 'word', 'text', 'tl_f', 'phrase', 'q', 'a')
 AREAS = ['sentences', 'grammar', 'vocab', 'dialogues']
 

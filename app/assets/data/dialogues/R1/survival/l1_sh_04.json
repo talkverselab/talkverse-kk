@@ -60,7 +60,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "cheerful"
+   "emotion": "cheerful",
+   "lemmas": [["Сәлем", "сәлем"], ["Танысайық", "*танысу"], ["Атыңыз", "ат"]]
   },
   {
    "num": 2,
@@ -71,7 +72,9 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "cheerful"
+   "emotion": "cheerful",
+   "nolink": ["Ал"],
+   "lemmas": [["Сәлем", "сәлем"], ["сіздің", "сіз"], ["атыңыз", "ат"]]
   },
   {
    "num": 3,
@@ -82,7 +85,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "neutral"
+   "emotion": "neutral",
+   "lemmas": [["дедіңіз", "деу"], ["бе", "ма"]]
   },
   {
    "num": 4,
@@ -93,7 +97,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "neutral"
+   "emotion": "neutral",
+   "lemmas": [["Жоқ", "жоқ"], ["емес", "емес"]]
   },
   {
    "num": 5,
@@ -104,7 +109,9 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "flustered"
+   "emotion": "flustered",
+   "nolink": ["Ол"],
+   "lemmas": [["Кешіріңіз", "кешір"], ["ба", "ма"]]
   },
   {
    "num": 6,
@@ -115,7 +122,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "cheerful"
+   "emotion": "cheerful",
+   "lemmas": [["Жақындап", "жақындау"], ["қалдыңыз", "қал"], ["Қайталап", "*қайталау"], ["айтайын", "айту"]]
   },
   {
    "num": 7,
@@ -126,7 +134,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "cheerful"
+   "emotion": "cheerful",
+   "lemmas": [["Дұрыс", "дұрыс"], ["па", "ма"]]
   },
   {
    "num": 8,
@@ -137,7 +146,8 @@
    "note": "",
    "tags": [],
    "new": [],
-   "emotion": "cheerful"
+   "emotion": "cheerful",
+   "lemmas": [["Дұрыс", "дұрыс"], ["бірден", "бірден"], ["айта", "айту"], ["алмайды", "ал"]]
   }
  ]
 }

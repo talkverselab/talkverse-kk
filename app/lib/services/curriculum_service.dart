@@ -231,9 +231,8 @@ class CurQuestion {
   String get lineId => '$dialogueId#$turn';
 }
 
-/// 빈칸 낱말 후보(카자흐어앱) — 데이터의 lemmas 표면형, 없으면 대사를 낱말로 잘라 세 글자 이상만(구두점·이름 자리 제외).
+/// 빈칸 낱말 후보(카자흐어앱) — 대사를 낱말로 잘라 세 글자 이상만(구두점·이름 자리 제외).
 List<String> curWords(DialogueTurn t) {
-  if (t.lemmas.isNotEmpty) return [for (final l in t.lemmas) l.$1];
   return [for (final m in RegExp(r'[\p{L}]+', unicode: true).allMatches(t.tl.replaceAll(RegExp(r'\{[a-z_]+\}'), ''))) if (m[0]!.length >= 3) m[0]!];
 }
 

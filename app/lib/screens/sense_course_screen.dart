@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 import '../data/entitlement.dart';
 import '../services/curriculum_service.dart';
+import '../services/dialogue_service.dart' show lemmasOf;
 import '../services/script_sync.dart';
 import '../services/usage.dart';
 import 'package:video_player/video_player.dart';
@@ -326,6 +327,7 @@ class _Point extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   SelectableKkText(
                     text: s['tl'] as String,
+                    lemmas: lemmasOf(s),
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.sumi, height: 1.35),
                   ),
                   if (s['rd'] != null)

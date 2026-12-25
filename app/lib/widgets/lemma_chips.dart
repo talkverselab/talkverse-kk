@@ -64,8 +64,8 @@ class _Chip extends StatelessWidget {
           if (gloss != null && gloss!.isNotEmpty) ...[
             const SizedBox(width: 5),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 110),
-              child: Text(gloss!.split(RegExp(r'[,;·/]')).first.trim(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.sumiLight)),
+              constraints: const BoxConstraints(maxWidth: 140),
+              child: Text(gloss!, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.sumiLight)),
             ),
           ],
         ]),

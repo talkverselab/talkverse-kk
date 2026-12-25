@@ -50,11 +50,10 @@ void main() {
     expect(await ArtService.instance.urlFor('шығу', rank: 63), 'https://x/exit.webp');
     expect(await ArtService.instance.urlInText('Жеп көр.'), isNull, reason: '「먹어 봐」에 무덤 그림이 나오면 안 된다');
 
-    final hit = await wordsInText('Жеп көр. Мені тыңда. Мен таптым. Қолын ұстап.');
+    final hit = await wordsInText('Жеп көр. Мені тыңда. Мен таптым.', lemmas: const [('таптым', 'тапу', '')]);
     expect(hit['көр']?.word, 'көру');
     expect(hit['тыңда']?.word, 'тыңдау');
     expect(hit['таптым']?.word, 'табу');
-    expect(hit['Қолын']?.word, 'қол');
   });
 
   test('주제 단어·동사표에도 옛 글자가 없다', () {

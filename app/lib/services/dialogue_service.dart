@@ -14,6 +14,13 @@ import 'script_sync.dart';
 /// 2026-11-22: 새 구조 `assets/data/dialogues/R<레벨>/<주제>/<편id>.json`(일본어앱과 같음)을 읽는다. 대사는 Grok 이 쓴 것(2026-11-18 원칙).
 /// 각 파일은 서버에 더 새 판이 있으면 그것([ScriptSync], 사용자 지시 2026-11-18 「다이얼로그까지 DB 에서」).
 /// 칸: tl = 카자흐어(키릴), gloss = 없음, rd = 한글 독음, ko = 한국어, emotion = 음성 감정.
+/// 원고 한 줄의 `lemmas`(회화 턴·언어감각 문장 공통). `nolink` = 단어장에 글자만 같은 다른 말이 있어 잇지 않을 낱말.
+List<(String, String, String)> lemmasOf(Map<String, dynamic> j) => [
+      for (final l in (j['lemmas'] as List? ?? const []))
+        if (l is List && l.length >= 2) ('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : ''),
+      for (final w in (j['nolink'] as List? ?? const [])) ('$w', '*$w', ''),
+    ];
+
 class DialogueTurn {
   final int num;
   final String speaker; // A·B
@@ -26,7 +33,7 @@ class DialogueTurn {
   final String? art; // 장면 그림 URL(나중에 채움)
   /// 「어순 맞대기」 낱말 대응 [(카자흐어, 한국어)] — 데이터에 `align: [[kk, ko], …]` 가 있을 때만(회화 작업 때 채움).
   final List<(String, String)> align;
-  /// 문장 내용어 `lemmas: [[표면형, 기본형, 읽기]]`(있을 때만 — 없으면 앱이 접사 분석으로 만든다, 2026-11-04).
+  /// 문장 내용어 `lemmas: [[표면형, 기본형, 읽기]]`(있을 때만 — 없으면 글자가 똑같은 낱말만 잇는다, tools/lemmas.py).
   final List<(String, String, String)> lemmas;
   final List<String> newWords;
   final String emotion;
@@ -62,10 +69,7 @@ class DialogueTurn {
           for (final a in (j['align'] as List? ?? const []))
             if (a is List && a.length >= 2) ('${a[0]}', '${a[1]}'),
         ],
-        lemmas: [
-          for (final l in (j['lemmas'] as List? ?? const []))
-            if (l is List && l.length >= 2) ('${l[0]}', '${l[1]}', l.length > 2 ? '${l[2]}' : ''),
-        ],
+        lemmas: lemmasOf(j),
       );
 
   /// 그림 조회용 핵심 단어 후보: 새 단어(new) 먼저, 그다음 카자흐어 문장의 낱말(소문자, 2자 이상).

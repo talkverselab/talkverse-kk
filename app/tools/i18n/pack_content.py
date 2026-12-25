@@ -78,6 +78,12 @@ def main():
             allm.update(json.loads(p.read_text(encoding='utf-8')))
         w = {kk: allm[ko] for kk, ko in pairs if ko in ui and allm.get(ko) and not HAN.search(allm[ko])}
         w.update({kk: v[d.name] for kk, v in fix.items() if v.get(d.name)})
+        # 낱말 화면에 나올 글(낱말 열쇠 → 화면 문구 → 뜻풀이)이 그 낱말의 뜻 번역과 같은가 — 화면 문구가 덮으면 멈춘다(회사 → Office 같은 것)
+        uit = json.loads((ROOT / f'assets/data/i18n/{d.name}.json').read_text(encoding='utf-8'))['s']
+        for kk, ko in pairs:
+            want = (fix.get(kk) or {}).get(d.name) or allm.get(ko)
+            got = w.get(kk) or uit.get(ko) or s.get(ko)
+            if got != want: sys.exit(f'{d.name}: {kk}({ko}) 가 「{got}」로 나옴 — 「{want}」 이어야 함')
         f = out_dir / f'{d.name}.json'
         f.write_text(json.dumps({'s': s, 't': t, 'w': w}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{d.name}: 문장 {len(s)} · 이름 틀 {len(t)} · 낱말 열쇠 {len(w)} · 빈 값 {empty} · 한글 남아 뺌 {han} · 자리표 달라 뺌 {ph} · {f.stat().st_size // 1024}KB')
