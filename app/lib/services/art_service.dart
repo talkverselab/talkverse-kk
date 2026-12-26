@@ -60,18 +60,28 @@ class ArtService {
     return MapEntry(best, _base.endsWith('/') ? '$_base$key' : '$_base/$key');
   }
 
-  /// 편의 장면 컷 URL(턴 번호 1부터 → 컷 (num+1)~/2). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
-  Future<String?> sceneCut(String episodeId, int turnNum, {bool large = false}) async {
+  /// 편의 장면 컷 URL — 턴 번호(1부터)와 편의 전체 줄 수로 컷을 고른다([cutNo]). 없으면 null. 편당 한 번만 받아 둔다(실패해도 조용히 null).
+  Future<String?> sceneCut(String episodeId, int turnNum, {required int total, bool large = false}) async {
     // 학습자가 여자로 설정돼 있으면 여자판 컷(편id + '_f')을 먼저 — 없으면 기본 컷(일본어앱과 같음, 2026-11-04)
     if (LearnerPrefs.isFemale) {
       final f = await _sceneCuts('${episodeId}_f', large: large);
-      if (f.isNotEmpty) return _nearest(f, (turnNum + 1) ~/ 2);
+      if (f.isNotEmpty) return pickCut(f, turnNum, total);
     }
     final cuts = await _sceneCuts(episodeId, large: large);
     if (cuts.isEmpty) return null;
-    final n = (turnNum + 1) ~/ 2;
-    return _nearest(cuts, n);
+    return pickCut(cuts, turnNum, total);
   }
+
+  /// 줄 [turnNum](1부터)·전체 [total]줄·컷 [cuts]장 → 컷 번호(1부터). 두 줄에 한 컷씩 넘기면
+  /// 긴 편에서 그림이 대사보다 앞서가므로 줄 수에 맞춰 고르게 나눈다(uk 12-26, vi·fr 와 같음).
+  static int cutNo(int turnNum, int total, int cuts) {
+    if (total <= 0 || cuts <= 0) return 1;
+    return (turnNum - 1).clamp(0, total - 1) * cuts ~/ total + 1;
+  }
+
+  /// 컷 수는 가장 큰 컷 번호로 센다. 빠진 컷은 가장 가까운 컷.
+  static String? pickCut(Map<int, String> cuts, int turnNum, int total) =>
+      cuts.isEmpty ? null : _nearest(cuts, cutNo(turnNum, total, cuts.keys.reduce((a, b) => a > b ? a : b)));
 
   static String? _nearest(Map<int, String> cuts, int n) =>
       cuts[n] ?? cuts[cuts.keys.reduce((a, b) => (a - n).abs() <= (b - n).abs() ? a : b)];

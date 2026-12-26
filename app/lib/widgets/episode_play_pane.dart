@@ -480,7 +480,7 @@ class SceneCut extends StatelessWidget {
   Future<_ArtPick?> _pick() async {
     if (turn.art != null) return _ArtPick(turn.art!, null);
     // 편 장면 컷(여자 학습자면 <편id>_f 먼저) — 시작 때 받아 둔 색인을 먼저 본다
-    final scene = await ArtService.instance.sceneCut(dialogue.id, turn.num, large: true);
+    final scene = await ArtService.instance.sceneCut(dialogue.id, turn.num, total: dialogue.turns.length, large: true);
     if (scene != null) return _ArtPick(scene, null, scene: true);
     for (final w in turn.pictureWords) {
       final u = await ArtService.instance.urlFor(w);
