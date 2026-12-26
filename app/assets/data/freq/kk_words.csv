@@ -597,7 +597,6 @@ rank,word,reading,ko,en,pos,level,picturable
 694,жеңілу,젱일루,지다,lose,verb,R5,N
 696,сәт,새트,순간,moment,noun,R5,N
 697,жұлдыз,줄드즈,별,star,noun,R5,Y
-698,жәй,재이,그냥/평범한,just,adv,R5,N
 699,жылау,즐라우,울다,cry,verb,R5,Y
 700,сенім,세님,믿음/신뢰,trust,noun,R5,N
 701,ерте,예르테,이른/일찍,early,adj,R5,N
@@ -690,7 +689,6 @@ rank,word,reading,ko,en,pos,level,picturable
 804,қорғаныс,코르가느스,방어,defense,noun,R5,N
 805,терезе,테레제,창문,window,noun,R5,Y
 806,ауысу,아우으수,바뀌다/옮기다,change,verb,R5,N
-807,аппа,압파,언니/누나,older sister,noun,R5,Y
 811,ашулану,아슐라누,화내다,get angry,verb,R5,Y
 812,түрме,튀르메,감옥,prison,noun,R5,Y
 813,күлкілі,퀼킬리,웃기는,funny,adj,R5,N
@@ -736,7 +734,6 @@ rank,word,reading,ko,en,pos,level,picturable
 862,құрмет,쿠르메트,존경,respect,noun,R5,N
 863,алғаш,알가시,처음,first,adv,R5,N
 864,қанат,카나트,날개,wing,noun,R5,Y
-865,әйда,애이다,자 가자,come on,interj,R5,N
 866,академия,아카데미야,아카데미,academy,noun,R5,N
 867,шапшаң,샵샹,재빠른,quick,adj,R5,N
 870,айтпақшы,아이트팍시,그건 그렇고,by the way,adv,R5,N
@@ -799,7 +796,6 @@ rank,word,reading,ko,en,pos,level,picturable
 942,сындыру,슨드루,부수다,break,verb,R5,Y
 943,жару,자루,쪼개다/터뜨리다,split,verb,R5,Y
 944,нақты,낙트,정확한/구체적인,exact,adj,R5,N
-945,кәне,캐네,자/어디,come on,interj,R5,N
 946,сызық,스즉,선,line,noun,R5,Y
 947,тапсыру,탑스루,맡기다/제출하다,hand over,verb,R5,N
 948,үзу,위주,끊다,tear,verb,R5,N
@@ -810,7 +806,6 @@ rank,word,reading,ko,en,pos,level,picturable
 953,төну,퇴누,다가오다,loom,verb,R5,N
 954,алла,알라,알라/신,god,noun,R5,N
 957,суық,수윽,추운/차가운,cold,adj,R5,Y
-958,кәзір,캐지르,지금,now,adv,R5,N
 960,еру,예루,따르다,follow,verb,R5,N
 961,де,데,말하다,say,aux,R5,N
 962,дабыл,다블,경보/북,alarm,noun,R5,N

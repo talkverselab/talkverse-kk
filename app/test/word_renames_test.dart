@@ -36,7 +36,7 @@ void main() {
     await SeedLoader(appDb).seedIfNeeded();
 
     final words = {for (final w in await appDb.select(appDb.words).get()) w.word};
-    expect(words.length, 1182);
+    expect(words.length, 1177);
     expect(kWordRespelled.keys.where(words.contains), isEmpty);
     expect(kWordMerged.keys.where(words.contains), isEmpty);
     expect(kWordRespelled.values.where((w) => !words.contains(w)), isEmpty);
