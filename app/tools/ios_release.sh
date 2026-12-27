@@ -22,6 +22,10 @@ if [[ " $* " != *" --no-build "* ]]; then
   flutter build ipa --release --export-method app-store --no-codesign --build-number="$BUILD"
 fi
 [ -d "$ARCHIVE" ] || { echo "아카이브 없음: $ARCHIVE" >&2; exit 1; }
+# --no-codesign 아카이브는 entitlements(Sign in with Apple)가 빠진다 → ad-hoc 서명으로 심어 두면 export 재서명이 가져간다(일본어앱 6a2ce1c, APP_GUIDE §7)
+if [ -f ios/Runner/Runner.entitlements ]; then
+  codesign --force --deep -s - --entitlements ios/Runner/Runner.entitlements "$ARCHIVE/Products/Applications/Runner.app" && echo "entitlements 심음(ad-hoc)"
+fi
 # --no-build 때는 아카이브에 박힌 빌드 번호를 쓴다(백업 파일명·안내가 실제와 어긋나지 않게)
 BUILD="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$ARCHIVE/Info.plist" 2>/dev/null || echo "$BUILD")"
 
@@ -60,8 +64,12 @@ fi
 
 if [[ " $* " != *" --no-upload "* ]]; then
   plist upload > build/ios/ExportOptions_upload.plist
-  if xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
-      -exportOptionsPlist build/ios/ExportOptions_upload.plist -exportPath build/ios/upload_log 2>&1 | grep -E "error|EXPORT|Upload"; then
+  # 성공은 EXPORT SUCCEEDED 로만 판정한다(전에는 error 줄만 나와도 「업로드 끝」으로 찍혔다)
+  LOG="build/ios/upload.log"
+  xcodebuild -exportArchive -allowProvisioningUpdates -archivePath "$ARCHIVE" \
+      -exportOptionsPlist build/ios/ExportOptions_upload.plist -exportPath build/ios/upload_log > "$LOG" 2>&1 || true
+  grep -E "error|EXPORT|Upload" "$LOG" || true
+  if grep -q "EXPORT SUCCEEDED" "$LOG"; then
     echo "App Store Connect 업로드 끝(빌드 $BUILD) — 처리(5~15분) 뒤 TestFlight 에 나타난다."
   else
     echo "업로드 실패 — App Store Connect 에 앱 레코드(번들 ID com.talkverse.kk)가 있는지 확인. 상세: 최신 /var/folders/**/Runner_*.xcdistributionlogs/IDEDistribution.standard.log" >&2

@@ -32,15 +32,13 @@ class ArtService {
 
   String _base = '';
   final Map<String, String> _byWord = {}; // word → key_512
-  final Map<int, String> _byRank = {}; // rank → key_512
-  final Map<String, int> _rankByWord = {}; // word → rank
   Future<void>? _loading;
   bool get isLoaded => _byWord.isNotEmpty;
 
-  /// 단어(표제어) 또는 빈도 순위로 512px 그림 주소. 없으면 null.
-  Future<String?> urlFor(String word, {int? rank}) async {
+  /// 단어(표제어)의 512px 그림 주소. 없으면 null. 순위로는 찾지 않는다 — 목록이 바뀌면 다른 낱말 그림이 붙는다(uk 12-26).
+  Future<String?> urlFor(String word) async {
     await _ensure();
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+    final key = _byWord[word];
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -123,8 +121,8 @@ class ArtService {
   }
 
   /// 로드 없이 즉시 조회(이미 받아 둔 경우만).
-  String? urlForSync(String word, {int? rank}) {
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+  String? urlForSync(String word) {
+    final key = _byWord[word];
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -165,8 +163,6 @@ class ArtService {
       if (base.isEmpty || items.isEmpty) return false;
       _base = base;
       _byWord.clear();
-      _byRank.clear();
-      _rankByWord.clear();
       for (final it in items) {
         final m = it as Map<String, dynamic>;
         final key = m['key_512'] as String? ?? m['key_1024'] as String?;
@@ -174,12 +170,6 @@ class ArtService {
         final w = m['word'] as String?;
         if (kWordMerged.containsKey(w)) continue; // 카드에서 뺀 낱말(көр = 무덤 그림)이 문장에 걸리지 않게
         if (w != null && w.isNotEmpty) _byWord[kWordRespelled[w] ?? w] = key; // 서버 목록은 옛 철자
-        final r = m['rank'];
-        final rank = r is int ? r : (r is String ? int.tryParse(r) : null);
-        if (rank != null) {
-          _byRank[rank] = key;
-          if (w != null && w.isNotEmpty) _rankByWord[w] = rank;
-        }
       }
       return _byWord.isNotEmpty;
     } catch (e) {

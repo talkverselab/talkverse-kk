@@ -7,13 +7,12 @@ import '../services/content_sync.dart';
 /// 단어 타일용 그림 썸네일 — 그림 DB 에 있으면 둥근 그림, 없으면 빈 자리.
 class WordArtThumb extends StatelessWidget {
   final String word;
-  final int? rank;
   final double size;
-  const WordArtThumb({super.key, required this.word, this.rank, this.size = 44});
+  const WordArtThumb({super.key, required this.word, this.size = 44});
 
   @override
   Widget build(BuildContext context) => FutureBuilder<String?>(
-        future: ArtService.instance.urlFor(word, rank: rank),
+        future: ArtService.instance.urlFor(word),
         builder: (context, snap) {
           final url = snap.data;
           if (url == null) return SizedBox(width: size, height: size);
