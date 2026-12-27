@@ -1,3 +1,50 @@
+# 인계 — 튀르키예어 세션에 (2026-12-27)
+
+사용자 결정: 「튀크키예어 우즈벡어 카자흐어를 한 묶음으로 하고 튀르키예어를 중심으로 해」(uk 경유). 카자흐어 세션은 여기서 닫고 **튀르키예어 세션이 이어받는다.** 합칠 때 볼 답은 `MERGE_ANSWERS.md`, 규칙은 `app/CLAUDE.md`(서명·공개 저장소). 이 절 아래는 옛 기록이다.
+
+## 지금 상태
+- 코드 `924a7de` + 인계 커밋, 서버 원고 rev 35. 돌고 있는 작업 없음.
+- 시험 82개 통과(12-26). 그 뒤 앱 코드는 바꾸지 않았다.
+- 마지막 빌드: 안드로이드 19(https://apps.talkverse.uk/ABjlY/1540, `5ded808`) · TestFlight 2612251820. **그 뒤 고친 앱 코드(낱말 뜻·뜻 찾기·이름 든 문장 번역·그림 나누기·철자 잇기)는 빌드에 없고 기기에서 보지 않았다.**
+- 카자흐어 원어민 확인은 한 번도 없었다.
+
+## 사용자가 정해 둔 것
+- **빌드·Zealot·TestFlight 는 사용자가 「빌드」라고 할 때만.** 심사 제출·언어 공개도 사용자 말이 있을 때만.
+- 필수 회화 원고(tv_*)는 Fable 만 쓴다. 번역·검수·코드는 Opus 5.6, 새 메뉴·학습 흐름 기획은 Fable.
+- 필수 회화 1편 전화번호는 끝자리를 말하지 않는다. 문화 점검에서 고른 답은 아래 12-25 절.
+- 절벽 값 45·62·160·477 은 바꾸지 않는다. 새 서명 키를 만들지 않는다.
+- 「나중에」를 고르면 받지 않고 다시 묻지 않는다. 첫 실행 = 내려받기 → 화면 언어 → 홈.
+- 결정할 것은 uk 를 거치지 않고 고르는 창으로 직접 묻고 알림을 보낸다(12-25).
+- 서버에 올리는 것은 물어보지 않아도 되지만, 지우기와 「빠짐」이 나오는 올리기는 uk 를 거친다.
+
+## 자주 쓰는 명령 (`~/talkverse/kk/app` 에서)
+- 시험: `flutter test` · 검사: `dart analyze lib test`
+- 서버 원고: `python3 tools/script_publish.py`(미리보기) → `--publish` → 바뀐 `assets/data/script_rev.json` 커밋. 전에 `../data/backup/` 에 서버 사본을 두고, 뒤에 다시 읽어 견준다.
+- 화면 문구: `data/i18n/tr/<코드>.json` 고치고 `python3 tools/i18n/pack_ui.py` → 서버 원고 올리기
+- 뜻풀이: `data/i18n/content_tr/<코드>/`·`word_fix.json` 고치고 `python3 tools/i18n/pack_content.py` → `--upload`
+- 문장을 바꿨으면: `data/lemmas.tsv` 고치고 `python3 tools/lemmas.py`
+- 빌드(지시 있을 때만, 백그라운드): 안드로이드는 `build_turn.sh kk doppler run -p keys -c prd --no-check-version -- <빌드 명령>` 뒤 `bash tools/zealot_push.sh`. iOS `~/talkverse/READY/build_turn.sh kk bash tools/ios_release.sh`
+- ⚠ `build_apk.sh` 를 그대로 돌리면 `pubspec.yaml` 의 빌드 번호 1 이 들어가 폰에 덮어 설치되지 않는다. 그 안의 `flutter build apk` 줄에 `--build-number=20`(마지막 19 보다 크게)을 붙여 돌릴 것.
+
+## 기다리는 일
+| 일 | 무엇을 기다리나 |
+|---|---|
+| 다음 빌드와 새로 설치해 확인(켜는 시간·내려받기 화면·낱말 뜻·뜻 찾기) | 사용자 「빌드」 |
+| 문화 낱말 그림 20개(`~/talkverse/READY/kk_culture_word_art_request_20261225.md`) | 그림 제작 |
+| 다시 녹음 101줄(`~/talkverse/READY/rerecord/kk.tsv`) — 그때까지 녹음과 글이 다른 줄은 온라인 합성으로 읽음 | 사용자 「PC 다시」 |
+| 필수 회화 장면 그림 | 요청서 보류 중 |
+| 빌드 19 PC 백업 | PC |
+| 스토어 상품·앱 등록, 안드로이드 실제 결제 시험 | 사용자 |
+
+## 남은 일
+1. iOS 스크립트 두 가지(「Apple 로 로그인」 권한 심기, 업로드 성공 판정) — `MERGE_ANSWERS.md` ⑤. iOS 빌드 전에 꼭.
+2. 합칠 때 `MERGE_ANSWERS.md` ①-2 의 튀르키예어 쪽 개선이 카자흐어에도 들어오는지.
+3. 필수 회화에서 한국어앱과 다른 점: tv_02 의 7시 30분 시간 흐름, tv_03 에 어제·내일이 없음, tv_05 난이도.
+4. 웹 문서 「카자흐어 필수 회화」는 옛 원고라 새로 만들어야 함.
+5. `test/sync_consent_test.dart` 가 다른 명령과 함께 돌 때 한 번 실패했다(혼자서는 3번 통과, 원인 모름).
+
+---
+
 # HANDOFF — talkverse-kk (카자흐어) — 2026-11-09
 
 ## 2026-12-26 — 회화 그림을 줄 수에 맞춰 나눔 (다음 빌드부터)
