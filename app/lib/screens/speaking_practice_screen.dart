@@ -289,7 +289,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
 
   Future<void> _listen() async {
     if (_disposed) return;
-    final target = _turns[_i].es;
+    final target = _turns[_i].tlShown;
     final started = await SpeechService.instance.listen(
       maxFor: Duration(seconds: _seconds + 2),
       onResult: (words, isFinal) {
@@ -422,16 +422,16 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
           Text('${_i + 1} / ${_turns.length}',
               style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.tintaLight)),
           const SizedBox(height: 24),
-          Text(t.ko ?? '',
+          Text(t.koShown,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 24, height: 1.4, fontWeight: FontWeight.w800, color: AppColors.tinta)),
           const SizedBox(height: 14),
           if (_showHint || judged) ...[
-            Text(t.es,
+            Text(t.tlShown,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 18, color: AppColors.rojoDeep, fontWeight: FontWeight.w700)),
-            if ((t.rd ?? '').isNotEmpty)
-              KoReadingText(t.rd!,
+            if (t.rdShown.isNotEmpty)
+              KoReadingText(t.rdShown,
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 14, color: AppColors.gualdaDeep)),
           ],
@@ -485,9 +485,9 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
                   child: ListTile(
                     leading: Icon(r.pass ? Icons.check_circle : Icons.cancel,
                         color: r.pass ? AppColors.oliva : AppColors.rojo),
-                    title: Text(r.turn.es, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    title: Text(r.turn.tlShown, style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(
-                        trf('{0}\n인식: {1}', [tr(r.turn.ko ?? ''), r.heard.isEmpty ? tr('(없음)') : r.heard]),
+                        trf('{0}\n인식: {1}', [tr(r.turn.koShown), r.heard.isEmpty ? tr('(없음)') : r.heard]),
                         style: const TextStyle(fontSize: 12, height: 1.4)),
                     isThreeLine: true,
                     trailing: IconButton(

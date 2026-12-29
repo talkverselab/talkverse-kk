@@ -234,7 +234,7 @@ class _SentenceRow extends StatelessWidget {
                   if (s.rd.isNotEmpty)
                     KoReadingText(s.rd,
                         style: const TextStyle(fontSize: 12, color: AppColors.rojoDeep)),
-                  Text(s.ko, style: const TextStyle(fontSize: 12, color: AppColors.tintaLight)),
+                  Text(s.koShown, style: const TextStyle(fontSize: 12, color: AppColors.tintaLight)),
                   Text(s.source, style: const TextStyle(fontSize: 10, color: AppColors.gualdaDeep)),
                 ],
               ),

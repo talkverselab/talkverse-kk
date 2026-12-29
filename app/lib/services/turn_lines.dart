@@ -3,6 +3,7 @@ import '../screens/dialogue_screen.dart' show dialogueLocked;
 import 'curriculum_service.dart';
 import 'dialogue_audio.dart';
 import 'dialogue_service.dart';
+import 'learner_prefs.dart';
 import 'tts_service.dart';
 
 /// DB `turns` 의 문장을 모아 보여 주는 화면(문장 카드·문장 말하기·청크 검색)의 잠금과 듣기(2026-12-29).
@@ -14,12 +15,20 @@ Future<void> loadLocks() => CurriculumService.instance.ensureLoaded();
 /// 이 편의 문장을 보여도 되는가. 표의 급 L1·L2 = 회화 R1·R2.
 bool episodeOpen(String level, String? episodeId) => episodeId == null || !dialogueLocked(episodeId, level.replaceFirst('L', 'R'));
 
+/// 화면에 보일 글 — 표에는 `{name}` 같은 자리가 그대로 들어 있어, 회화 화면과 같은 방식으로 채운다(2026-12-29).
+extension TurnShown on TurnRow {
+  String get tlShown => LearnerPrefs.fill(es);
+  String get rdShown => LearnerPrefs.fill(rd ?? '', ko: true);
+  String get koShown => LearnerPrefs.fill(ko ?? '', ko: true);
+  String get noteShown => LearnerPrefs.fill(note ?? '', ko: true);
+}
+
 /// 듣기 단추 — 회화 화면처럼 서버 녹음 먼저, 없으면 기존 음성.
 Future<void> speakRow(TurnRow t) async {
   final d = t.episodeId == null ? null : DialogueService.instance.byId(t.episodeId!);
   final now = d?.turns.where((x) => x.num == t.num).firstOrNull;
   if (d != null && now != null) return speakTurn(d, now);
-  await TtsService.instance.speakAs(t.es, gender: d?.voiceGender(t.speaker) ?? (t.speaker == 'A' ? 'male' : 'female'));
+  await TtsService.instance.speakAs(t.tlShown, gender: d?.voiceGender(t.speaker) ?? (t.speaker == 'A' ? 'male' : 'female'));
 }
 
 Future<void> stopRow() async {

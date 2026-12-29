@@ -224,45 +224,45 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
                       const SizedBox(height: 14),
                       if (_flipped || !_koFirst) ...[
                         // 뒷면(정답) 또는 대상어 앞면
-                        Text(t.es,
+                        Text(t.tlShown,
                             style: const TextStyle(
                                 fontSize: 26,
                                 height: 1.35,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.tinta)),
-                        if ((t.rd ?? '').isNotEmpty &&
+                        if (t.rdShown.isNotEmpty &&
                             (_flipped || _showHint)) ...[
                           const SizedBox(height: 6),
-                          KoReadingText(t.rd!,
+                          KoReadingText(t.rdShown,
                               style: const TextStyle(
                                   fontSize: 15, color: AppColors.rojoDeep)),
                         ],
                         if (_flipped) ...[
                           const SizedBox(height: 14),
-                          Text(t.ko ?? '',
+                          Text(t.koShown,
                               style: const TextStyle(
                                   fontSize: 16, color: AppColors.tintaLight)),
                         ],
                       ] else ...[
                         // 한국어 앞면
-                        Text(t.ko ?? '',
+                        Text(t.koShown,
                             style: const TextStyle(
                                 fontSize: 24,
                                 height: 1.4,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.tinta)),
-                        if (_showHint && (t.rd ?? '').isNotEmpty) ...[
+                        if (_showHint && t.rdShown.isNotEmpty) ...[
                           const SizedBox(height: 16),
-                          KoReadingText('💡 ${t.rd}',
+                          KoReadingText('💡 ${t.rdShown}',
                               style: const TextStyle(
                                   fontSize: 14, color: AppColors.gualdaDeep)),
                         ],
                       ],
-                      if (_flipped && (t.note ?? '').isNotEmpty) ...[
+                      if (_flipped && t.noteShown.isNotEmpty) ...[
                         const SizedBox(height: 18),
                         const BandDivider(height: 4),
                         const SizedBox(height: 10),
-                        Text('✎ ${tr(t.note ?? '')}',
+                        Text('✎ ${tr(t.noteShown)}',
                             style: const TextStyle(
                                 fontSize: 13, color: AppColors.tintaLight)),
                       ],

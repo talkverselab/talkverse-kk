@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 import '../services/dialogue_service.dart';
+import '../services/learner_prefs.dart';
+import '../services/turn_lines.dart';
+import '../screens/dialogue_screen.dart' show dialogueLocked;
 
 /// 카자흐어 접사 표 + 자동 분석 — 구조는 몽골어앱(2026-11-03)에서 옮김.
 ///
@@ -134,7 +137,18 @@ List<String> splitWords(String s) =>
 class AffixExample {
   final String tl, ko, source;
   final AffixHit hit;
-  const AffixExample(this.tl, this.ko, this.source, this.hit);
+  final Dialogue? dialogue; // 회화에서 온 문장이면 그 편(여행 표현은 null)
+  const AffixExample(this.tl, this.ko, this.source, this.hit, [this.dialogue]);
+
+  /// 화면에 보일 글 — `{name}` 자리를 채운다.
+  String get tlShown => LearnerPrefs.fill(tl);
+  String get koShown => LearnerPrefs.fill(ko, ko: true);
+
+  /// 잠긴 회화의 문장은 예문으로 쓰지 않는다 — 회화 목록과 같은 판정(2026-12-29).
+  bool get open {
+    final d = dialogue;
+    return d == null || !dialogueLocked(d.id, d.region);
+  }
 }
 
 /// 회화(dialogue_service) + 여행 표현(assets/data/vocab/travel_expressions.json)에서 접사가 든 문장을 모은다.
@@ -152,11 +166,12 @@ class AffixCorpus {
   }
 
   Future<void> _load() async {
-    final lines = <(String, String, String)>[];
+    final lines = <(String, String, String, Dialogue?)>[];
+    await loadLocks();
     await DialogueService.instance.ensureLoaded();
     for (final d in DialogueService.instance.all) {
       for (final t in d.turns) {
-        lines.add((t.tl, t.ko, d.title));
+        lines.add((t.tl, t.ko, d.title, d));
       }
     }
     try {
@@ -165,26 +180,26 @@ class AffixCorpus {
         for (final sec in ((th as Map)['sections'] as List? ?? const [])) {
           for (final w in ((sec as Map)['words'] as List? ?? const [])) {
             final m = w as Map;
-            lines.add(('${m['tx'] ?? ''}', '${m['ko'] ?? ''}', '${th['title'] ?? ''}'));
+            lines.add(('${m['tx'] ?? ''}', '${m['ko'] ?? ''}', '${th['title'] ?? ''}', null));
           }
         }
       }
     } catch (_) {}
     _all.clear();
     final seen = <String>{};
-    for (final (tl, ko, src) in lines) {
-      for (final w in splitWords(tl)) {
+    for (final (tl, ko, src, d) in lines) {
+      for (final w in splitWords(tl.replaceAll(RegExp(r'\{[a-z_]+\}\S*'), ' '))) {
         final h = analyzeWord(w);
         if (h == null) continue;
         if (!seen.add('${h.affix.id}|${w.toLowerCase()}|$tl')) continue;
-        _all.add(AffixExample(tl, ko, src, h));
+        _all.add(AffixExample(tl, ko, src, h, d));
       }
     }
   }
 
-  List<AffixExample> examplesOf(String affixId) => _all.where((e) => e.hit.affix.id == affixId).toList();
-  List<AffixExample> get all => List.unmodifiable(_all);
-  int count(String affixId) => _all.where((e) => e.hit.affix.id == affixId).length;
+  List<AffixExample> examplesOf(String affixId) => _all.where((e) => e.hit.affix.id == affixId && e.open).toList();
+  List<AffixExample> get all => [for (final e in _all) if (e.open) e];
+  int count(String affixId) => examplesOf(affixId).length;
 }
 
 // ── 동사 형태 맵(2026-11-03 사용자 지시 "동사 형태 맵") ──────────────────────────

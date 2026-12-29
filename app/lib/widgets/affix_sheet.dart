@@ -99,9 +99,9 @@ class AffixSheet extends StatelessWidget {
             const SizedBox(height: 8),
             HarmonyPick(affix: affix, stem: sample?.stem),
             const SizedBox(height: 18),
-            Row(children: [
+            // 예문이 없으면(없는 접사이거나 열린 편에 없으면) 설명만 보인다(2026-12-29)
+            if (ex.isNotEmpty) Row(children: [
               Expanded(child: Text(trf('앱 안 예문 {0}', [ex.length]), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.sumi))),
-              if (ex.isNotEmpty)
                 TextButton.icon(
                   onPressed: () {
                     Navigator.pop(context);
@@ -113,8 +113,6 @@ class AffixSheet extends StatelessWidget {
             ]),
             if (snap.connectionState != ConnectionState.done)
               const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator()))
-            else if (ex.isEmpty)
-              Text(tr('아직 앱 문장에는 이 접사가 없어요.'), style: const TextStyle(fontSize: 12.5, color: AppColors.muted))
             else
               for (final e in ex.take(6)) _ExampleRow(e: e),
             const SizedBox(height: 8),
@@ -134,20 +132,21 @@ class _ExampleRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = e.hit.affix.kind.color;
     final w = e.hit.word;
-    final i = e.tl.indexOf(w);
+    final tl = e.tlShown;
+    final i = tl.indexOf(w);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text.rich(TextSpan(style: const TextStyle(fontSize: 15, color: AppColors.sumi, fontWeight: FontWeight.w600), children: [
           if (i >= 0) ...[
-            TextSpan(text: e.tl.substring(0, i)),
+            TextSpan(text: tl.substring(0, i)),
             TextSpan(text: e.hit.stem),
             TextSpan(text: e.hit.suffix, style: TextStyle(color: c, fontWeight: FontWeight.w900, decoration: TextDecoration.underline, decorationColor: c)),
-            TextSpan(text: e.tl.substring(i + w.length)),
+            TextSpan(text: tl.substring(i + w.length)),
           ] else
-            TextSpan(text: e.tl),
+            TextSpan(text: tl),
         ])),
-        Text(e.ko, style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight)),
+        Text(e.koShown, style: const TextStyle(fontSize: 12.5, color: AppColors.sumiLight)),
       ]),
     );
   }

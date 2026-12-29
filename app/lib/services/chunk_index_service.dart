@@ -2,6 +2,7 @@ import '../data/db/app_database.dart' show TurnRow;
 import '../main.dart';
 import '../screens/episode_screen.dart';
 import '../screens/grammar_lesson_screen.dart';
+import 'learner_prefs.dart';
 import 'speak_match.dart';
 import 'turn_lines.dart';
 import '../core/l10n.dart';
@@ -11,7 +12,8 @@ import '../core/ui_lang.dart';
 class IndexedSentence {
   final String tl; // 대상어
   final String rd; // 한글 독음
-  final String ko; // 뜻
+  final String ko; // 뜻 — 번역을 찾는 열쇠라 `{name}` 자리가 그대로 있다. 보일 때는 [koShown]
+  String get koShown => LearnerPrefs.fill(ko, ko: true);
   final String source; // '회화 · 제목' | '문법 · 강의'
   final String gender; // TTS 음성
   final TurnRow? row; // 회화 줄이면 DB 의 그 줄(문법 예문은 null)
@@ -33,7 +35,7 @@ class ChunkIndexService {
   final List<IndexedSentence> _all = [];
   final Map<String, Set<int>> _index = {}; // 정규화 청크 → 문장 번호
   final Map<String, Map<String, int>> _surface = {}; // 정규화 청크 → 원형 빈도
-  bool _loaded = false;
+  Object? _loadedFor; // 모을 때의 학습자 이름·성별 — 바뀌면 문장 속 이름도 달라져 다시 모은다
 
   List<IndexedSentence> get all => [for (final s in _all) if (_open(s)) s];
 
@@ -41,24 +43,29 @@ class ChunkIndexService {
   static bool _open(IndexedSentence s) => s.row == null || episodeOpen(s.row!.level, s.row!.episodeId);
 
   Future<void> ensureLoaded() async {
-    if (_loaded) return;
+    final at = (LearnerPrefs.name.value, LearnerPrefs.isFemale);
+    if (_loadedFor == at) return;
     await EpisodeCatalog.instance.ensureLoaded();
     await loadLocks();
     final titles = {
       for (final m in EpisodeCatalog.instance.all) '${m.level}/${m.id}': m.title,
     };
     final turns = await appDb.select(appDb.turns).get();
+    final lessons = await GrammarLesson.loadAll();
+    _all.clear();
+    _index.clear();
+    _surface.clear();
     for (final t in turns) {
       _add(IndexedSentence(
-        t.es,
-        t.rd ?? '',
+        t.tlShown,
+        t.rdShown,
         t.ko ?? '',
         trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
         row: t,
       ));
     }
-    for (final l in await GrammarLesson.loadAll()) {
+    for (final l in lessons) {
       for (final p in l.patterns) {
         for (final ex in (p['examples'] as List? ?? const []).whereType<Map>()) {
           final tl = '${ex['tl'] ?? ''}';
@@ -68,7 +75,7 @@ class ChunkIndexService {
         }
       }
     }
-    _loaded = true;
+    _loadedFor = at;
   }
 
   static final _wordRe = RegExp(r"[\p{L}\p{M}\p{N}'’-]+", unicode: true);

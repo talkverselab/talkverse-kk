@@ -2,6 +2,9 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kk_app/data/kk_affixes.dart';
+import 'package:kk_app/services/learner_prefs.dart';
+import 'package:kk_app/widgets/affix_sheet.dart';
 import 'package:kk_app/data/account.dart';
 import 'package:kk_app/data/db/app_database.dart';
 import 'package:kk_app/data/db/seed_loader.dart';
@@ -110,5 +113,56 @@ void main() {
     expect(find.byType(ListTile), findsNWidgets(open));
     await t.pumpWidget(const SizedBox());
     await settle(t);
+  });
+
+  test('접사 예문: 이용권이 없으면 열린 편의 문장만, 있으면 전부', () async {
+    final c = AffixCorpus.instance;
+    await c.ensureLoaded();
+    bool shut(AffixExample e) => e.dialogue != null && dialogueLocked(e.dialogue!.id, e.dialogue!.region);
+    final open = c.all;
+    expect(open, isNotEmpty);
+    expect(open.where(shut), isEmpty);
+    for (final a in kKkAffixes) {
+      expect(c.examplesOf(a.id).where(shut), isEmpty, reason: a.id);
+      expect(c.count(a.id), c.examplesOf(a.id).length);
+    }
+    Account.entitlements.value = const ['kk'];
+    expect(c.all.length, greaterThan(open.length));
+    Account.entitlements.value = const [];
+    expect(c.all.length, open.length);
+  });
+
+  testWidgets('예문이 없는 접사는 설명만 보인다', (t) async {
+    const none = Affix('zz', AffixKind.kase, '시험 접사', '-시험', ['시험'], {}, '설명 글');
+    await t.runAsync(AffixCorpus.instance.ensureLoaded);
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: AffixSheet(affix: none))));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('설명 글'), findsOneWidget);
+    expect(find.textContaining('예문'), findsNothing);
+    expect(find.textContaining('아직 앱 문장에는'), findsNothing);
+  });
+
+  test('찾기·카드의 글에 {name} 같은 자리가 남지 않고, 이름을 바꾸면 따라간다', () async {
+    addTearDown(() => LearnerPrefs.name.value = '');
+    Account.entitlements.value = const ['kk'];
+    final svc = ChunkIndexService.instance;
+    LearnerPrefs.name.value = 'Zorro';
+    await svc.ensureLoaded();
+    final rows = await appDb.select(appDb.turns).get();
+    expect(rows.where((t) => t.es.contains('{name}')), isNotEmpty);
+    for (final t in rows) {
+      expect('${t.tlShown}${t.rdShown}${t.koShown}${t.noteShown}', isNot(contains('{')));
+    }
+    for (final s in svc.all) {
+      expect('${s.tl}${s.rd}${s.koShown}', isNot(contains('{')));
+    }
+    expect(svc.search('Zorro'), isNotEmpty);
+    LearnerPrefs.name.value = 'Minsu';
+    await svc.ensureLoaded();
+    expect(svc.search('Zorro'), isEmpty);
+    expect(svc.search('Minsu'), isNotEmpty);
+    for (final e in AffixCorpus.instance.all) {
+      expect('${e.tlShown}${e.koShown}', isNot(contains('{')));
+    }
   });
 }

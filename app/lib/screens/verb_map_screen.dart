@@ -152,13 +152,13 @@ class _FormCard extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(ex.tl, style: const TextStyle(fontSize: 13.5, color: AppColors.sumi, fontWeight: FontWeight.w600)),
-                  Text(ex.ko, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
+                  Text(ex.tlShown, style: const TextStyle(fontSize: 13.5, color: AppColors.sumi, fontWeight: FontWeight.w600)),
+                  Text(ex.koShown, style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
                 ]),
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                onPressed: () => TtsService.instance.speak(ex.tl),
+                onPressed: () => TtsService.instance.speak(ex.tlShown),
                 icon: Icon(Icons.volume_up, color: c, size: 20),
               ),
             ]),

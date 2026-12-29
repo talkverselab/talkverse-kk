@@ -11,7 +11,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../main.dart';
-import '../services/tts_service.dart';
+import '../services/turn_lines.dart';
 import '../services/ko_reading.dart';
 import '../widgets/spanish_decor.dart';
 import 'sentence_flashcard_screen.dart';
@@ -115,7 +115,7 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
 
   @override
   void dispose() {
-    TtsService.instance.stop();
+    stopRow();
     super.dispose();
   }
 
@@ -154,9 +154,8 @@ class _EpisodeScreenState extends State<EpisodeScreen> {
   }
 
   Future<void> _speak(TurnRow t) async {
-    final sp = EpisodeCatalog.instance.speaker(t.level, t.speaker);
     setState(() => _speakingEs = t.es);
-    await TtsService.instance.speakAs(t.es, gender: sp.gender);
+    await speakRow(t);
     if (mounted) setState(() => _speakingEs = null);
   }
 
@@ -302,7 +301,7 @@ class _EpisodeBubble extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      turn.es,
+                      turn.tlShown,
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -311,12 +310,12 @@ class _EpisodeBubble extends StatelessWidget {
                       ),
                     ),
                     if ((turn.rd ?? '').isNotEmpty)
-                      KoReadingText(turn.rd!,
+                      KoReadingText(turn.rdShown,
                           style: const TextStyle(fontSize: 12, color: AppColors.rojoDeep)),
                     if (showKo && turn.ko != null) ...[
                       const SizedBox(height: 4),
                       Text(
-                        turn.ko!,
+                        turn.koShown,
                         style: const TextStyle(fontSize: 13, color: AppColors.tintaLight),
                       ),
                     ],
@@ -329,7 +328,7 @@ class _EpisodeBubble extends StatelessWidget {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          '✎ ${turn.note}',
+                          '✎ ${turn.noteShown}',
                           style: const TextStyle(fontSize: 11, color: AppColors.tinta),
                         ),
                       ),
