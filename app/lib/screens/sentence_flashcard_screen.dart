@@ -8,7 +8,7 @@ import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../main.dart';
 import '../services/ko_reading.dart';
-import '../services/tts_service.dart';
+import '../services/turn_lines.dart';
 import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
 import '../core/platform.dart';
@@ -67,7 +67,9 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
       q.where((t) => t.episodeId.equals(widget.episodeId!));
     }
     q.orderBy([(t) => OrderingTerm(expression: t.id)]);
-    final turns = await q.get();
+    await loadLocks();
+    // 잠긴 편의 문장은 카드에 넣지 않는다(2026-12-29)
+    final turns = [for (final t in await q.get()) if (episodeOpen(t.level, t.episodeId)) t];
 
     final progress = await appDb.select(appDb.userProgress).get();
     final byId = {for (final p in progress) p.turnId: p};
@@ -126,11 +128,12 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
     await prefs.setBool(_kShowHint, _showHint);
   }
 
-  void _speak(TurnRow t) {
-    final gender = EpisodeCatalog.instance
-        .speaker(t.level, t.speaker)
-        .gender;
-    TtsService.instance.speakAs(t.es, gender: gender);
+  void _speak(TurnRow t) => speakRow(t);
+
+  @override
+  void dispose() {
+    stopRow();
+    super.dispose();
   }
 
   @override

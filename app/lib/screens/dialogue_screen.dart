@@ -36,6 +36,12 @@ bool dialogueLocked(String id, String region) {
   return free == null ? dialogueLevelLocked(region) : !free;
 }
 
+/// 회화 첫 화면 카드(첫 대사와 그림이 보인다)에 올릴 편 — 마지막으로 연 편, 없거나 잠겼으면 열린 첫 편(2026-12-29).
+Dialogue? cardDialogue(List<Dialogue> all, String? lastId) {
+  final open = all.where((d) => !dialogueLocked(d.id, d.region));
+  return open.where((d) => d.id == lastId).firstOrNull ?? open.firstOrNull;
+}
+
 class DialogueHomeScreen extends StatefulWidget {
   const DialogueHomeScreen({super.key});
   @override
@@ -51,7 +57,8 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> with ScriptRelo
   @override
   void initState() {
     super.initState();
-    DialogueService.instance.ensureLoaded().then((_) {
+    // 단계 목록까지 읽어야 L1 의 잠긴 편을 가려낸다(홈에서 이미 읽어 보통은 바로 끝난다)
+    CurriculumService.instance.ensureLoaded().then((_) {
       if (mounted) setState(() => _loading = false);
     });
   }
@@ -113,13 +120,12 @@ class _TodayCut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final svc = DialogueService.instance;
-    final last = svc.lastOpenedId != null ? svc.byId(svc.lastOpenedId!) : null;
-    final d = last ?? (svc.all.isNotEmpty ? svc.all.first : null);
+    final d = cardDialogue(svc.all, svc.lastOpenedId);
     if (d == null) return const SizedBox.shrink();
     final wide = isWide(context);
     final t = d.turns.first;
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      Text(tr(last == null ? '오늘의 컷' : '이어서 읽기'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
+      Text(tr(d.id == svc.lastOpenedId ? '이어서 읽기' : '오늘의 컷'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: AppColors.beni, letterSpacing: 1)),
       const SizedBox(height: 4),
       Text('${d.emoji} ${tr(d.title)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.sumi)),
       const SizedBox(height: 2),

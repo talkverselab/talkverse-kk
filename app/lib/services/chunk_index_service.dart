@@ -1,7 +1,9 @@
+import '../data/db/app_database.dart' show TurnRow;
 import '../main.dart';
 import '../screens/episode_screen.dart';
 import '../screens/grammar_lesson_screen.dart';
 import 'speak_match.dart';
+import 'turn_lines.dart';
 import '../core/l10n.dart';
 import '../core/ui_lang.dart';
 
@@ -12,7 +14,8 @@ class IndexedSentence {
   final String ko; // 뜻
   final String source; // '회화 · 제목' | '문법 · 강의'
   final String gender; // TTS 음성
-  const IndexedSentence(this.tl, this.rd, this.ko, this.source, this.gender);
+  final TurnRow? row; // 회화 줄이면 DB 의 그 줄(문법 예문은 null)
+  const IndexedSentence(this.tl, this.rd, this.ko, this.source, this.gender, {this.row});
 }
 
 /// 청크 = 단어 1개 또는 이어진 단어 2~3개. 검색어가 들어간 청크별로 문장을 모은다.
@@ -32,11 +35,15 @@ class ChunkIndexService {
   final Map<String, Map<String, int>> _surface = {}; // 정규화 청크 → 원형 빈도
   bool _loaded = false;
 
-  List<IndexedSentence> get all => _all;
+  List<IndexedSentence> get all => [for (final s in _all) if (_open(s)) s];
+
+  /// 잠긴 편의 문장은 찾기에 내지 않는다 — 이용권이 바뀔 수 있어 모을 때가 아니라 보일 때 본다(2026-12-29).
+  static bool _open(IndexedSentence s) => s.row == null || episodeOpen(s.row!.level, s.row!.episodeId);
 
   Future<void> ensureLoaded() async {
     if (_loaded) return;
     await EpisodeCatalog.instance.ensureLoaded();
+    await loadLocks();
     final titles = {
       for (final m in EpisodeCatalog.instance.all) '${m.level}/${m.id}': m.title,
     };
@@ -48,6 +55,7 @@ class ChunkIndexService {
         t.ko ?? '',
         trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
+        row: t,
       ));
     }
     for (final l in await GrammarLesson.loadAll()) {
@@ -93,12 +101,21 @@ class ChunkIndexService {
 
   /// 자주 나오는 단어 (검색 전 추천 칩).
   List<String> topWords(int n) {
-    final singles = _index.entries.where((e) => !e.key.contains(' ') && e.key.length > 1).toList()
-      ..sort((a, b) => b.value.length.compareTo(a.value.length));
-    return [for (final e in singles.take(n)) _display(e.key)];
+    final open = [for (final s in _all) _open(s)];
+    final singles = [
+      for (final e in _index.entries)
+        if (!e.key.contains(' ') && e.key.length > 1)
+          if (e.value.where((i) => open[i]).length case final c when c > 0) (e.key, c),
+    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    return [for (final e in singles.take(n)) _display(e.$1)];
   }
 
-  List<ChunkHit> search(String query) {
+  List<ChunkHit> search(String query) => [
+        for (final h in _search(query))
+          if (h.sentences.where(_open).toList() case final list when list.isNotEmpty) ChunkHit(h.chunk, list),
+      ];
+
+  List<ChunkHit> _search(String query) {
     final q = query.trim();
     if (q.isEmpty) return const [];
     // 한글 → 뜻·독음에서 찾는다.
@@ -122,7 +139,7 @@ class ChunkIndexService {
         return c != 0 ? c : a.length.compareTo(b.length);
       });
     return [
-      for (final k in keys.take(40))
+      for (final k in keys.where((k) => _index[k]!.any((i) => _open(_all[i]))).take(40))
         ChunkHit(_display(k), [for (final i in _index[k]!) _all[i]]),
       ...byMeaning,
     ];

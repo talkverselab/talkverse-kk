@@ -13,7 +13,7 @@ import '../main.dart';
 import '../services/ko_reading.dart';
 import '../services/speak_match.dart';
 import '../services/speech_service.dart';
-import '../services/tts_service.dart';
+import '../services/turn_lines.dart';
 import '../widgets/spanish_decor.dart';
 import 'episode_screen.dart';
 import '../core/platform.dart';
@@ -59,8 +59,10 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen> {
     final progress = await appDb.select(appDb.userProgress).get();
     final learnedIds = {for (final p in progress) if (p.learned || p.reviewCount > 0) p.turnId};
 
+    await loadLocks();
     final items = <_EpItem>[];
     for (final meta in EpisodeCatalog.instance.all) {
+      if (!episodeOpen(meta.level, meta.id)) continue; // 잠긴 편(2026-12-29)
       final ep = turns.where((t) => t.level == meta.level && t.episodeId == meta.id).toList();
       if (ep.isEmpty) continue;
       final learned = ep.where((t) => learnedIds.contains(t.id)).length;
@@ -242,6 +244,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     _timer?.cancel();
     _delay?.cancel();
     SpeechService.instance.cancel();
+    stopRow();
     super.dispose();
   }
 
@@ -368,10 +371,7 @@ class _SpeakingTestScreenState extends State<SpeakingTestScreen> {
     await prefs.setBool(_kHint, _showHint);
   }
 
-  void _say(TurnRow t) {
-    final g = EpisodeCatalog.instance.speaker(t.level, t.speaker).gender;
-    TtsService.instance.speakAs(t.es, gender: g);
-  }
+  void _say(TurnRow t) => speakRow(t);
 
   @override
   Widget build(BuildContext context) {

@@ -6,6 +6,7 @@ import '../services/chunk_index_service.dart';
 import '../services/ko_reading.dart';
 import '../services/speak_match.dart';
 import '../services/tts_service.dart';
+import '../services/turn_lines.dart';
 import '../widgets/spanish_decor.dart';
 import '../core/platform.dart';
 import '../core/l10n.dart';
@@ -213,7 +214,7 @@ class _SentenceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => TtsService.instance.speakAs(s.tl, gender: s.gender),
+      onTap: () => s.row != null ? speakRow(s.row!) : TtsService.instance.speakAs(s.tl, gender: s.gender),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
         child: Row(
